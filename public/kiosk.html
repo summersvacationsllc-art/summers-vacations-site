@@ -545,6 +545,101 @@
   @media (prefers-reduced-motion: reduce) {
     #deck { transition: none; }
   }
+
+  .foot-actions { margin-left: auto; display: flex; align-items: center; gap: .4rem; }
+  .fire-plan-btn {
+    border: 0;
+    background: #b91c1c;
+    color: #fff;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: .35rem .75rem;
+    letter-spacing: .02em;
+  }
+  .fire-cover-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-top: .7rem;
+    border: 1px solid rgba(254, 202, 202, .7);
+    background: rgba(185, 28, 28, .92);
+    color: #fff;
+    font: inherit;
+    font-size: .92rem;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: .42rem .85rem;
+  }
+  #fire-plan-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: #04111c;
+    color: #fff;
+    flex-direction: column;
+  }
+  #fire-plan-overlay.on { display: flex; }
+  .fire-plan-bar {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem .65rem calc(.45rem + env(safe-area-inset-top));
+    background: rgba(4, 17, 28, .96);
+    border-bottom: 1px solid rgba(125, 211, 252, .25);
+    z-index: 2;
+  }
+  .fire-plan-bar h2 {
+    flex: 1;
+    font-size: .95rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .fire-plan-bar h2 small {
+    display: block;
+    font-weight: 600;
+    font-size: .68rem;
+    opacity: .8;
+  }
+  .fire-plan-bar button, .fire-plan-bar a {
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 999px;
+    background: #0284c7;
+    color: #fff;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 800;
+    padding: .38rem .7rem;
+    text-decoration: none;
+    min-height: 2.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fire-plan-bar .zoom-btn { min-width: 2.2rem; padding: .38rem .5rem; font-size: 1.15rem; }
+  #fire-plan-close { background: #334155; }
+  #fire-plan-pdf { background: #0f766e; }
+  .fire-plan-stage {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    background: #0b1c2c;
+  }
+  #fire-plan-img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    box-shadow: 0 8px 28px rgba(0,0,0,.45);
+  }
 </style>
 </head>
 <body>
@@ -620,7 +715,23 @@
       <strong>Brian · 314-565-0589</strong><br>
       Emergency 911 · Stone County Sheriff (417) 357-6116
     </div>
-    <button class="home-btn" id="home-btn" type="button">Home</button>
+    <div class="foot-actions">
+      <button class="fire-plan-btn" id="fire-plan-btn" type="button" hidden>Fire Plan</button>
+      <button class="home-btn" id="home-btn" type="button">Home</button>
+    </div>
+  </div>
+</div>
+
+<div id="fire-plan-overlay" aria-hidden="true">
+  <div class="fire-plan-bar">
+    <button type="button" id="fire-plan-close">Close</button>
+    <h2>Fire Evacuation Plan<small>The Penthouse · read and zoom</small></h2>
+    <button type="button" class="zoom-btn" id="fire-plan-minus" aria-label="Zoom out">−</button>
+    <button type="button" class="zoom-btn" id="fire-plan-plus" aria-label="Zoom in">+</button>
+    <a id="fire-plan-pdf" href="/kiosk/penthouse-fire-evacuation-plan.pdf" target="_blank" rel="noopener">Open PDF</a>
+  </div>
+  <div class="fire-plan-stage" id="fire-plan-stage">
+    <img id="fire-plan-img" src="/kiosk/penthouse-fire-evacuation-plan.png" alt="Penthouse fire evacuation plan: exits, extinguishers, detectors, and shut-offs">
   </div>
 </div>
 
@@ -1028,6 +1139,7 @@ function renderWelcome(stay) {
         <div class="eyebrow">${unit.name} · Branson</div>
         <h1>${headline}</h1>
         <p class="lede">${lede}</p>
+        ${slug === "the-penthouse" ? `<button class="fire-cover-btn" id="fire-cover-btn" type="button">Fire Plan · Emergency map</button>` : ""}
       </div>
       <div class="cover-bottom">
         <button class="jeb-btn" id="jeb-btn" type="button">
@@ -1043,6 +1155,13 @@ function renderWelcome(stay) {
     jebBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       openOut(jebUrl());
+    });
+  }
+  const fireCover = document.getElementById("fire-cover-btn");
+  if (fireCover) {
+    fireCover.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openFirePlan();
     });
   }
 }
@@ -1408,12 +1527,174 @@ async function checkKioskUpdate() {
   } catch (e) {}
 }
 
+
+const FIRE_PLAN_UNIT = "the-penthouse";
+const FIRE_PLAN_PNG = "/kiosk/penthouse-fire-evacuation-plan.png";
+const FIRE_PLAN_PDF = "/kiosk/penthouse-fire-evacuation-plan.pdf";
+let firePlan = { scale: 1, x: 0, y: 0, min: 1, max: 5, fitted: false };
+
+function isPenthouseKiosk() {
+  return slug === FIRE_PLAN_UNIT;
+}
+
+function bindFirePlan() {
+  const btn = document.getElementById("fire-plan-btn");
+  const overlay = document.getElementById("fire-plan-overlay");
+  if (!btn || !overlay) return;
+  if (isPenthouseKiosk()) btn.hidden = false;
+  else btn.hidden = true;
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openFirePlan();
+  });
+  document.getElementById("fire-plan-close").addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeFirePlan();
+  });
+  document.getElementById("fire-plan-plus").addEventListener("click", (e) => {
+    e.stopPropagation();
+    zoomFirePlan(1.25);
+  });
+  document.getElementById("fire-plan-minus").addEventListener("click", (e) => {
+    e.stopPropagation();
+    zoomFirePlan(1 / 1.25);
+  });
+  const stage = document.getElementById("fire-plan-stage");
+  const img = document.getElementById("fire-plan-img");
+  img.addEventListener("load", () => {
+    if (overlay.classList.contains("on")) fitFirePlan();
+  });
+  let pointers = new Map();
+  let lastDist = 0;
+  let lastMid = null;
+  let lastTap = 0;
+  stage.addEventListener("pointerdown", (e) => {
+    stage.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const pts = [...pointers.values()];
+      lastDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      lastMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+    }
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      const pts = [...pointers.values()];
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      if (lastDist) zoomFirePlanAt(dist / lastDist, mid.x, mid.y);
+      if (lastMid) panFirePlan(mid.x - lastMid.x, mid.y - lastMid.y);
+      lastDist = dist;
+      lastMid = mid;
+    } else if (pointers.size === 1) {
+      panFirePlan(e.clientX - prev.x, e.clientY - prev.y);
+    }
+  });
+  function endPointer(e) {
+    pointers.delete(e.pointerId);
+    lastDist = 0;
+    lastMid = null;
+  }
+  stage.addEventListener("pointerup", (e) => {
+    if (pointers.size === 1 && pointers.has(e.pointerId)) {
+      const now = Date.now();
+      if (now - lastTap < 280) {
+        const stageBox = stage.getBoundingClientRect();
+        if (firePlan.scale < firePlan.min * 1.4) zoomFirePlanAt(2, e.clientX, e.clientY);
+        else fitFirePlan();
+        lastTap = 0;
+      } else {
+        lastTap = now;
+      }
+    }
+    endPointer(e);
+  });
+  stage.addEventListener("pointercancel", endPointer);
+}
+
+function applyFirePlanTransform() {
+  const img = document.getElementById("fire-plan-img");
+  img.style.transform = "translate(" + firePlan.x + "px," + firePlan.y + "px) scale(" + firePlan.scale + ")";
+}
+
+function clampFirePlan() {
+  const stage = document.getElementById("fire-plan-stage");
+  const img = document.getElementById("fire-plan-img");
+  const nw = img.naturalWidth, nh = img.naturalHeight;
+  if (!nw || !nh) return;
+  const w = nw * firePlan.scale, h = nh * firePlan.scale;
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  if (w <= sw) firePlan.x = (sw - w) / 2;
+  else firePlan.x = Math.min(0, Math.max(sw - w, firePlan.x));
+  if (h <= sh) firePlan.y = (sh - h) / 2;
+  else firePlan.y = Math.min(0, Math.max(sh - h, firePlan.y));
+}
+
+function fitFirePlan() {
+  const stage = document.getElementById("fire-plan-stage");
+  const img = document.getElementById("fire-plan-img");
+  const nw = img.naturalWidth, nh = img.naturalHeight;
+  if (!nw || !nh || !stage.clientWidth) return;
+  const pad = 12;
+  const s = Math.min((stage.clientWidth - pad) / nw, (stage.clientHeight - pad) / nh);
+  firePlan.min = s;
+  firePlan.scale = s;
+  firePlan.x = (stage.clientWidth - nw * s) / 2;
+  firePlan.y = (stage.clientHeight - nh * s) / 2;
+  firePlan.fitted = true;
+  applyFirePlanTransform();
+}
+
+function zoomFirePlan(factor) {
+  const stage = document.getElementById("fire-plan-stage");
+  zoomFirePlanAt(factor, stage.clientWidth / 2, stage.clientHeight / 2);
+}
+
+function zoomFirePlanAt(factor, cx, cy) {
+  const stage = document.getElementById("fire-plan-stage");
+  const box = stage.getBoundingClientRect();
+  const px = cx - box.left, py = cy - box.top;
+  const next = Math.min(firePlan.max, Math.max(firePlan.min, firePlan.scale * factor));
+  const k = next / firePlan.scale;
+  firePlan.x = px - (px - firePlan.x) * k;
+  firePlan.y = py - (py - firePlan.y) * k;
+  firePlan.scale = next;
+  clampFirePlan();
+  applyFirePlanTransform();
+}
+
+function panFirePlan(dx, dy) {
+  firePlan.x += dx;
+  firePlan.y += dy;
+  clampFirePlan();
+  applyFirePlanTransform();
+}
+
+function openFirePlan() {
+  if (!isPenthouseKiosk()) return;
+  const overlay = document.getElementById("fire-plan-overlay");
+  overlay.classList.add("on");
+  overlay.setAttribute("aria-hidden", "false");
+  const img = document.getElementById("fire-plan-img");
+  if (img.complete && img.naturalWidth) fitFirePlan();
+}
+
+function closeFirePlan() {
+  const overlay = document.getElementById("fire-plan-overlay");
+  overlay.classList.remove("on");
+  overlay.setAttribute("aria-hidden", "true");
+}
+
 function init() {
   buildDots();
   bindNav();
   goTo(0);
   bumpIdle();
   renderPicker();
+  bindFirePlan();
   document.getElementById("home-btn").addEventListener("click", (e) => {
     e.stopPropagation();
     closePlayer();
