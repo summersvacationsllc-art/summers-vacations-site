@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "generated_at": "2026-11-28T02:32:58+00:00",
-  "checkedAt": "2026-11-27T20:32:58-06:00",
-  "todayCT": "2026-11-27",
-  "lastSyncAt": "2026-11-28T02:32:56+00:00",
-  "syncDataDate": "2026-11-27",
-  "liveDataDate": "2026-11-27",
+  "generated_at": "2026-11-28T18:22:38+00:00",
+  "checkedAt": "2026-11-28T12:22:38-06:00",
+  "todayCT": "2026-11-28",
+  "lastSyncAt": "2026-11-28T18:22:34+00:00",
+  "syncDataDate": "2026-11-28",
+  "liveDataDate": "2026-11-28",
   "liveSource": "github",
   "expectedInHouse": [
     "Double Condo 2026-11-24 \u2192 2026-11-29",
     "Indian Point 2026-11-25 \u2192 2026-11-29",
     "Klein's condo 2026-11-24 \u2192 2026-11-29",
-    "Scotts unit 2026-11-26 \u2192 2026-11-28",
+    "Scotts unit 2026-11-28 \u2192 2026-11-29",
     "Woodland Retreat 2026-11-27 \u2192 2026-11-29"
   ],
   "kioskUnits": {
@@ -26,5 +26,5 @@
   },
   "errors": [],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/46098606062 late=0 rebuild=success"
+  "context": "guest-daily-sync run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/46175490701"
 }
