@@ -764,7 +764,7 @@ const UNITS = {
     network: "My Optimum c950bf", password: "brick-148-543"
   },
   "scotts-unit": {
-    name: "No-Stairs Condo", aliases: ["scotts unit", "scott's unit", "no-stairs", "no stairs condo", "scotts-unit"],
+    name: "Silver Dollar Hideaway", aliases: ["scotts unit", "scott's unit", "no-stairs", "no stairs condo", "scotts-unit", "remodeled", "remodeled condo", "hideaway", "silver dollar hideaway"],
     isHaven: false, guidebook: "scotts-unit",
     network: "MyAltice 34f945", password: "3259-lavender-11",
     // Occupancy and smoking copy updated 2026-11-19 (Brian, Airbnb no-fines house rules). Keep in sync with src/data/guidebooks.ts.
@@ -1139,7 +1139,7 @@ function renderWelcome(stay) {
         <div class="eyebrow">${unit.name} · Branson</div>
         <h1>${headline}</h1>
         <p class="lede">${lede}</p>
-        ${slug === "the-penthouse" ? `<button class="fire-cover-btn" id="fire-cover-btn" type="button">Fire Plan · Emergency map</button>` : ""}
+        ${currentFirePlan() ? `<button class="fire-cover-btn" id="fire-cover-btn" type="button">Fire Plan · Emergency map</button>` : ""}
       </div>
       <div class="cover-bottom">
         <button class="jeb-btn" id="jeb-btn" type="button">
@@ -1528,21 +1528,50 @@ async function checkKioskUpdate() {
 }
 
 
-const FIRE_PLAN_UNIT = "the-penthouse";
-const FIRE_PLAN_PNG = "/kiosk/penthouse-fire-evacuation-plan.png";
-const FIRE_PLAN_PDF = "/kiosk/penthouse-fire-evacuation-plan.pdf";
+const FIRE_PLANS = {
+  "the-penthouse": {
+    title: "The Penthouse",
+    png: "/kiosk/penthouse-fire-evacuation-plan.png",
+    pdf: "/kiosk/penthouse-fire-evacuation-plan.pdf",
+    alt: "Penthouse fire evacuation plan: exits, extinguishers, detectors, and shut-offs"
+  },
+  "scotts-unit": {
+    title: "Silver Dollar Hideaway",
+    png: "/kiosk/silver-dollar-hideaway-fire-evacuation-plan.png",
+    pdf: "/kiosk/silver-dollar-hideaway-fire-evacuation-plan.pdf",
+    alt: "Silver Dollar Hideaway fire evacuation plan: exits, extinguishers, detectors, and shut-offs"
+  }
+};
 let firePlan = { scale: 1, x: 0, y: 0, min: 1, max: 5, fitted: false };
 
-function isPenthouseKiosk() {
-  return slug === FIRE_PLAN_UNIT;
+function currentFirePlan() {
+  return FIRE_PLANS[slug] || null;
+}
+
+function applyFirePlanAssets() {
+  const plan = currentFirePlan();
+  if (!plan) return;
+  const img = document.getElementById("fire-plan-img");
+  const pdf = document.getElementById("fire-plan-pdf");
+  const title = document.querySelector("#fire-plan-overlay .fire-plan-bar h2");
+  if (img) {
+    if (img.getAttribute("src") !== plan.png) img.setAttribute("src", plan.png);
+    img.setAttribute("alt", plan.alt);
+  }
+  if (pdf) pdf.setAttribute("href", plan.pdf);
+  if (title) title.innerHTML = "Fire Evacuation Plan<small>" + plan.title + " · read and zoom</small>";
 }
 
 function bindFirePlan() {
   const btn = document.getElementById("fire-plan-btn");
   const overlay = document.getElementById("fire-plan-overlay");
   if (!btn || !overlay) return;
-  if (isPenthouseKiosk()) btn.hidden = false;
-  else btn.hidden = true;
+  if (currentFirePlan()) {
+    btn.hidden = false;
+    applyFirePlanAssets();
+  } else {
+    btn.hidden = true;
+  }
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
     openFirePlan();
@@ -1674,7 +1703,8 @@ function panFirePlan(dx, dy) {
 }
 
 function openFirePlan() {
-  if (!isPenthouseKiosk()) return;
+  if (!currentFirePlan()) return;
+  applyFirePlanAssets();
   const overlay = document.getElementById("fire-plan-overlay");
   overlay.classList.add("on");
   overlay.setAttribute("aria-hidden", "false");
