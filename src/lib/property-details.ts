@@ -1393,7 +1393,7 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
     address: "321 Notch Lane, Building 18, Unit 3, Branson West, MO 65737",
     guestyId: "6b03056bac3f0e0013080487",
     emoji: "🚂",
-    hasGuidebook: false,
+    hasGuidebook: true,
     desc: "A Notch Estates condo in Branson West that sleeps 6. The master bedroom has a king bed. The train bedroom has a queen bed plus twin-over-twin bunks. Two bathrooms. No fireplace and no garage.",
     // Current Guesty cover. No featurePhoto: the wide feature box would crop these 4:3 photos.
     heroPhoto: ws("live-01.jpg", "\"Welcome to the Train Station\" sign over the bunk beds."),

@@ -20,6 +20,7 @@ export const UNIT_NAMES: Record<string, string> = {
   "woodland-retreat": "Woodland Retreat",
   "silver-dollar-city-adventure-escape": "Silver Dollar Adventure Escape",
   "silver-dollar-adventure-escape": "Silver Dollar Adventure Escape",
+  "the-whistle-stop": "The Whistle Stop at Notch",
 };
 
 export type JebChatMessage = {
@@ -47,9 +48,11 @@ export function buildJebSystemPrompt(guestName: string, unitSlug: string): strin
   const where =
     unitSlug === "branson-family-haven"
       ? "This tablet is at the Family Haven home on Timber Trace Lane in Branson, Missouri."
-      : unitSlug === "silver-dollar-city-adventure-escape"
+      :     unitSlug === "silver-dollar-city-adventure-escape"
         ? "This tablet is at Silver Dollar Adventure Escape, 189 Notch Lane, Building 21, Unit 1, Branson West, Missouri."
-        : "This tablet is at 550 Notch Lane, Branson, Missouri.";
+        : unitSlug === "the-whistle-stop"
+          ? "This tablet is at The Whistle Stop at Notch, 321 Notch Lane, Building 18, Unit 3, Branson West, Missouri."
+          : "This tablet is at 550 Notch Lane, Branson, Missouri.";
   const guestLine = who
     ? `The guest's first name is ${who}. Use it naturally. Do not use it every sentence.`
     : "You do not know the guest's first name. Do not invent one.";
