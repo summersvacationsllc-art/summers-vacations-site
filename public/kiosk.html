@@ -867,7 +867,7 @@ const UNITS = {
     },
   // Canonical key only. URL aliases (whistle-stop, whistlestop) resolve in
   // resolveSlug so the unit picker does not list this home three times.
-  // No how-to videos and no fire plan. No door code.
+  // No how-to videos. Fire plan is in FIRE_PLANS. No door code.
   "the-whistle-stop": {
     name: "The Whistle Stop at Notch",
     aliases: ["the whistle stop at notch", "the whistle stop", "whistle stop", "whistlestop", "whistle-stop", "the-whistle-stop"],
@@ -1577,6 +1577,12 @@ const FIRE_PLANS = {
     png: "/kiosk/silver-dollar-hideaway-fire-evacuation-plan.png",
     pdf: "/kiosk/silver-dollar-hideaway-fire-evacuation-plan.pdf",
     alt: "Silver Dollar Hideaway fire evacuation plan: exits, extinguishers, detectors, and shut-offs"
+  },
+  "the-whistle-stop": {
+    title: "The Whistle Stop",
+    png: "/kiosk/whistle-stop-fire-evacuation-plan.png",
+    pdf: "/kiosk/whistle-stop-fire-evacuation-plan.pdf",
+    alt: "Whistle Stop fire evacuation plan: exits, extinguishers, detectors, and shut-offs"
   }
 };
 let firePlan = { scale: 1, x: 0, y: 0, min: 1, max: 5, fitted: false };
