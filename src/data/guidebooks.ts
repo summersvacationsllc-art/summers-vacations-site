@@ -968,6 +968,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       "Please take your trash to the on-site dumpster.",
       "No unregistered guests.",
       "No rearranging furniture.",
+      "Please put used dishes in the sink before you leave. A sponge, drying towels, and dishwasher soap are provided if you'd like to wash up.",
       "No illegal substances.",
       "Towels stay in the condo.",
       "Accidents happen. Please let us know right away if something breaks. Minor issues are usually no charge. For larger issues, we'll agree on cost before you leave.",
@@ -984,6 +985,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
     videos: [
       { title: "Playground", url: "https://www.youtube.com/watch?v=unj-zG9wtdU" },
       { title: "Private Lake Trail", url: "https://www.youtube.com/watch?v=VGmH8k_656A" },
+      { title: "Ecobee Thermostat", url: "https://www.youtube.com/watch?v=i3fdeYQORFM" },
     ],
   },
 };
