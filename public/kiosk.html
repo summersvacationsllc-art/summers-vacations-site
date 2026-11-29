@@ -864,7 +864,36 @@ const UNITS = {
         "Set the thermostat to 60°F for heat or 75°F for A/C.",
         "Turn off the lights, lock up, and close the doors behind you."
       ]
-    }
+    },
+  // Canonical key only. URL aliases (whistle-stop, whistlestop) resolve in
+  // resolveSlug so the unit picker does not list this home three times.
+  // How-to is the Ecobee thermostat only. Fire plan is in FIRE_PLANS. No door code.
+  "the-whistle-stop": {
+    name: "The Whistle Stop at Notch",
+    aliases: ["the whistle stop at notch", "the whistle stop", "whistle stop", "whistlestop", "whistle-stop", "the-whistle-stop"],
+    isHaven: false,
+    guidebook: "the-whistle-stop",
+    network: "07042a_5g",
+    password: "living.826.lots",
+    houseRulesIntro: [
+      "Children and infants are welcome. This is a family-friendly condo, not an adults-only stay."
+    ],
+    houseRules: [
+      "Check-in is 4:00 PM. Checkout is 10:00 AM.",
+      "Maximum 6 guests, including children.",
+      "Quiet hours 10 PM – 8 AM (Notch Estates HOA).",
+      "No pets.",
+      "No smoking, marijuana, or vaping inside or on decks. Tobacco and vaping are permitted in the parking lot and street only, per HOA.",
+      "Children and infants are welcome.",
+      "No events, parties, or loud music",
+      "Please wash your dishes",
+      "No rearranging the furniture"
+    ],
+    checkoutNote: "Late checkout is rarely possible if guests are arriving that day. Please plan ahead. Message us in your booking conversation if you need anything.",
+    checkoutItems: [
+      "Message us in your booking conversation if you have a question before you leave."
+    ]
+  }
 };
 
 /* Same text as src/data/streaming.ts. The tablet has no guideItem component, so the call below matches that helper's arguments. */
@@ -995,6 +1024,9 @@ const HOWTO = {
     { title: "Whirlpool Refrigerator", id: "WPkHAU4z06I" },
     { title: "Mr. Coffee Coffee Maker", id: "oEg_z4lHvzU" },
     { title: "Gas Grill: Lighting with a Match", id: "psMyuaFvhFU" }
+  ],
+  "the-whistle-stop": [
+    { title: "Ecobee Thermostat", id: "i3fdeYQORFM" }
   ]
 };
 
@@ -1009,12 +1041,21 @@ function prettyDate(iso) {
   const [y, m, d] = iso.split("-").map(Number);
   return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 }
+function canonicalUnitSlug(raw) {
+  const key = String(raw || "").trim().toLowerCase();
+  if (!key) return "";
+  // Whistle Stop URL aliases are not extra UNITS keys (that would list the
+  // home three times). Other units still resolve only by exact UNITS key.
+  if (key === "the-whistle-stop" || key === "whistle-stop" || key === "whistlestop") return "the-whistle-stop";
+  if (UNITS[key]) return key;
+  return "";
+}
 function resolveSlug() {
-  const fromUrl = (qs("unit") || "").trim().toLowerCase();
-  if (fromUrl && UNITS[fromUrl]) return fromUrl;
+  const fromUrl = canonicalUnitSlug(qs("unit"));
+  if (fromUrl) return fromUrl;
   try {
-    const saved = localStorage.getItem(STORE);
-    if (saved && UNITS[saved]) return saved;
+    const saved = canonicalUnitSlug(localStorage.getItem(STORE));
+    if (saved) return saved;
   } catch (e) {}
   return DEFAULT_UNIT;
 }
@@ -1203,6 +1244,8 @@ function renderWifi() {
   const poolRule = unit.isHaven
     ? "Community pools &amp; hot tub — please follow the posted rules and hours"
     : "Pool 8 AM – 10 PM — no glass, kids supervised, no diving";
+  const checkoutNote = unit.checkoutNote
+    || "Late checkout is rarely possible if guests are arriving that day. Please plan ahead. Text Brian at 314-565-0589 only if you have a special need.";
   const leaveItems = Array.isArray(unit.checkoutItems) && unit.checkoutItems.length
     ? unit.checkoutItems
     : [
@@ -1281,7 +1324,7 @@ function renderWifi() {
     `}
     <div class="checkout" id="checkout-how">
       <div class="co-time">${checkoutHead}</div>
-      <p>Late checkout is rarely possible if guests are arriving that day. Please plan ahead. Text Brian at 314-565-0589 only if you have a special need.</p>
+      <p>${checkoutNote}</p>
       <p>Before you leave:</p>
       <ul>
         ${leaveItems.map((item) => `<li>${item}</li>`).join("")}
@@ -1540,6 +1583,18 @@ const FIRE_PLANS = {
     png: "/kiosk/silver-dollar-hideaway-fire-evacuation-plan.png",
     pdf: "/kiosk/silver-dollar-hideaway-fire-evacuation-plan.pdf",
     alt: "Silver Dollar Hideaway fire evacuation plan: exits, extinguishers, detectors, and shut-offs"
+  },
+  "the-whistle-stop": {
+    title: "The Whistle Stop",
+    png: "/kiosk/whistle-stop-fire-evacuation-plan.png",
+    pdf: "/kiosk/whistle-stop-fire-evacuation-plan.pdf",
+    alt: "Whistle Stop fire evacuation plan: exits, extinguishers, detectors, and shut-offs"
+  },
+  "rustic-ozark-retreat": {
+    title: "Rustic Ozark Retreat",
+    png: "/kiosk/rustic-ozark-retreat-fire-evacuation-plan.png",
+    pdf: "/kiosk/rustic-ozark-retreat-fire-evacuation-plan.pdf",
+    alt: "Rustic Ozark Retreat fire evacuation plan: exits, extinguishers, detectors, and shut-offs"
   }
 };
 let firePlan = { scale: 1, x: 0, y: 0, min: 1, max: 5, fitted: false };
