@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "generated_at": "2026-11-29T18:49:46+00:00",
-  "checkedAt": "2026-11-29T12:49:46-06:00",
+  "generated_at": "2026-11-29T20:31:56+00:00",
+  "checkedAt": "2026-11-29T14:31:56-06:00",
   "todayCT": "2026-11-29",
-  "lastSyncAt": "2026-11-29T18:49:42+00:00",
+  "lastSyncAt": "2026-11-29T20:31:54+00:00",
   "syncDataDate": "2026-11-29",
   "liveDataDate": "2026-11-29",
   "liveSource": "github",
@@ -20,9 +20,10 @@
     "woodland-retreat": "Woodland Retreat",
     "scotts-unit": "Silver Dollar Hideaway",
     "silver-dollar-adventure-escape": null,
-    "silver-dollar-suite": null
+    "silver-dollar-suite": null,
+    "the-whistle-stop": null
   },
   "errors": [],
   "notes": [],
-  "context": "guest-daily-sync run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/46297394954"
+  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/46307012652 late=0 rebuild=success"
 }
