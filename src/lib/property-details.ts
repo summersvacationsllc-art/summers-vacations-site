@@ -77,6 +77,7 @@ const hv = dir("/property-photos/branson-family-haven");
 const ha = dir("/property-photos/branson-family-haven/airbnb");
 const ne = dir("/property-photos/notch-estates");
 const ss = dir("/property-photos/silver-dollar-suite");
+const ws = dir("/property-photos/whistle-stop");
 
 const HOSTS = { label: "Your hosts", value: "Brian & Chantel Summers" };
 const CHECK_IN = { label: "Check-in", value: "4:00 PM" };
@@ -480,6 +481,57 @@ const KLEIN_GALLERY: Photo[] = [
     kp("54-pool-loungers.jpg", "Seasonal community pool (closed for the season)"),
     kp("55-pool-alt.jpg", "Seasonal community pool with loungers"),
   ]),
+];
+
+/* ───────────────────────── The Whistle Stop at Notch ───────────────────────── */
+// Live Guesty order, live-01.jpg through live-44.jpg. No Photo.group: a repeated
+// room later in the list would be pulled back to the first heading and reorder the gallery.
+
+const WHISTLE_GALLERY: Photo[] = [
+  ws("live-01.jpg", "\"Welcome to the Train Station\" sign over the bunk beds."),
+  ws("live-02.jpg", "Covered front entry with a blue door, wall lantern and wreaths."),
+  ws("live-03.jpg", "Living room with a leather sofa and recliner, TV, and sliding doors to the covered deck."),
+  ws("live-04.jpg", "Entry hall with train-themed decor and a look into the train bedroom bunks."),
+  ws("live-05.jpg", "Covered back deck with string lights, red-cushioned seating, and sliders from the living room and master bedroom."),
+  ws("live-06.jpg", "Train bedroom with a queen bed and a twin-over-twin bunk \"station.\""),
+  ws("live-07.jpg", "Train bedroom from the doorway, with the queen bed, twin bunks and a dresser."),
+  ws("live-08.jpg", "Twin-over-twin bunks with reading lights and a ladder."),
+  ws("live-09.jpg", "Train bedroom at night, with the lamps and bunk lights on."),
+  ws("live-10.jpg", "Bedside lantern lamp with a USB-C charging cable."),
+  ws("live-11.jpg", "Train bedroom TV and closet, with the door opening to the kitchen."),
+  ws("live-12.jpg", "Kitchen with an island sink, four bar stools, range, refrigerator and a coffee station."),
+  ws("live-13.jpg", "Open living area looking back toward the kitchen and dining table."),
+  ws("live-14.jpg", "View from the entry down the open kitchen, dining and living space to the deck."),
+  ws("live-15.jpg", "Kitchen island with a double sink and dishwasher, looking toward the living room."),
+  ws("live-16.jpg", "Dining table for two under a large mirror, beside the living room."),
+  ws("live-17.jpg", "Living room with a leather sofa, recliner, trunk coffee table and TV."),
+  ws("live-18.jpg", "Master bedroom with a large bed, nightstands and a sliding door to the deck."),
+  ws("live-19.jpg", "Master bedroom with a wall-mounted TV, console table and deck access."),
+  ws("live-20.jpg", "Master bedroom with a closet and the door to the private bath."),
+  ws("live-21.jpg", "Master bedroom with TV and closet, steps from the living room and private bath."),
+  ws("live-22.jpg", "Master bath with a long vanity, towel ladder and pine-tree shower curtain."),
+  ws("live-23.jpg", "First-aid kit provided for guests."),
+  ws("live-24.jpg", "Master bath vanity with fresh towels on a ladder rack."),
+  ws("live-25.jpg", "Master bath vanity with guest toiletries and fresh towels."),
+  ws("live-26.jpg", "Guest toiletries: shampoo, conditioner, body wash, lotion and soap."),
+  ws("live-27.jpg", "Hair dryer in the bathroom vanity drawer."),
+  ws("live-28.jpg", "Hall bathroom with a vanity, lantern sconce and barn-door cabinet."),
+  ws("live-29.jpg", "Hall bath shower with sliding glass doors."),
+  ws("live-30.jpg", "The train bedroom opens right onto the kitchen island."),
+  ws("live-31.jpg", "Hall bath vanity and lantern sconce."),
+  ws("live-32.jpg", "Red-cushioned chairs and a lantern table on the deck, looking out to the woods."),
+  ws("live-33.jpg", "Covered deck seating overlooking the wooded hillside."),
+  ws("live-34.jpg", "Black lantern sconce with a red ribbon and greenery."),
+  ws("live-35.jpg", "Stacked washer and dryer in the laundry closet off the entry hall."),
+  ws("live-36.jpg", "Two-tier tray on the dining table."),
+  ws("live-37.jpg", "Welcome to Notch Estates, the community around The Whistle Stop."),
+  ws("live-38.jpg", "The kids' playground at Notch Estates, with a slide, swings, a climbing wall, and a teeter-totter."),
+  ws("live-39.jpg", "One of two seasonal outdoor community pools at Notch Estates, with lounge chairs and shaded gazebos."),
+  ws("live-40.jpg", "The second seasonal community pool at Notch Estates is zero-entry, with lounge chairs and a hilltop view."),
+  ws("live-41.jpg", "The private catch-and-release fishing pond at Notch Estates, with a covered dock and picnic table."),
+  ws("live-42.jpg", "A quiet view out over the Notch Estates fishing pond."),
+  ws("live-43.jpg", "Boat and trailer parking at Notch Estates. A permit is required for stays over 7 days."),
+  ws("live-44.jpg", "Covered front porch with a bench, plus a side patio with a table and chairs."),
 ];
 
 /* ───────────────────────── all properties ───────────────────────── */
@@ -1331,5 +1383,128 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
       { label: "Trash", text: "Please take your trash to the on-site dumpster." },
     ],
     gallery: KLEIN_GALLERY,
+  },
+
+  "whistle-stop": {
+    name: "The Whistle Stop at Notch",
+    tag: "Train Room · Bunks",
+    sleeps: "6",
+    beds: "2BR · 2BA",
+    address: "321 Notch Lane, Building 18, Unit 3, Branson West, MO 65737",
+    guestyId: "6b03056bac3f0e0013080487",
+    emoji: "🚂",
+    hasGuidebook: false,
+    desc: "A Notch Estates condo in Branson West that sleeps 6. The master bedroom has a king bed. The train bedroom has a queen bed plus twin-over-twin bunks. Two bathrooms. No fireplace and no garage.",
+    // Current Guesty cover. No featurePhoto: the wide feature box would crop these 4:3 photos.
+    heroPhoto: ws("live-01.jpg", "\"Welcome to the Train Station\" sign over the bunk beds."),
+    highlights: [
+      "Sleeps 6 · 2 bedrooms · 2 bathrooms",
+      "King bed in the master bedroom",
+      "Train bedroom: queen plus twin-over-twin bunks",
+      "Stacked washer and dryer",
+      "Covered deck",
+      "Covered front porch with a bench and a side patio",
+      "Two seasonal outdoor community pools, including a zero-entry pool",
+      "Catch-and-release fishing pond with a covered dock",
+    ],
+    amenities: [
+      "Kitchen island with a double sink",
+      "Four bar stools",
+      "Range",
+      "Refrigerator",
+      "Coffee station",
+      "Dishwasher",
+      "Dining table",
+      "Living room TV",
+      "Leather sofa and recliner",
+      "Master bedroom TV",
+      "Train bedroom TV",
+      "Hair dryer",
+      "Guest toiletries",
+      "First-aid kit",
+      "Stacked washer and dryer",
+      "Covered deck",
+      "Covered front porch with a bench",
+      "Side patio with a table and chairs",
+      "Kids' playground",
+      "Two seasonal outdoor community pools",
+      "Zero-entry community pool",
+      "Catch-and-release fishing pond with a covered dock",
+      "Pond view",
+      "Boat and trailer parking",
+    ],
+    about: {
+      intro: [
+        "The Whistle Stop at Notch is a Notch Estates condo at 321 Notch Lane, Building 18, Unit 3, Branson West, MO 65737. It sleeps 6 in two bedrooms and two bathrooms.",
+        "The master bedroom has a king bed, a private bath, and a sliding door to the covered deck. The train bedroom has a queen bed and twin-over-twin bunks. There is no fireplace and no garage.",
+        "The kitchen has an island sink, four bar stools, a range, a refrigerator, a coffee station, and a dishwasher. A stacked washer and dryer is in the laundry closet off the entry hall. Outside there is a covered deck, a covered front porch with a bench, and a side patio with a table and chairs.",
+      ],
+      groups: [
+        {
+          title: "Sleeping",
+          items: [
+            "Master bedroom: king bed",
+            "Train bedroom: queen bed plus twin-over-twin bunks",
+            "2 bathrooms, including a private master bath and a hall bath",
+          ],
+        },
+        {
+          title: "Inside",
+          items: [
+            "Living room with a leather sofa, recliner, and TV",
+            "Kitchen with an island sink, four bar stools, range, refrigerator, coffee station, and dishwasher",
+            "Dining table",
+            "Stacked washer and dryer",
+            "Hair dryer, guest toiletries, and a first-aid kit",
+            "No fireplace",
+          ],
+        },
+        {
+          title: "Outside the condo",
+          items: [
+            "Covered deck",
+            "Covered front porch with a bench",
+            "Side patio with a table and chairs",
+            "No garage",
+          ],
+        },
+        {
+          title: "Notch Estates",
+          items: [
+            "Community entrance",
+            "Kids' playground with a slide, swings, a climbing wall, and a teeter-totter",
+            "Two seasonal outdoor community pools, including a zero-entry pool",
+            "Catch-and-release fishing pond with a covered dock",
+            "View of the fishing pond",
+            "Boat and trailer parking (a permit is required for stays over 7 days)",
+          ],
+        },
+      ],
+    },
+    sleeping: [
+      { room: "Master bedroom", beds: "King bed" },
+      { room: "Train bedroom", beds: "Queen bed + twin-over-twin bunks" },
+      { room: "Bathrooms", beds: "2 bathrooms" },
+    ],
+    details: [
+      { label: "Home", value: "Notch Estates condo, 321 Notch Lane, Building 18, Unit 3, Branson West, MO" },
+      { label: "Sleeps", value: "6 · 2 bedrooms · 2 bathrooms" },
+      { label: "Beds", value: "King in the master; queen plus twin-over-twin bunks in the train bedroom" },
+      { label: "Fireplace", value: "None" },
+      { label: "Garage", value: "None" },
+      { label: "Cleaning fee", value: "$110" },
+      HOSTS,
+    ],
+    goodToKnow: [
+      {
+        label: "Boat and trailer parking",
+        text: "A permit is required for stays over 7 days.",
+      },
+      {
+        label: "Community pools",
+        text: "Two seasonal outdoor community pools, including a zero-entry pool.",
+      },
+    ],
+    gallery: WHISTLE_GALLERY,
   },
 };

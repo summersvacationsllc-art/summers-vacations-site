@@ -209,6 +209,21 @@ export const PROPERTIES: PropertyCard[] = [
       "Silver Dollar Adventure Escape",
     ],
   },
+  {
+    name: "The Whistle Stop at Notch",
+    tag: "Train Room · Bunks",
+    sleeps: "6",
+    beds: "2BR · 2BA",
+    area: "Branson West",
+    slug: "whistle-stop",
+    photo: "/property-photos/whistle-stop/live-01.jpg",
+    blurb:
+      "Notch Estates condo with a king bedroom and a train bedroom: a queen plus twin-over-twin bunks. Sleeps 6.",
+    bookUrl: "https://notchcondos.guestybookings.com/properties/6b03056bac3f0e0013080487",
+    airbnbUrl: "https://www.airbnb.com/rooms/1816989605960227773",
+    vrboUrl: "",
+    guestyAliases: ["WhistleStop", "The Whistle Stop at Notch"],
+  },
 ];
 
 /** Real property photos for the mosaic / gallery strip (2–3 per property folder).
