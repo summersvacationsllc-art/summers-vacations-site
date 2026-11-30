@@ -1848,11 +1848,11 @@ function init() {
     const bootParams = new URLSearchParams(location.search);
     const probeName = (bootParams.get("probe") || "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
     const isProbe = bootParams.has("probe");
-    const urlUnit = (bootParams.get("unit") || "").trim().toLowerCase();
+    const urlUnit = canonicalUnitSlug(bootParams.get("unit"));
     let unitSource = "default";
-    if (urlUnit && UNITS[urlUnit]) unitSource = "url";
+    if (urlUnit) unitSource = "url";
     else {
-      try { const s = localStorage.getItem(STORE); if (s && UNITS[s]) unitSource = "storage"; } catch (e) {}
+      try { const s = canonicalUnitSlug(localStorage.getItem(STORE)); if (s) unitSource = "storage"; } catch (e) {}
     }
     function deviceId() {
       if (isProbe) return "probe-" + (probeName || "anon");
