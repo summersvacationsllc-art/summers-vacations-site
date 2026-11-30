@@ -2,39 +2,70 @@
   "date": "2026-11-30",
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
-  "hed": "Monday matinees, then the Strip lights up",
-  "deck": "Early week is tribute-and-magic friendly — grab a 2 PM seat, dinner, then an 8 o’clock curtain.",
-  "pick": null,
+  "hed": "Monday on the Lake: Crisp Air, Sunny Skies, and Holiday Cheer",
+  "deck": "Monday, November 30 brings a beautiful sunny day to Branson with highs near 52°F and low wind — perfect for a relaxed start to the week after a stormy weekend. Enjoy the crisp morning air, take in the holiday lights at Silver Dollar City, or stroll the Branson Landing for fountain shows and waterfront dining.",
+  "pick": {
+    "title": "Dean Z: The Ultimate Elvis",
+    "when": "7:30 PM",
+    "where": "Clay Cooper Theatre",
+    "why": "Core Branson mainstage energy.",
+    "url": "",
+    "source": "desk"
+  },
   "buckets": [
     {
       "id": "matinee",
       "label": "Matinee",
       "blurb": "Before 4 PM",
-      "count": 3,
+      "count": 5,
       "shows": [
         {
-          "name": "#1 Hits of The 60s",
-          "time": "2:00 PM",
-          "venue": "Clay Cooper Theatre",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "High-energy celebration of classic 1960s chart-toppers with live vocals and band",
-          "price": "$45–$65"
-        },
-        {
-          "name": "Christmas In The Heartland",
-          "time": "2:00 PM",
+          "name": "Broadway to Buble Christmas Show",
+          "time": "10:00 AM",
           "venue": "Americana Theatre",
           "type": null,
           "url": "",
           "chip": "music",
           "icon": "🎭",
           "ticketOk": false,
-          "desc": "Heartwarming holiday music and festive production perfect for the season",
-          "price": "$45–$65"
+          "desc": "Festive Broadway and Michael Bublé-style holiday music and songs",
+          "price": ""
+        },
+        {
+          "name": "A Celtic Christmas",
+          "time": "2:00 PM",
+          "venue": "King's Castle Theatre",
+          "type": null,
+          "url": "",
+          "chip": "music",
+          "icon": "🎶",
+          "ticketOk": false,
+          "desc": "Uplifting Celtic music and holiday traditions in a festive celebration",
+          "price": ""
+        },
+        {
+          "name": "Hot Rods & High Heels",
+          "time": "2:00 PM",
+          "venue": "Clay Cooper Theatre",
+          "type": null,
+          "url": "",
+          "chip": "comedy",
+          "icon": "😂",
+          "ticketOk": false,
+          "desc": "High-energy musical comedy featuring classic cars, dance, and country flair",
+          "price": "$79–$81"
+        },
+        {
+          "name": "The Sound of Simon and Garfunkel Show",
+          "time": "2:00 PM",
+          "venue": "Hamner's Variety Theater",
+          "type": null,
+          "url": "",
+          "chip": "classic",
+          "icon": "🎸",
+          "ticketOk": false,
+          "desc": "Harmonious tribute to the iconic folk-rock duo Simon & Garfunkel",
+          "price": "$75"
         },
         {
           "name": "Legends in Concert",
@@ -45,8 +76,8 @@
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "World-class live tribute show featuring iconic artists with spot-on vocals, costumes, and live band",
-          "price": "$60–$100"
+          "desc": "World-class live tributes to music icons with a holiday twist",
+          "price": "$100–$102"
         }
       ]
     },
@@ -54,19 +85,31 @@
       "id": "late_afternoon",
       "label": "Late afternoon",
       "blurb": "4–7 PM",
-      "count": 1,
+      "count": 2,
       "shows": [
         {
-          "name": "Southern Gospel Sundays",
+          "name": "Back to The Bee Gees",
           "time": "5:00 PM",
-          "venue": "Americana Theatre",
+          "venue": "Hamner's Variety Theater",
           "type": null,
           "url": "",
-          "chip": "music",
-          "icon": "🎭",
+          "chip": "classic",
+          "icon": "🎸",
           "ticketOk": false,
-          "desc": "Inspirational harmonies and traditional-to-contemporary gospel music in a relaxed Sunday setting",
-          "price": "$45–$65"
+          "desc": "High-energy tribute to the Bee Gees' disco and pop hits",
+          "price": "$75"
+        },
+        {
+          "name": "Branson Comedy Bash",
+          "time": "5:00 PM",
+          "venue": "The Shepherd of the Hills (Playhouse Theatre)",
+          "type": null,
+          "url": "",
+          "chip": "comedy",
+          "icon": "😂",
+          "ticketOk": false,
+          "desc": "Non-stop laughs with stand-up, sketches, magic, and musical comedy (dinner show)",
+          "price": "$50–$135"
         }
       ]
     },
@@ -74,10 +117,10 @@
       "id": "evening",
       "label": "Evening",
       "blurb": "7 PM and after",
-      "count": 4,
+      "count": 6,
       "shows": [
         {
-          "name": "Clay Cooper's Country Express Show",
+          "name": "Dean Z: The Ultimate Elvis",
           "time": "7:30 PM",
           "venue": "Clay Cooper Theatre",
           "type": null,
@@ -85,8 +128,8 @@
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "High-energy country, gospel, comedy, and variety featuring Clay Cooper and talented cast",
-          "price": "$50–$70"
+          "desc": "Authentic tribute to Elvis Presley featuring rock 'n' roll classics",
+          "price": ""
         },
         {
           "name": "Shanghai Circus",
@@ -97,23 +140,47 @@
           "chip": "thrill",
           "icon": "🤸",
           "ticketOk": false,
-          "desc": "Spectacular acrobatics, daring feats, and colorful circus entertainment",
-          "price": "$45–$65"
+          "desc": "Spectacular acrobatics, juggling, and thrilling circus acts",
+          "price": "$94–$95"
         },
         {
-          "name": "Branson's Christmas Wonderland",
+          "name": "A Celtic Christmas",
           "time": "8:00 PM",
           "venue": "King's Castle Theatre",
           "type": null,
           "url": "",
           "chip": "music",
-          "icon": "🎭",
+          "icon": "🎶",
           "ticketOk": false,
-          "desc": "Festive holiday spectacular with Christmas songs, dazzling production, and seasonal cheer",
-          "price": "$45–$65"
+          "desc": "Evening performance of Celtic holiday music and festive entertainment",
+          "price": ""
         },
         {
-          "name": "Legends in Concert",
+          "name": "Presley's Country Christmas",
+          "time": "8:00 PM",
+          "venue": "Presleys' Country Jubilee",
+          "type": null,
+          "url": "",
+          "chip": "classic",
+          "icon": "🎸",
+          "ticketOk": false,
+          "desc": "Family-friendly country music with holiday favorites and classics",
+          "price": ""
+        },
+        {
+          "name": "Rick Thomas",
+          "time": "8:00 PM",
+          "venue": "Americana Theatre",
+          "type": null,
+          "url": "",
+          "chip": "magic",
+          "icon": "🪄",
+          "ticketOk": false,
+          "desc": "Magical illusions and engaging family-friendly magic show",
+          "price": ""
+        },
+        {
+          "name": "The SIX Show",
           "time": "8:00 PM",
           "venue": "Pepsi Legends Theater",
           "type": null,
@@ -121,40 +188,66 @@
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "World-class live tribute show featuring iconic artists with spot-on vocals, costumes, and live band",
-          "price": "$60–$100"
+          "desc": "Dynamic a cappella and vocal group performance with hits",
+          "price": ""
         }
       ]
     }
   ],
   "chips": [
     {
-      "id": "classic",
-      "label": "Classic",
-      "count": 4
-    },
-    {
       "id": "music",
       "label": "Music",
       "count": 3
     },
     {
+      "id": "comedy",
+      "label": "Comedy",
+      "count": 2
+    },
+    {
+      "id": "classic",
+      "label": "Classic",
+      "count": 6
+    },
+    {
       "id": "thrill",
       "label": "Thrill",
       "count": 1
+    },
+    {
+      "id": "magic",
+      "label": "Magic",
+      "count": 1
     }
   ],
-  "indoor": [],
+  "indoor": [
+    {
+      "name": "Legends in Concert",
+      "detail": "Tribute show with live band and costumes. Multiple shows daily.",
+      "url": "https://www.legendsinconcert.com/branson/"
+    },
+    {
+      "name": "Shanghai Circus",
+      "detail": "Acrobatics and thrills at the Mickey Gilley Theatre.",
+      "url": "https://www.bransonmoconcerts.com/"
+    },
+    {
+      "name": "Branson Christmas Wonderland",
+      "detail": "Festive holiday production with music and lights.",
+      "url": "https://www.bransonmoconcerts.com/"
+    }
+  ],
   "free": [],
   "tomorrow": "Boards reshuffle overnight — open this tab tomorrow for a fresh pick and times.",
   "editor": {
     "stamp": "Tonight in Branson desk",
     "checked": "2026-11-30",
-    "note": "Show list from the 2026-11-29 scout (today's not in yet). Confirm times at the box office."
+    "note": "Times and seats change — confirm at the box office before you drive. Sources: night editor, scout 2026-11-30.md, shows-data board. Scout prose on file."
   },
   "counts": {
-    "shows": 8,
+    "shows": 13,
     "withTickets": 0
   },
-  "generated_at": "2026-11-30T05:00:36-06:00"
+  "generated_at": "2026-11-30T05:30:50-06:00"
 }

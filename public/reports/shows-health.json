@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-11-30T05:00:40-06:00",
+  "checkedAt": "2026-11-30T05:30:51-06:00",
   "date": "2026-11-30",
   "ok": true,
-  "unchangedDays": 2,
-  "unchangedSince": "2026-11-29",
+  "unchangedDays": 1,
+  "unchangedSince": "2026-11-30",
   "scoutsInWindow": 1,
   "distinctScoutLists": 1,
   "threshold": 3,
