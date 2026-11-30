@@ -949,6 +949,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       "2 bedrooms, 2 bathrooms, sleeps 6",
       "King bed",
       "Queen plus two twins",
+      "Dishwasher",
       "No fireplace",
       "No garage",
       "Seasonal community pool (May–September)",
