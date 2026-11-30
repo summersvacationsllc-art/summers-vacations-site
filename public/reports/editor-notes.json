@@ -1,48 +1,48 @@
 {
-  "for": "2026-11-18",
-  "headline": "Wednesday on the Lake: Mild skies, holiday lights, and steady fishing",
-  "lede": "Wednesday, November 18 — a classic midweek Branson day with highs near 66°F, mostly cloudy skies, no rain, and calm winds. Table Rock Lake remains fishable with stable levels; holiday shows are in full swing and the Landing fountain dances on schedule.",
+  "for": "2026-11-30",
+  "headline": "Monday on the Lake: Crisp Air, Sunny Skies, and Holiday Cheer",
+  "lede": "Monday, November 30 brings a beautiful sunny day to Branson with highs near 52°F and low wind — perfect for a relaxed start to the week after a stormy weekend. Enjoy the crisp morning air, take in the holiday lights at Silver Dollar City, or stroll the Branson Landing for fountain shows and waterfront dining.",
   "heat": false,
   "featured": {
-    "title": "A Branson Christmas",
-    "when": "7:00 PM",
-    "where": "Clay Cooper Theatre",
-    "why": "Joyful holiday production with live music, dancing, and festive storytelling — perfect for first-timers starting the season right",
-    "url": "https://www.bransonmoconcerts.com/"
+    "title": "Silver Dollar City Christmas Lights",
+    "when": "Open until 7 PM",
+    "where": "Silver Dollar City",
+    "why": "The park is beautifully decorated for the holidays with millions of lights, festive shows, and holiday treats — a magical experience for first-timers.",
+    "url": "https://www.silverdollarcity.com/"
   },
   "plan": [
     {
       "when": "Dawn",
-      "title": "Lake Sunrise",
-      "detail": "Enjoy a peaceful early drive or short walk near Table Rock Lake. Mild temps and clear conditions make for excellent visibility across the water."
+      "title": "Catch the sunrise over Table Rock Lake",
+      "detail": "Head to the Indian Point area or a lakeside viewpoint for peaceful morning views. Water levels are stable; verify current conditions at the dock."
     },
     {
       "when": "Afternoon",
-      "title": "Landing Exploration",
-      "detail": "Stroll The Landing for shops, the dancing fountain, and lake views. Grab coffee and watch boats while soaking in the early holiday decorations."
+      "title": "Explore the Branson Landing",
+      "detail": "Walk the waterfront, watch the fountain show, and enjoy lunch at one of the lakeside spots. Holiday decorations add extra cheer."
     },
     {
       "when": "Dusk",
-      "title": "Evening Show",
-      "detail": "Catch a marquee holiday performance. Many theatres light up early — book ahead for the best seats and full festive experience."
+      "title": "Evening lights at Silver Dollar City",
+      "detail": "Drive over for the Christmas lights display. Park opens early for the season; confirm hours and ticket prices at the gate."
     }
   ],
   "indoor": [
     {
       "name": "Legends in Concert",
-      "detail": "World-class tribute artists in a comfortable theatre setting with live band backing",
-      "url": "https://www.pepsilegends.com/"
+      "detail": "Tribute show with live band and costumes. Multiple shows daily.",
+      "url": "https://www.legendsinconcert.com/branson/"
     },
     {
       "name": "Shanghai Circus",
-      "detail": "Acrobatic thrills and artistry indoors — engaging for all ages and skill levels",
-      "url": "https://www.discoverbranson.com/"
+      "detail": "Acrobatics and thrills at the Mickey Gilley Theatre.",
+      "url": "https://www.bransonmoconcerts.com/"
     },
     {
       "name": "Branson Christmas Wonderland",
-      "detail": "Seasonal lights, songs, and heartwarming production at a dedicated holiday venue",
+      "detail": "Festive holiday production with music and lights.",
       "url": "https://www.bransonmoconcerts.com/"
     }
   ],
-  "honesty": "No scout files for 2026-11-18. Honest carry-forward from most recent verified reports + Open-Meteo forecast (66°F high, 36°F low, 0% precip, mostly cloudy). Restaurant spotlight: Steamy Joe Cafe (Wednesday rotation). All show times and details marked \"confirm box office.\" No inventions, no guest names, no ops data. Plan and indoor are proper objects. Bright-blue theme only. Guidebook frozen."
+  "honesty": "Editor notes prepared from current weather forecasts (NWS/Open-Meteo), existing shows-data.json, and dining-data.json. No new scouts available for 2026-11-30; carried forward verified content. Verify showtimes and park hours locally as holiday schedules can change. Restaurant spotlight: Steamy Joe Cafe (Monday rotation per rule). Bright blue only. No guest names or ops. Plan and indoor are objects."
 }
