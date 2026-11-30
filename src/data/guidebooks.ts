@@ -901,6 +901,92 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       { title: "Boat & Trailer Parking", url: "https://www.youtube.com/watch?v=nCJsHxMO_Ok" },
     ],
   },
+
+  // ─── THE WHISTLE STOP AT NOTCH (321 Notch Ln, Bldg 18, Unit 3) ──
+  // Starter guest guide. No network name, password, or door code in this file.
+  // Contact is the booking conversation. Brian will fill in the rest later.
+  "the-whistle-stop": {
+    id: "the-whistle-stop",
+    slug: "the-whistle-stop",
+    name: "The Whistle Stop at Notch",
+    shortName: "Whistle Stop",
+    address: "321 Notch Lane, Building 18, Unit 3, Branson West, MO 65737",
+    guestyListingId: "6b03056bac3f0e0013080487",
+    aliases: [
+      "whistle-stop",
+      "whistlestop",
+      "WhistleStop",
+      "The Whistle Stop",
+      "Whistle Stop",
+      "the whistle stop at notch",
+    ],
+    hostName: "Brian & Chantel",
+    hostBio:
+      "While you're staying with us at The Whistle Stop at Notch, message us right here in your booking conversation if you need anything.",
+    hostPhone: "",
+    hostEmail: "",
+
+    checkIn: {
+      time: "4:00 PM",
+      type: "keyless",
+      doorCode: "Sent in your booking messages before check-in.",
+      directions: "321 Notch Lane, Building 18, Unit 3, Branson West, MO 65737.",
+      parking: "Message us in your booking conversation if you need help with parking.",
+      accessNote:
+        "We have keyless entry. Your door code is sent in your booking messages before check-in, and it activates at 4:00 PM on check-in day.",
+    },
+
+    wifi: { network: "", password: "" },
+
+    appliances: {
+      coffeeMaker: { type: "" },
+      hvac: { type: "" },
+      tv: { type: "", streaming: [] },
+      washer: {},
+    },
+
+    amenities: [
+      "2 bedrooms, 2 bathrooms, sleeps 6",
+      "King bed",
+      "Queen plus two twins",
+      "Dishwasher",
+      "No fireplace",
+      "No garage",
+      "Seasonal community pool (May–September)",
+      "Catch-and-release fishing pond",
+      "Playground",
+    ],
+    houseRulesIntro: [
+      "Children and infants are welcome. This is a family condo, not an adults-only stay.",
+      "While you're staying with us, please respect the neighbors. Notch Estates is a quiet community, and it is home to many people.",
+    ],
+    houseRules: [
+      "Check-in is 4:00 PM. Checkout is 10:00 AM.",
+      "No pets.",
+      "No smoking, marijuana, or vaping inside the condo or on decks. Tobacco and vaping are permitted in the parking lot and street only, per HOA rules.",
+      "No parties or events.",
+      "Quiet hours: 10 PM – 8 AM (Notch Estates HOA).",
+      "Please take your trash to the on-site dumpster.",
+      "No unregistered guests.",
+      "No rearranging furniture.",
+      "No illegal substances.",
+      "Towels stay in the condo.",
+      "Accidents happen. Please let us know right away if something breaks. Minor issues are usually no charge. For larger issues, we'll agree on cost before you leave.",
+    ],
+    trash: "Please take your trash to the on-site dumpster.",
+    emergency: {
+      hospital: "Cox Medical Center Branson — 525 Branson Landing Blvd, Branson, MO",
+      localContact: "Message us right here in your booking conversation.",
+      call911:
+        "Call 911 for life-threatening emergencies. For non-emergency police: Stone County Sheriff (417) 357-6116.",
+    },
+    urgentCare: NOTCH_URGENT_CARE,
+
+    videos: [
+      { title: "Playground", url: "https://www.youtube.com/watch?v=unj-zG9wtdU" },
+      { title: "Private Lake Trail", url: "https://www.youtube.com/watch?v=VGmH8k_656A" },
+    ],
+  },
 };
 
 export function getGuidebook(slug: string): PropertyGuidebook | undefined {

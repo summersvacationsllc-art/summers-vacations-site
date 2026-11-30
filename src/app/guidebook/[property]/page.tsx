@@ -140,8 +140,9 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
           } catch { /* keep current behavior */ }
         })();
       }
-      // Fetch Guesty photos
-      if (gb.guestyListingId) {
+      // Whistle Stop cover is a local photo shown at its real ratio. Do not pull
+      // listing photos into the cropped strip for this slug.
+      if (gb.guestyListingId && gb.id !== "the-whistle-stop") {
         try {
           const res = await fetch(`/api/photos?listingId=${gb.guestyListingId}`);
           const data = await res.json();
@@ -186,6 +187,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
   const isHaven = prop && prop.id === 'branson-family-haven';
   const isWoodland = prop && prop.id === 'woodland-retreat';
   const isKlein = prop && prop.id === 'silver-dollar-city-adventure-escape';
+  const isWhistle = prop && prop.id === 'the-whistle-stop';
   // Silver Dollar Suite uses Adventure Escape's guidebook, adapted for the top floor only.
   const isSDC = isKlein || isSuite;
   const today = new Date();
@@ -378,11 +380,17 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                       : { background: 'rgba(0,0,0,.08)', color: '#6b7280' }}>{doorTag}</span>
                 </div>
                 )}
+                {isWhistle && (
+                  <p className="mx-3.5 mt-2 mb-0 text-[12px] text-sky-900 leading-relaxed">
+                    Keyless entry. Your door code is sent in your booking messages before check-in, and it activates at 4:00 PM on check-in day.
+                  </p>
+                )}
               </>
             ) : (
               <div className="px-4 pt-3 pb-4" style={{ background: 'linear-gradient(135deg,#0c4a6e,#0ea5e9)' }}>
                 <h1 className="font-serif text-2xl text-yellow-300" style={{ fontFamily: "'DM Serif Display', serif" }}>Welcome back to Branson! 🎣</h1>
                 <div className="text-[13px] mt-0.5 text-white">{T.tagline}</div>
+                {isWhistle && <div className="text-[13px] mt-1 text-white">{prop.name}</div>}
               </div>
             )}
 
@@ -399,6 +407,16 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                 <span className="text-sky-900 text-sm">›</span>
               </div>
             </a>
+            )}
+
+            {mode === 'guest' && isWhistle && (
+              <div className="mt-2.5 px-3.5">
+                <img
+                  src="/property-photos/whistle-stop/live-01.jpg"
+                  alt="Welcome to the Train Station sign over the bunk beds at The Whistle Stop at Notch"
+                  className="w-full h-auto rounded-lg border border-sky-200"
+                />
+              </div>
             )}
 
             {/* Photo Gallery — auto-syncs from Guesty */}
@@ -436,7 +454,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
             <div className="mx-3.5 mt-1.5 bg-white rounded-lg px-3 py-2.5 text-center border border-sky-100">
               <div className="text-[10px] uppercase tracking-wide text-sky-900 font-semibold">WiFi {hasWifiCreds ? wifiNote : ''}</div>
               {!hasWifiCreds ? (
-                <div className="text-[13px] font-bold text-sky-900 mt-0.5">Details are in your pre-arrival email.</div>
+                <div className="text-[13px] font-bold text-sky-900 mt-0.5">{isWhistle ? 'In your booking messages.' : 'Details are in your pre-arrival email.'}</div>
               ) : isActive ? (
                 <>
                   <div className="text-[10px] uppercase tracking-wide text-sky-700 mt-1">Network</div>
@@ -454,7 +472,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
             </div>
             <div className="flex gap-2 px-3.5 pt-1.5">
               <div className="flex-1 bg-white rounded-lg px-3 py-2.5 text-center border border-sky-100"><div className="text-[10px] uppercase tracking-wide text-sky-900 font-semibold">Check-out</div><div className="text-[13px] font-bold text-sky-900 mt-0.5">10 AM</div></div>
-              <div className="flex-1 bg-white rounded-lg px-3 py-2.5 text-center border border-sky-100"><div className="text-[10px] uppercase tracking-wide text-sky-900 font-semibold">{isHaven ? 'Pools' : 'Pool'}</div><div className="text-[13px] font-bold text-sky-900 mt-0.5">{isSDC ? 'Closed for the season' : isHaven ? '2 + hot tub' : '8–10PM'}</div></div>
+              <div className="flex-1 bg-white rounded-lg px-3 py-2.5 text-center border border-sky-100"><div className="text-[10px] uppercase tracking-wide text-sky-900 font-semibold">{isHaven ? 'Pools' : 'Pool'}</div><div className="text-[13px] font-bold text-sky-900 mt-0.5">{isSDC ? 'Closed for the season' : isHaven ? '2 + hot tub' : isWhistle ? 'May–Sep' : '8–10PM'}</div></div>
             </div>
             </>
             )}
@@ -538,11 +556,39 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                   <p className="text-[12px] mt-0.5" style={{ color: '#ffffff' }}>Your complete house manual</p>
                 </div>
                 <div className="px-3.5 pt-3">
+                  {isWhistle && guideItem('#fef3c7','🏡','Welcome','The Whistle Stop at Notch',
+                    'While you\'re staying with us at The Whistle Stop at Notch — 321 Notch Lane, Building 18, Unit 3, Branson West.<br><br>'+
+                    'You\'re in a two-bedroom, two-bath condo that sleeps six. Beds: a king, and a queen plus two twins. No fireplace and no garage.<br><br>'+
+                    'We\'re glad you\'re here. If you need anything during your stay, message us right here in your booking conversation.<br><br>'+
+                    '<div style="text-align:center;margin-top:10px;font-size:12px;color:#0369a1;">— Brian &amp; Chantel</div>',
+                    true)}
+                  {isWhistle && guideItem('#fef3c7','🔑','Check In / Check Out','4:00 PM arrival, 10:00 AM departure',
+                    '<strong>🛏️ Check-in:</strong> 4:00 PM<br><br>'+
+                    '<strong>🚪 Keyless entry.</strong> Your door code is sent in your booking messages before check-in. It activates at 4:00 PM on check-in day. The code is not printed in this guide.<br><br>'+
+                    'If you have any trouble with the lock, message us right here in your booking conversation.<br><br>'+
+                    '<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;">'+
+                    '<strong style="color:#b91c1c;">⏰ Check-out by 10:00 AM</strong><br>'+
+                    '<span style="color:#dc2626;font-size:12px;">Late checkout is rarely possible if guests are arriving that day. Please plan ahead.</span></div><br>'+
+                    'Questions about checkout? Message us right here in your booking conversation.<br><br>'+
+                    '<div style="text-align:center;margin-top:10px;font-size:12px;color:#0369a1;">Thank you for staying with us!<br>— Brian &amp; Chantel</div>',
+                    true)}
+                  {isWhistle && guideItem('#d1fae5','🌿','Notch Estates','Pond, playground, and the seasonal pool',
+                    '<strong>🏞️ Pond:</strong> A short walk from the property. Catch-and-release fishing is allowed. The walking trail circles the lake. Please supervise children near the water. The path down to the lake is steep and rocky — sturdy shoes are a must.<br><br>'+
+                    '<strong>🛝 Playground:</strong> Near the main pool — swings and a slide. Adult supervision is required.<br><br>'+
+                    '<strong>🏊 Pool:</strong> Community pools are seasonal, May–September. Message us in your booking conversation if you need this season\'s hours.')}
+                  {isWhistle && guideItem('#dbeafe','🎢','Around Branson','Park, shows, and groceries',
+                    '<strong>Silver Dollar City:</strong> about a mile, roughly 3 minutes by car. Turn left out to the main road and hold the left lane near the park. An Old Time Christmas lights up the park starting Nov 7.<br><br>'+
+                    '<strong>Shows and the 76 Strip:</strong> about 15–20 minutes on the same route. Branson Landing and the Titanic Museum are nearby too.<br><br>'+
+                    '<strong>Table Rock Lake:</strong> about 15–20 minutes, with marinas.<br><br>'+
+                    '<strong>Groceries and supplies:</strong> turn right out to the main road. Walmart, a grocery store, Walgreens, gas, and quick bites are all under 5 minutes away.<br><br>'+
+                    '<strong>Also nearby:</strong> Dogwood Canyon and White Water.')}
+                  {isWhistle && guideItem('#fee2e2','🧯','Safety','Extinguisher, smoke, and CO alarms',
+                    'Fire extinguisher: under the kitchen sink.<br><br>Smoke alarms and carbon monoxide alarms are in the unit.<br><br>For a life-threatening emergency, call 911. If you need us for anything that is not an emergency, message us right here in your booking conversation.')}
                   {isKlein && guideItem('#fce7f3','🎮','Game Zone & Bunk Room','Bunks, games, and the upstairs door',
                     'Bunks, games, and room to roam. It&apos;s the kids&apos; favorite space.<br /><br />'+
                     UPSTAIRS_DOWNSTAIRS_DOOR+'<br /><br />'+
                     '• Arcade cabinet, TV, and game console<br />• Foosball table<br />• Board games for rainy days<br />• Beanbag lounge<br />• Sturdy bunks with a reading light for each sleeper and fresh linens on every bunk<br />• Children&apos;s books and toys')}
-                  {isNotch && !isKlein && guideItem('#fce7f3','🎒','Things to Bring','Recommended packing list','🧴 Sunblock & bug spray<br>'+((prop && prop.id === 'remodeled-condo') ? '🪥 Toiletries<br>' : '')+'🩴 Pool/beach towels for the '+((prop && prop.id === 'remodeled-condo') ? 'pool' : 'lake')+'<br>🎣 Fishing gear if you plan to fish<br>🪵 Charcoal for the BBQ grills (not provided)<br>🧺 Cooler for lake days<br>🧼 Extra laundry detergent if doing multiple loads<br>'+((prop && prop.id === 'remodeled-condo') ? '' : '🪙 Quarters for coin laundry<br>')+'🥾 Sturdy shoes or hiking boots for the rocky trail<br><br>⏯️ <a href="https://www.youtube.com/watch?v=2DvVB7xTuNk" target="_blank" style="color:#166534;">Watch: Things to Bring video guide</a>')}
+                  {isNotch && !isKlein && !isWhistle && guideItem('#fce7f3','🎒','Things to Bring','Recommended packing list','🧴 Sunblock & bug spray<br>'+((prop && prop.id === 'remodeled-condo') ? '🪥 Toiletries<br>' : '')+'🩴 Pool/beach towels for the '+((prop && prop.id === 'remodeled-condo') ? 'pool' : 'lake')+'<br>🎣 Fishing gear if you plan to fish<br>🪵 Charcoal for the BBQ grills (not provided)<br>🧺 Cooler for lake days<br>🧼 Extra laundry detergent if doing multiple loads<br>'+((prop && prop.id === 'remodeled-condo') ? '' : '🪙 Quarters for coin laundry<br>')+'🥾 Sturdy shoes or hiking boots for the rocky trail<br><br>⏯️ <a href="https://www.youtube.com/watch?v=2DvVB7xTuNk" target="_blank" style="color:#166534;">Watch: Things to Bring video guide</a>')}
                   {isKlein && guideItem('#fef3c7','🔑','Check In / Check Out','Check-in access & departure',
                     '<strong>🛏️ Check-in:</strong> Anytime after 4:00 PM<br /><br />'+
                     '<strong>🚪 Self check-in.</strong> Instructions were emailed before arrival.<br /><br />'+
@@ -575,7 +621,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                     '💡 <strong>Turn off the lights</strong>, lock up, and close the doors behind you<br /><br />'+
                     '<div style="text-align:center;margin-top:10px;font-size:12px;color:#0369a1;">Thank you for staying with us!<br />— Brian &amp; Chantel</div>',
                     true)}
-                  {!isKlein && !isSuite && guideItem('#fef3c7','🔑','Check In / Check Out','Check-in access & departure',
+                  {!isKlein && !isSuite && !isWhistle && guideItem('#fef3c7','🔑','Check In / Check Out','Check-in access & departure',
                     '<strong>🛏️ Check-in:</strong> Anytime after 4:00 PM<br /><br />'+
                     '<strong>🔑 Door Code:</strong> '+(doorState === "ready" || doorState === "early" ? doorDisplay : "Revealed on your check-in day")+'<br /><br />'+
                     '<strong>🚪 Keyless entry</strong> — code activates at 4 PM on check-in day.<br /><br />'+
@@ -600,7 +646,8 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                     '<div style="text-align:center;margin-top:10px;font-size:12px;color:#0369a1;">Thank you for staying with us!<br />— Brian &amp; Chantel Summers</div>'
                   )}
                   {!hasWifiCreds && isKlein && guideItem('#dbeafe','📶','Wi-Fi','In your pre-arrival email','Wi-Fi details are in the check-in email sent before arrival. TVs and a game console are in the game zone.')}
-                  {!hasWifiCreds && !isKlein && guideItem('#dbeafe','📶','Wi-Fi','In your pre-arrival email','Wi-Fi details are in the check-in email sent before arrival.')}
+                  {!hasWifiCreds && isWhistle && guideItem('#dbeafe','📶','Wi-Fi','In your booking messages','Wi-Fi details are in your booking messages. Message us right here in your booking conversation if you need them.')}
+                  {!hasWifiCreds && !isKlein && !isWhistle && guideItem('#dbeafe','📶','Wi-Fi','In your pre-arrival email','Wi-Fi details are in the check-in email sent before arrival.')}
                   {hasWifiCreds && guideItem('#dbeafe','📶','WiFi & Entertainment','Network, password, streaming','<strong>Network:</strong> '+(isActive ? prop.wifi.network : 'Revealed on your check-in day')+'<br><strong>Password:</strong> '+(isActive ? (prop.wifi.password || 'Scan the Wi-Fi QR code in your unit.') : 'Revealed on your check-in day')+'<br><br>Smart TV with Roku. Netflix, Hulu, Disney+, Prime Video.'+(isKlein ? '<br><br>TVs and a game console are in the game zone.' : ''))}
                   <div className="bg-white rounded-lg mb-1 border border-sky-100 overflow-hidden">
                     <details className="group">
@@ -614,8 +661,18 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                       </summary>
                       <div className="px-3 pb-2.5 ml-9 text-[12px] text-sky-700 leading-relaxed border-t border-stone-50 pt-2">
                         <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: '8px 10px', marginBottom: 10, textAlign: 'center', fontWeight: 700, color: '#991b1b', fontSize: 15 }}>🚨 CALL 911 FOR EMERGENCIES</div>
-                        <strong>Host:</strong> Brian Summers — <a href="tel:3145650589" style={{ color: '#dc2626' }}>314-565-0589</a><br />
-                        <strong>Hospital:</strong> Cox Medical Center — 525 Branson Landing Blvd<br /><br />
+                        {isWhistle ? (
+                          <>
+                            <strong>Contact:</strong> Message us right here in your booking conversation.<br />
+                            <strong>Hospital:</strong> Cox Medical Center Branson — 525 Branson Landing Blvd, Branson, MO<br />
+                            <strong>Non-emergency police:</strong> Stone County Sheriff (417) 357-6116<br /><br />
+                          </>
+                        ) : (
+                          <>
+                            <strong>Host:</strong> Brian Summers — <a href="tel:3145650589" style={{ color: '#dc2626' }}>314-565-0589</a><br />
+                            <strong>Hospital:</strong> Cox Medical Center — 525 Branson Landing Blvd<br /><br />
+                          </>
+                        )}
                         <strong>🏥 Urgent Care &mdash; No appointment needed:</strong><br />
                         {prop.urgentCare?.map((uc, i) => (
                           <div key={i} style={{ margin: '6px 0' }}>
@@ -639,20 +696,20 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                     '<strong>Living:</strong> Open living area with a big sectional and extra seating.<br /><br />'+
                     '<strong>Desk</strong> for checking in on work.<br /><br />'+
                     'High chair and pack &apos;n play.')}
-                  {!isKlein && !isSuite && guideItem('#fef9c3','🍳','Kitchen & Supplies','Appliances, cookware & provided items','<strong>🧊 Fridge/Freezer:</strong> You shouldn&apos;t need to adjust any settings. '+(prop && prop.id === 'remodeled-condo' ? 'There are ice trays in the freezer (no ice maker).' : 'There is an icemaker in the freezer.')+'<br><br><strong>🔥 Stovetop & Oven:</strong> Both the stovetop and oven are electric.<br><br><strong>📦 Supplies Provided:</strong><br>• Roll of paper towels<br>• Dish soap<br>• One dish sponge<br>• A couple trash bags<br>• Dish cloths<br>• Drying towel<br>• Pots, pans & skillet<br>• Casserole dish<br>• Pizza pan & pizza cutter<br>• Cookie sheet, cake pan & muffin pan<br>• Crockpot<br>• Coffee pot<br>• Strainers<br>• Tupperware<br>• Blender<br>• Toaster<br>• Electric can opener<br>• Measuring cups<br>• Spatula & whisk<br>• Grilling tools<br>• Large serving utensils<br>• Silverware<br>• Dinner plates<br>• Salad plates<br>• Cereal bowls<br>• Wine glasses<br>• Coffee cups<br>• Juice glasses & tumblers<br>• Mixing bowls<br>• Cutting board<br>• Knife set<br>• Wine opener<br>• Bottle opener<br>• Potholders')}
-                  {guideItem('#d1fae5','☕',isSDC ? 'Morning Coffee' : 'Coffee Bar',prop.appliances.coffeeMaker.type,(isSDC ? (prop.appliances.coffeeMaker.instructions || '').replace(/&/g,'&amp;') : prop.appliances.coffeeMaker.instructions) + (prop.appliances.coffeeMaker.youtube ? ' ⏯️ <a href="' + prop.appliances.coffeeMaker.youtube + '" target="_blank" style="color:#166534;">Video guide</a>' : ''))}
+                  {!isKlein && !isSuite && !isWhistle && guideItem('#fef9c3','🍳','Kitchen & Supplies','Appliances, cookware & provided items','<strong>🧊 Fridge/Freezer:</strong> You shouldn&apos;t need to adjust any settings. '+(prop && prop.id === 'remodeled-condo' ? 'There are ice trays in the freezer (no ice maker).' : 'There is an icemaker in the freezer.')+'<br><br><strong>🔥 Stovetop & Oven:</strong> Both the stovetop and oven are electric.<br><br><strong>📦 Supplies Provided:</strong><br>• Roll of paper towels<br>• Dish soap<br>• One dish sponge<br>• A couple trash bags<br>• Dish cloths<br>• Drying towel<br>• Pots, pans & skillet<br>• Casserole dish<br>• Pizza pan & pizza cutter<br>• Cookie sheet, cake pan & muffin pan<br>• Crockpot<br>• Coffee pot<br>• Strainers<br>• Tupperware<br>• Blender<br>• Toaster<br>• Electric can opener<br>• Measuring cups<br>• Spatula & whisk<br>• Grilling tools<br>• Large serving utensils<br>• Silverware<br>• Dinner plates<br>• Salad plates<br>• Cereal bowls<br>• Wine glasses<br>• Coffee cups<br>• Juice glasses & tumblers<br>• Mixing bowls<br>• Cutting board<br>• Knife set<br>• Wine opener<br>• Bottle opener<br>• Potholders')}
+                  {!isWhistle && guideItem('#d1fae5','☕',isSDC ? 'Morning Coffee' : 'Coffee Bar',prop.appliances.coffeeMaker.type,(isSDC ? (prop.appliances.coffeeMaker.instructions || '').replace(/&/g,'&amp;') : prop.appliances.coffeeMaker.instructions) + (prop.appliances.coffeeMaker.youtube ? ' ⏯️ <a href="' + prop.appliances.coffeeMaker.youtube + '" target="_blank" style="color:#166534;">Video guide</a>' : ''))}
                   {isSDC && guideItem('#e0f2fe','🧺','Washer & Dryer','In the unit', (prop.appliances.washer.instructions || 'Washer and dryer are in the unit.') + (prop.appliances.washer.youtube ? '<br><br>⏯️ <a href="' + prop.appliances.washer.youtube + '" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the washer and dryer</a>' : ''))}
                   {isSDC && guideItem('#fef9c3','📡','Microwave','Kitchen', '⏯️ <a href="https://youtu.be/9LSLin-DBU4" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the microwave</a>')}
                   {isSDC && guideItem('#fce7f3','🍳','Glass-Top Range','Kitchen', '⏯️ <a href="https://youtu.be/kvYy4XFpz0s" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the glass-top range</a>')}
                   {isSDC && guideItem('#dbeafe','🧼','Dishwasher','Kitchen', 'Please load and start the dishwasher before checkout.<br><br>' + '⏯️ <a href="https://youtu.be/dVR1ssnmWco" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the dishwasher</a>')}
-                  {!isHaven && !isKlein && !isSuite && guideItem('#e0f2fe','🧺','Washer & Dryer','In-unit laundry, iron & cleaning','<strong>📍 Location:</strong> Washer and separate dryer located in the hallway by the front door.<br><br><strong>🧼 Detergent:</strong> A starter supply of detergent pods is provided. For more washes, you&apos;ll need to pick up additional pods at the store.<br><br><strong>🧹 Cleaning Supplies:</strong> Broom located next to the washer/dryer. Iron, ironing board, and vacuum cleaner are in the bedroom closets.')}
+                  {!isHaven && !isKlein && !isSuite && !isWhistle && guideItem('#e0f2fe','🧺','Washer & Dryer','In-unit laundry, iron & cleaning','<strong>📍 Location:</strong> Washer and separate dryer located in the hallway by the front door.<br><br><strong>🧼 Detergent:</strong> A starter supply of detergent pods is provided. For more washes, you&apos;ll need to pick up additional pods at the store.<br><br><strong>🧹 Cleaning Supplies:</strong> Broom located next to the washer/dryer. Iron, ironing board, and vacuum cleaner are in the bedroom closets.')}
                   {(isPenthouse) && guideItem('#fce7f3','🌸','Aroma 360','Essential oil diffuser','Aroma 360 diffuser pre-loaded. Plug in and enjoy. ⏯️ <a href="https://www.youtube.com/watch?v=Th_8nI2pdjM" target="_blank" style="color:#166534;">Demo</a>')}
                   {(isPenthouse || isRustic) && guideItem('#d1fae5','💧','Water Filter','Drinking water filtration system','Water filter system for clean drinking water. ⏯️ <a href="https://www.youtube.com/watch?v=awyb9DSggcg" target="_blank" style="color:#166534;">Demo</a>')}
                   {(isPenthouse || isRustic || isDouble) && guideItem('#fee2e2','🔥','Fireplace & Ambiance','Electric fireplace & candles','Electric fireplace with remote. Flame without heat in summer.')}
                   {prop.houseRulesIntro
                     ? guideItem('#fef3c7','📋','House Rules','Community guidelines & policies',[...prop.houseRulesIntro, ...prop.houseRules].map(s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')).join('<br><br>'))
                     : isHaven ? guideItem('#fef3c7','📋','House Rules','Community guidelines & policies','<strong>🏘️ Our Neighborhood:</strong> This home is in a residential neighborhood on Indian Point. Please be respectful of the neighbors and keep things peaceful. Quiet hours are 10 PM – 8 AM.<br><br><strong>🔨 Breakages:</strong> Accidents happen! Please let us know immediately if something breaks. Minor issues are usually no charge. Larger issues (like a TV screen) we&apos;ll agree on cost before you leave.<br><br><strong>🚭 Smoking Policy:</strong> No smoking tobacco, marijuana, or vaping inside the house or on the decks. Smoking tobacco (no marijuana) and vaping are permitted outside, away from the house (for example, in the driveway).<br><br><strong>📜 All Rules:</strong><br>• Use only plastic utensils on cookware (prevents scratching)<br>• No smoking or vaping inside the house or on the decks — outside away from the house only (e.g. the driveway)<br>• No pets<br>• No events, parties, or loud music<br>• No open flame or candles<br>• Discard all cooking oil in trash, not down drains<br>• Please take your trash to the on-site dumpster.<br>• Quiet hours: 10 PM – 8 AM<br>• No unregistered guests<br>• No food or drink in bedrooms<br>• No rearranging furniture<br>• Please wash your dishes<br>• No illegal substances on premises<br>• All towels stay in the house — do not take to pool') : guideItem('#fef3c7','📋','House Rules','Community guidelines & policies','<strong>🏘️ Our Community:</strong> We are located in a private community, and although this is a vacation destination, it&apos;s home to many people. Please respect their privacy and the right to a peaceful existence. Noise kept to a minimum between 10 PM and 8 AM.<br><br><strong>🔨 Breakages:</strong> Accidents happen! Please let us know immediately if something breaks. Minor issues are usually no charge. Larger issues (like a TV screen) we&apos;ll agree on cost before you leave.<br><br><strong>🚭 Smoking Policy:</strong> No smoking tobacco, marijuana, or vaping inside the buildings/units, on decks (front or rear), walkways, pool areas, or playgrounds. Smoking tobacco (no marijuana) and vaping are permitted in the parking lot and street only.<br><br><strong>📜 All Rules:</strong><br>• Use only plastic utensils on cookware (prevents scratching)<br>• No smoking or vaping inside or on the deck — parking lot only (per HOA rules)<br>• No pets<br>• No events, parties, or loud music<br>• No open flame or candles<br>• Discard all cooking oil in trash, not down drains<br>• Please take your trash to the on-site dumpster.<br>• Quiet hours: 10 PM – 8 AM<br>• No unregistered guests<br>• No food or drink in bedrooms<br>• No rearranging furniture<br>• Please wash your dishes<br>• No illegal substances on premises<br>• All towels stay in the condo — do not take to pool')}
-                  {(isHaven || isKlein || isSuite) ? guideItem('#ede9fe','🏠','Amenities','Home features',prop.amenities.join(' • ')) : guideItem('#ede9fe','🏊','Amenities','Pool, grill, lake, deck','Pool 8AM–10PM • Charcoal grills by pool • Private lake trail • Playground on-site')}
+                  {(isHaven || isKlein || isSuite || isWhistle) ? guideItem('#ede9fe','🏠','Amenities','Home features',prop.amenities.join(' • ')) : guideItem('#ede9fe','🏊','Amenities','Pool, grill, lake, deck','Pool 8AM–10PM • Charcoal grills by pool • Private lake trail • Playground on-site')}
                   {isSDC && guideItem('#e0f2fe','🚗','Outside & Parking','Patio, deck, and parking',
                     'Covered front patio, plus a deck with outdoor dining and Adirondack chairs.<br /><br />Charcoal grill outside only. Bring your own charcoal.<br /><br />'+prop.checkIn.parking)}
                   {isSDC && guideItem('#d1fae5','🌿','Notch Estates','Pond, trails, and the seasonal pool',
@@ -663,17 +720,17 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                     '<strong>Table Rock Lake:</strong> about 15–20 minutes, with marinas. Boat parking is back at the condo.<br /><br />'+
                     '<strong>Groceries and supplies:</strong> turn right out to the main road. Walmart, a grocery store, Walgreens, gas, and quick bites are all under 5 minutes away.<br /><br />'+
                     '<strong>Also nearby:</strong> Dogwood Canyon and White Water.')}
-                  {isNotch && !isKlein && guideItem('#dbeafe','🏊','Pool & Pavilion Rules','Hours, safety & policies','<strong>Hours:</strong> 8 AM – 10 PM daily<br><br><strong>Rules:</strong> No glass containers in the pool area. Children must be supervised at all times. No diving or running. Pool towels are provided in the unit — please do not take bath towels to the pool.<br><br>The pavilion/shelter is available for guest use. Please clean up after yourself and be considerate of other guests.')}
-                  {isNotch && !isKlein && guideItem('#d1fae5','🌿','Outdoor Recreation','Lake, trail, playground & more','<strong>🏞️ Private Lake (Pond):</strong> A short walk from the property. Catch-and-release fishing allowed. The walking trail circles the lake. Please supervise children near the water. <strong>⚠️ The path down to the lake is steep and rocky — proper footwear is a must for Ozarks terrain.</strong><br><br><strong>🚶 Walking Trail:</strong> Scenic trail circling the lake. <strong>⚠️ The trail is steep and rocky — wear sturdy shoes or hiking boots.</strong> Maintained year-round, but Ozarks terrain means uneven surfaces, roots, and rocks.<br><br><strong>🛝 Playground:</strong> Near the main pool — swings and a slide. Adult supervision required.<br><br><strong>🏀 Basketball:</strong> Court near the pool area. Basketballs are on the rack by the court.<br><br><strong>🥏 Horseshoes:</strong> Pits by the larger pool. Horseshoes are left at the pit.')}
+                  {isNotch && !isKlein && !isWhistle && guideItem('#dbeafe','🏊','Pool & Pavilion Rules','Hours, safety & policies','<strong>Hours:</strong> 8 AM – 10 PM daily<br><br><strong>Rules:</strong> No glass containers in the pool area. Children must be supervised at all times. No diving or running. Pool towels are provided in the unit — please do not take bath towels to the pool.<br><br>The pavilion/shelter is available for guest use. Please clean up after yourself and be considerate of other guests.')}
+                  {isNotch && !isKlein && !isWhistle && guideItem('#d1fae5','🌿','Outdoor Recreation','Lake, trail, playground & more','<strong>🏞️ Private Lake (Pond):</strong> A short walk from the property. Catch-and-release fishing allowed. The walking trail circles the lake. Please supervise children near the water. <strong>⚠️ The path down to the lake is steep and rocky — proper footwear is a must for Ozarks terrain.</strong><br><br><strong>🚶 Walking Trail:</strong> Scenic trail circling the lake. <strong>⚠️ The trail is steep and rocky — wear sturdy shoes or hiking boots.</strong> Maintained year-round, but Ozarks terrain means uneven surfaces, roots, and rocks.<br><br><strong>🛝 Playground:</strong> Near the main pool — swings and a slide. Adult supervision required.<br><br><strong>🏀 Basketball:</strong> Court near the pool area. Basketballs are on the rack by the court.<br><br><strong>🥏 Horseshoes:</strong> Pits by the larger pool. Horseshoes are left at the pit.')}
                   {isHaven && guideItem('#fce7f3','🎮','Games','Board games under the TV','<strong>📍 Location:</strong> Board games are stored in the slide-out section of the small table under the TV in the living room.<br><br><strong>🎲 What you will find:</strong> A selection of board games and card games for family fun. Perfect for rainy days or quiet evenings in!')}
                   {isHaven && guideItem('#dbcafe','📺','Roku Streaming','Smart TV — guest mode','<strong>All TVs in the house are set up for Roku guest mode.</strong><br><br><strong>📋 How to use:</strong><br>1. Press the Home button on the Roku remote<br>2. Select your favorite streaming app (Netflix, Hulu, Disney+, Prime Video, and more)<br>3. Sign in with your own account — your credentials are automatically removed at checkout<br>4. To switch apps, press Home and select another<br><br><strong>💡 Tip:</strong> The TV remembers nothing between guests. Sign in, enjoy, and everything is cleared when you leave!')}
-                  {!isHaven && guideItem('#dbcafe','📺','Roku Streaming','Smart TV — guest mode', ROKU_GUEST_MODE_OTHER.replace('📋 How to use:', '<strong>📋 How to use:</strong>').replace('💡 Tip:', '<strong>💡 Tip:</strong>').split('\n').join('<br>').replace('<br><strong>📋', '<br><br><strong>📋').replace('<br><strong>💡', '<br><br><strong>💡'))}
+                  {!isHaven && !isWhistle && guideItem('#dbcafe','📺','Roku Streaming','Smart TV — guest mode', ROKU_GUEST_MODE_OTHER.replace('📋 How to use:', '<strong>📋 How to use:</strong>').replace('💡 Tip:', '<strong>💡 Tip:</strong>').split('\n').join('<br>').replace('<br><strong>📋', '<br><br><strong>📋').replace('<br><strong>💡', '<br><br><strong>💡'))}
                   {isSDC && guideItem('#dbcafe','📺',STREAMING_HELP_TITLE,STREAMING_HELP_SUBTITLE,STREAMING_HELP_HTML + '<br><br>' + '⏯️ <a href="https://youtu.be/cSPPDr33s3E" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the Roku TV</a>')}
                   {isHaven && guideItem('#e0f2fe','🚗','Getting Around','Parking & layout','<strong>🅿️ Parking:</strong> ' + prop.checkIn.parking + '<br><img src="/property-photos/branson-family-haven/boat-trailer-parking.jpg" alt="Aerial photo showing the boat and trailer parking lot" style="width:100%;border-radius:8px;margin-top:6px;" loading="lazy"><br><br><strong>🏠 The Home:</strong> Branson Family Haven is a standalone house at 44 Timber Trace. The main entrance is at the front door. The downstairs living area has the kitchen, dining, and family room. Bedrooms are upstairs.<br><br><strong>🔑 Entry:</strong> Keyless entry — your door code will be sent in your booking messages before check-in. It is active at 4:00 PM on check-in day.')}
                   {isHaven && guideItem('#d1fae5','🏊','Community Amenities','2 pools, hot tub & playground','<strong>🏊 Pools & Hot Tub:</strong> 2 shared community pools and a hot tub are available for guest use. Pool 1 and the hot tub are in the cottage cluster across the paved lot; Pool 2 is behind the row of blue houses. Please follow posted rules and hours.<br><br><strong>🛝 Playground:</strong> Community playground for children. Adult supervision required.<br><br><strong>🍖 Gas Grill:</strong> Master Forge propane grill under the deck, next to the fence; see the Gas Grill card for how to use it. Propane is provided.<br><br><strong>🔥 Fire Pit:</strong> Outdoor fire pit available for guest use. Please extinguish completely after use and follow any burn restrictions.<br><br><strong>🚤 Boat & Trailer Parking:</strong> Designated parking in the upper lot by the blue shed.')}
                   
-                  {(isNotch || isSuite) && guideItem('#fef3c7','🍖','BBQ Grill','Charcoal — bring your own','Charcoal barbecue grills are available on the property. <strong>Charcoal is NOT provided</strong> — please bring your own. Clean the grill after use. Grills are shared — be considerate of other guests. Grilling tools are in the kitchen.')}
-                  {isNotch && !isKlein && guideItem('#e0f2fe','🪙','Coin Laundry','Shared facility near main pool','Coin-operated washers and dryers are located near the main pool. Machines accept quarters. A starter supply of detergent pods is provided in your unit. Additional detergent is available for purchase at the laundry facility. <strong>Hours:</strong> Available during pool hours (8 AM – 10 PM). ⏯️ <a href="https://www.youtube.com/watch?v=IlJQi1S0NRI" target="_blank" style="color:#166534;">Video walkthrough</a>')}
+                  {(isNotch || isSuite) && !isWhistle && guideItem('#fef3c7','🍖','BBQ Grill','Charcoal — bring your own','Charcoal barbecue grills are available on the property. <strong>Charcoal is NOT provided</strong> — please bring your own. Clean the grill after use. Grills are shared — be considerate of other guests. Grilling tools are in the kitchen.')}
+                  {isNotch && !isKlein && !isWhistle && guideItem('#e0f2fe','🪙','Coin Laundry','Shared facility near main pool','Coin-operated washers and dryers are located near the main pool. Machines accept quarters. A starter supply of detergent pods is provided in your unit. Additional detergent is available for purchase at the laundry facility. <strong>Hours:</strong> Available during pool hours (8 AM – 10 PM). ⏯️ <a href="https://www.youtube.com/watch?v=IlJQi1S0NRI" target="_blank" style="color:#166534;">Video walkthrough</a>')}
                   {isHaven && guideItem('#e0f2fe','🧺','Washer & Dryer','LG WashTower (WKE100HVA/01)','<strong>📍 What it is:</strong> An LG WashTower (model WKE100HVA/01), a stacked washer and dryer in one unit with one control panel in the center. It&apos;s in the house — no quarters needed.<br><br><strong>🧼 Detergent:</strong> A starter supply of detergent is provided. For multiple loads, you may need to pick up more at the store.<br><br><strong>💡 How to use:</strong> 1. Load the washer (if using a detergent pod, put it in the drum before the clothes; otherwise add HE detergent to the dispenser drawer) 2. Close the door 3. Press Power 4. Select the Normal cycle 5. Press Start/Pause. The door locks and a melody plays when the cycle is done.<br><br>' + (prop.appliances.washer.youtube ? '⏯️ <a href="' + prop.appliances.washer.youtube + '" target="_blank" rel="noopener">Watch: How to use the LG WashTower</a>' : ''))}
                   {isHaven && guideItem('#fce7f3','🍳','Whirlpool Range','Electric range — WFE515S0JS','<strong>🏷️ Model:</strong> Whirlpool WFE515S0JS electric range.<br><br><strong>🔥 How to use:</strong> The Whirlpool electric range has a smooth glass cooktop. Turn the knob to the desired heat level. The surface will glow red when hot.<br><br><strong>⚠️ Important:</strong> Use only plastic utensils on cookware to prevent scratching the glass surface. Let the cooktop cool completely before cleaning.<br><br><strong>🧹 Cleaning:</strong> Use cooktop cleaner and a soft cloth — never abrasive scrubbers.')}
                   {isHaven && guideItem('#dbeafe','🧼','Dishwasher','Whirlpool WDT730HAMZ1','<strong>🏷️ Model:</strong> Whirlpool WDT730HAMZ1 24-inch dishwasher. The controls are on the top edge of the door.<br><br><strong>📋 How to use:</strong> 1. Load dishes facing the center 2. Add detergent to the dispenser and close the lid 3. Select a cycle — Normal works for most loads, Heavy for pots and pans 4. Press Start/Resume, then push the door firmly closed within 4 seconds (if not, the Start light flashes and the cycle will not start). <strong>Options:</strong> Sani Rinse for extra sanitizing, High Temp for tough grease.<br><br><strong>💡 Tip:</strong> Please start the dishwasher before checkout with any remaining dishes.<br><br>⏯️ <a href="https://www.youtube.com/watch?v=oZQDeCHFOeo" target="_blank" rel="noopener">Watch: Whirlpool dishwasher overview</a>')}
@@ -713,7 +770,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
 
                   <div className="bg-teal-50 rounded-lg px-3.5 py-3 my-2 border border-teal-200">
                     <div className="text-[12px] font-bold text-teal-800">💡 Bundle & Save</div>
-                    <div className="text-[11px] text-teal-700 mt-1">Planning a family reunion or group trip? Book <strong>2+ units</strong> and save! All properties are in the same complex. Contact Brian for custom multi-unit pricing: <strong>314-565-0589</strong></div>
+                    <div className="text-[11px] text-teal-700 mt-1">{isWhistle ? 'Planning a family reunion or group trip? Book 2+ units and save. Message us right here in your booking conversation.' : <span>Planning a family reunion or group trip? Book <strong>2+ units</strong> and save! All properties are in the same complex. Contact Brian for custom multi-unit pricing: <strong>314-565-0589</strong></span>}</div>
                   </div>
                 </div>
               </>
@@ -895,7 +952,23 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
         )}
 
         {/* ═══ CONTACT ═══ */}
-        {tab === 'contact' && (
+        {tab === 'contact' && isWhistle && (
+          <>
+            <div className="px-4 pt-3 pb-3" style={{ background: 'linear-gradient(135deg,#0c4a6e,#0ea5e9)' }}>
+              <h1 className="font-serif text-2xl text-yellow-300" style={{ fontFamily: "'DM Serif Display', serif" }}>Contact Your Hosts</h1>
+              <p className="text-[12px] mt-0.5 text-sky-200">Brian &amp; Chantel</p>
+            </div>
+            <div className="mx-3.5 mt-3 rounded-xl px-4 py-5 text-center bg-white border border-sky-100">
+              <div className="text-[13px] font-semibold text-sky-900">While you&apos;re staying with us</div>
+              <p className="text-[13px] mt-2 text-sky-800 leading-relaxed">If you need anything, message us right here in your booking conversation. We&apos;ll get back to you as soon as we can.</p>
+              <p className="text-[13px] mt-3 text-sky-900">— Brian &amp; Chantel</p>
+            </div>
+            <div className="mx-3.5 my-2 bg-teal-50 rounded-lg px-3 py-2 border border-teal-200">
+              <div className="text-[11px] text-teal-800">For emergencies, call 911 first. For urgent but non-life-threatening issues, the urgent care info is in the Guide tab under Emergency Info.</div>
+            </div>
+          </>
+        )}
+        {tab === 'contact' && !isWhistle && (
           <>
             <div className="px-4 pt-3 pb-3" style={{ background: 'linear-gradient(135deg,#0c4a6e,#0ea5e9)' }}>
               <h1 className="font-serif text-2xl text-yellow-300" style={{ fontFamily: "'DM Serif Display', serif" }}>Contact Your Host</h1>

@@ -90,7 +90,7 @@ export const PROPERTIES: PropertyCard[] = [
     beds: "2BR",
     area: "Branson West",
     slug: "the-penthouse",
-    photo: "/property-photos/penthouse/aaa-fall-porch.jpg",
+    photo: "/property-photos/penthouse/aaa-christmas-cover.jpg",
     blurb: "Deck with mountain views and a cozy top-floor retreat.",
     bookUrl:
       "https://bransonpenthouse.guestybookings.com/en/properties?minOccupancy=1&adults=1",
@@ -104,7 +104,7 @@ export const PROPERTIES: PropertyCard[] = [
     beds: "2BR",
     area: "Branson West",
     slug: "rustic-ozark-retreat",
-    photo: "/property-photos/rustic-ozark-retreat/aaa-fall-porch.jpg",
+    photo: "/property-photos/rustic-ozark-retreat/aaa-christmas-cover.jpg",
     blurb: "Porch overlooking the Ozarks — that mountain-getaway feel.",
     bookUrl:
       "https://rusticozarkretreat.guestybookings.com/en/properties?minOccupancy=1&adults=1",
@@ -118,7 +118,7 @@ export const PROPERTIES: PropertyCard[] = [
     beds: "2BR",
     area: "Branson West",
     slug: "woodland-retreat",
-    photo: "/property-photos/woodland-retreat/aaa-fall-living.jpg",
+    photo: "/property-photos/woodland-retreat/aaa-christmas-cover.jpg",
     blurb: "Kids love the bunk room. Parents love the open living space.",
     bookUrl:
       "https://woodlandretreat.guestybookings.com/en/properties?minOccupancy=1&adults=1",
@@ -208,6 +208,21 @@ export const PROPERTIES: PropertyCard[] = [
       "Family Fun Retreat Near SDC Sleeps 14",
       "Silver Dollar Adventure Escape",
     ],
+  },
+  {
+    name: "The Whistle Stop at Notch",
+    tag: "Train Room · Bunks",
+    sleeps: "6",
+    beds: "2BR · 2BA",
+    area: "Branson West",
+    slug: "whistle-stop",
+    photo: "/property-photos/whistle-stop/live-01.jpg",
+    blurb:
+      "Notch Estates condo with a king bedroom and a train bedroom: a queen plus twin-over-twin bunks. Sleeps 6.",
+    bookUrl: "https://notchcondos.guestybookings.com/properties/6b03056bac3f0e0013080487",
+    airbnbUrl: "https://www.airbnb.com/rooms/1816989605960227773",
+    vrboUrl: "",
+    guestyAliases: ["WhistleStop", "The Whistle Stop at Notch"],
   },
 ];
 

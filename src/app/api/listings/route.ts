@@ -11,19 +11,9 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-function resolveSlug(guestyId: string, title: string, nickname: string): string {
-  const byId = Object.values(guidebooks).find((gb) => gb.guestyListingId === guestyId);
-  if (byId) return byId.slug;
-
+function propertySlug(title: string, nickname: string): string {
   const titleLower = title.toLowerCase().trim();
   const nickLower = nickname.toLowerCase().trim();
-  const byName = Object.values(guidebooks).find((gb) => {
-    const n = gb.name.toLowerCase();
-    const s = gb.shortName.toLowerCase();
-    return n === titleLower || n === nickLower || s === titleLower || s === nickLower;
-  });
-  if (byName) return byName.slug;
-
   const byProp = PROPERTIES.find((p) => {
     const n = p.name.toLowerCase();
     const aliases = (p.guestyAliases || []).map((a) => a.toLowerCase().trim());
@@ -36,8 +26,34 @@ function resolveSlug(guestyId: string, title: string, nickname: string): string 
       aliases.includes(nickLower)
     );
   });
-  if (byProp) return byProp.slug;
-  return slugify(nickname || title) || guestyId;
+  return byProp?.slug || "";
+}
+
+/**
+ * Homepage cards key off PROPERTIES.slug. A guidebook can use a different
+ * slug (the-whistle-stop vs whistle-stop). When the guidebook slug is not a
+ * property key, keep the property slug so the home still links to /property/whistle-stop.
+ * Guidebook slugs that already match a property are unchanged.
+ */
+function listingSlug(guidebookSlug: string, title: string, nickname: string): string {
+  if (PROPERTIES.some((p) => p.slug === guidebookSlug)) return guidebookSlug;
+  return propertySlug(title, nickname) || guidebookSlug;
+}
+
+function resolveSlug(guestyId: string, title: string, nickname: string): string {
+  const byId = Object.values(guidebooks).find((gb) => gb.guestyListingId === guestyId);
+  if (byId) return listingSlug(byId.slug, title, nickname);
+
+  const titleLower = title.toLowerCase().trim();
+  const nickLower = nickname.toLowerCase().trim();
+  const byName = Object.values(guidebooks).find((gb) => {
+    const n = gb.name.toLowerCase();
+    const s = gb.shortName.toLowerCase();
+    return n === titleLower || n === nickLower || s === titleLower || s === nickLower;
+  });
+  if (byName) return listingSlug(byName.slug, title, nickname);
+
+  return propertySlug(title, nickname) || slugify(nickname || title) || guestyId;
 }
 
 export type ListingCard = {
