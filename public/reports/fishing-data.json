@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "conditions": {
     "tableRock": {
-      "level": "908.94 ft (USACE 12:00 CT)"
+      "level": "908.89 ft (USACE)"
     },
     "taneycomo": {
       "generation": "~22 cfs at 12:00 CT (USACE live). Overnight ~20; afternoon peak ~22. Call SWPA 866-494-1993 before you wad.",
@@ -56,6 +56,6 @@
     "wind": "verify locally"
   },
   "tip": "Insider tip: On low morning flows on Taneycomo, drift or wade seams with a 1/16-oz micro jig (brown, black, olive or sculpin) or a zebra midge under an indicator. On Table Rock, target wind-blown transition banks with timber using a spinnerbait or glidebait in shad colors, keeping the bait moving th",
-  "source": "usace-always-on",
-  "last_verified": "2026-11-29T12:49:41-06:00"
+  "source": "scout",
+  "last_verified": "2026-11-30T05:00:36-06:00"
 }
