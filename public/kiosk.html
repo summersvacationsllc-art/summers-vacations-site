@@ -867,7 +867,7 @@ const UNITS = {
     },
   // Canonical key only. URL aliases (whistle-stop, whistlestop) resolve in
   // resolveSlug so the unit picker does not list this home three times.
-  // No how-to videos. Fire plan is in FIRE_PLANS. No door code.
+  // How-to: Ecobee only (HOWTO). Fire plan is in FIRE_PLANS. No door code.
   "the-whistle-stop": {
     name: "The Whistle Stop at Notch",
     aliases: ["the whistle stop at notch", "the whistle stop", "whistle stop", "whistlestop", "whistle-stop", "the-whistle-stop"],
@@ -932,6 +932,9 @@ const DEFAULT_UNIT = "the-penthouse";
 const BOOT_URL = "https://www.mybransonvacation.com/kiosk.html?unit=";
 
 const HOWTO = {
+  "the-whistle-stop": [
+    { title: "Ecobee Thermostat", id: "i3fdeYQORFM" }
+  ],
   "the-penthouse": [
     { title: "Coffee Bar Tour", id: "s8OHxzMKVd8" },
     { title: "Keurig K-Duo Plus", id: "9VvWwr4lEzg" },
