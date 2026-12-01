@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-30",
-  "generated_at": "2026-11-30T23:35:59+00:00",
-  "units_total": 3,
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T14:23:35-06:00",
+  "units_total": 2,
   "turnovers": [],
   "sync_status": "Live \u00b7 cleaner_id read from /api/tasks \u00b7 honest 'unassigned' shown where null"
 }
