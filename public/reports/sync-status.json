@@ -1,13 +1,14 @@
 {
   "ok": true,
-  "generated_at": "2026-12-01T02:05:37+00:00",
-  "checkedAt": "2026-11-30T20:05:37-06:00",
-  "todayCT": "2026-11-30",
-  "lastSyncAt": "2026-12-01T02:05:35+00:00",
-  "syncDataDate": "2026-11-30",
-  "liveDataDate": "2026-11-30",
+  "generated_at": "2026-12-01T06:07:48+00:00",
+  "checkedAt": "2026-12-01T00:07:48-06:00",
+  "todayCT": "2026-12-01",
+  "lastSyncAt": "2026-12-01T06:07:46+00:00",
+  "syncDataDate": "2026-12-01",
+  "liveDataDate": "2026-12-01",
   "liveSource": "github",
   "expectedInHouse": [
+    "Silver Dollar Hideaway 2026-12-01 \u2192 2026-12-05",
     "Woodland Retreat 2026-11-29 \u2192 2026-12-04"
   ],
   "kioskUnits": {
@@ -16,12 +17,12 @@
     "double-condo": null,
     "branson-family-haven": null,
     "woodland-retreat": "Woodland Retreat",
-    "scotts-unit": null,
+    "scotts-unit": "Silver Dollar Hideaway",
     "silver-dollar-adventure-escape": null,
     "silver-dollar-suite": null,
     "the-whistle-stop": null
   },
   "errors": [],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/46558398274 late=0 rebuild=success"
+  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/46588041715 late=0 rebuild=success"
 }
