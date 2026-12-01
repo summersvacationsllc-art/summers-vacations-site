@@ -1,29 +1,23 @@
 {
-  "date": "2026-11-30",
-  "generated_at": "2026-12-01T02:05:35+00:00",
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T06:07:46+00:00",
   "headline": {
-    "check_ins": 0,
-    "check_outs": 2,
+    "check_ins": 1,
+    "check_outs": 0,
     "turnovers": 0,
     "same_day_turnovers": 0,
-    "in_house_units": 1,
-    "units_total": 7
+    "in_house_units": 2,
+    "units_total": 6
   },
-  "check_ins": [],
-  "check_outs": [
-    {
-      "property": "Rustic Ozark",
-      "guests": 1,
-      "platform": "owner-guest",
-      "time": "10:00 AM"
-    },
+  "check_ins": [
     {
       "property": "Silver Dollar Hideaway",
-      "guests": 5,
+      "guests": 3,
       "platform": "airbnb2",
-      "time": "10:00 AM"
+      "time": "4:00 PM"
     }
   ],
+  "check_outs": [],
   "turnovers": [],
   "in_house": [
     {
@@ -33,6 +27,14 @@
       "check_in": "2026-11-29",
       "check_out": "2026-12-04",
       "nights": 5
+    },
+    {
+      "property": "Silver Dollar Hideaway",
+      "guests": 3,
+      "platform": "airbnb2",
+      "check_in": "2026-12-01",
+      "check_out": "2026-12-05",
+      "nights": 4
     }
   ],
   "sync_notes": {
