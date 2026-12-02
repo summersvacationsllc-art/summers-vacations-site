@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "kicker": "Hooked on Branson",
   "brand": "The daily read",
-  "hed": "The Water Is Falling",
-  "deck": "Table Rock this morning: 908.89 ft. Taneycomo still eats on a pink worm if the generators give you a window.",
+  "hed": "The Dam Is Quiet. The Trout Will Eat.",
+  "deck": "Table Rock 908.72 ft. 20 cfs through the dam at 01:00 CT. Taneycomo still eats a pink worm if the generators give you a window.",
   "play": {
-    "title": "Vertical or go trout.",
-    "body": "A jigging spoon on Table Rock is a specialist's game in January. Taneycomo will treat a first-timer better."
+    "title": "Midge. Down. Slow.",
+    "body": "Winter rainbows eat tiny and they eat on the pause. If you can't see your fly, you're fishing."
   },
   "season": {
     "name": "Winter trout",
@@ -18,21 +18,9 @@
       "Felt soles and a staff if you wad. The rocks don't care that you're on vacation."
     ]
   },
-  "tomorrow": "Tomorrow we print a new level, a new play, and whether the dam spun overnight. Open it before you drive. The water will have moved.",
-  "weekGraf": "The pool walked down from 909.28 early in the week to 908.83 this morning \u2014 about 0.45 ft off that earlier mark, still under the 915 full pool. Live USACE reading 17:00 CT: 908.83 ft, 759 cfs through the dam. Ramps are still in. Shallow coves feel a falling pool first.",
+  "tomorrow": "Tomorrow we print a new USACE level, a new play, and whether the dam spun overnight. Open it before you drive. The water will have moved.",
+  "weekGraf": "The pool walked down from 909.13 early in the week to 908.72 this morning \u2014 about 0.41 ft off that earlier mark, still under the 915 full pool. Live USACE reading 01:00 CT: 908.72 ft, 20 cfs through the dam. Ramps are still in. Shallow coves feel a falling pool first.",
   "week": [
-    {
-      "date": "2026-11-24",
-      "label": "Tue",
-      "level": "909.28",
-      "fresh": true
-    },
-    {
-      "date": "2026-11-25",
-      "label": "Wed",
-      "level": "909.17",
-      "fresh": true
-    },
     {
       "date": "2026-11-26",
       "label": "Thu",
@@ -60,30 +48,43 @@
     {
       "date": "2026-11-30",
       "label": "Mon",
-      "level": "908.83",
+      "level": "908.89",
+      "fresh": true
+    },
+    {
+      "date": "2026-12-01",
+      "label": "Tue",
+      "level": "908.81",
+      "fresh": true
+    },
+    {
+      "date": "2026-12-02",
+      "label": "Wed",
+      "level": "908.72",
       "fresh": true
     }
   ],
   "tableRock": {
     "hed": "Table Rock Lake",
-    "dek": "908.83 ft \u00b7 live USACE",
+    "dek": "908.72 ft \u00b7 live USACE",
     "now": {
-      "level": "908.83 ft (USACE 17:00 CT)",
-      "temp": "Verify at the ramp \u2014 scout does not invent dawn temps",
+      "level": "908.72 ft (USACE 01:00 CT)",
+      "temp": "Verify at the ramp \u2014 we do not invent dawn temps",
       "clarity": "Clear near the dam; arms can stain. Verify locally."
     },
     "body": [
-      "At 908.89 ft the lake is exposing more structure and hazards, particularly in the upper reaches and coves. Boaters should use caution near ramps and in the James, Kings and Long Creek arms. Clarity is excellent and surface water is now in the upper 40s to low 50s.",
-      "Bass are holding along wind-swept transition banks with timber in 20-60 ft. Glidebaits, spinnerbaits and jig/minnow combos are working when fish are present. Cover water and keep baits moving. Deeper points, gravel flats dropping into 20-40 ft and offshore structure are holding fish as the fall feed continues. Walleye and crappie reports remain steady around deeper brush and points in the 20-30 ft range."
+      "Table Rock sits at 908.72 ft this morning \u2014 a live USACE number, not a guess. Full pool is 915. Heat and a falling or hanging pool put bass on main-lake points, gravel, brush, and the first good humps in 15 to 35 feet. If you don't have electronics, you are guessing at bait.",
+      "Generation at the dam right now is 20 cfs (turbine 20). Overnight it backed off to about 20; the afternoon peak on this sheet hit 20. That pattern \u2014 quiet early, lean on it later \u2014 is the late-summer White River book.",
+      "Table Rock gets quiet and vertical. Taneycomo becomes the reason you came. This is Johnny Morris water \u2014 cold, clear, and honest."
     ]
   },
   "taneycomo": {
     "hed": "Lake Taneycomo \u2014 The Trout Water",
     "dek": "Cold tailwater \u00b7 generation is the whole game",
     "now": {
-      "temp": "Tailwater cold (typically ~50\u201354\u00b0F below the dam). Verify at the bank.",
+      "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank.",
       "clarity": "Very clear",
-      "generation": "~759 cfs at 17:00 CT (USACE live). Call SWPA 866-494-1993 before you wad."
+      "generation": "~20 cfs at 01:00 CT (USACE live). Call SWPA 866-494-1993 before you wad."
     },
     "working": [
       "Pink Power Worms",
@@ -94,13 +95,14 @@
       "PowerBait"
     ],
     "body": [
-      "Cold releases from the bottom of Table Rock keep this tailwater in the 40s, ideal for trout. Generation is the deciding factor in how you fish it. Light early flows allow wading or light-line drifting in seams and current breaks. When units come online, switch to heavier rigs and work the edges of the current.",
-      "From Table Rock Dam downstream to Fall Creek it is artificial lures and flies only \u2014 no soft plastics and no scented or natural baits. Rainbows in the 12-20 inch protected slot must be released. Below Fall Creek you can use pink worms, PowerBait and other scented baits. Brown trout numbers are strong this fall with many quality fish over 16 inches. Micro jigs, midges, scuds and small streamers produce well; night fishing with black jigs or streamers remains popular. Always call 866-494-1993 before heading out to wade."
+      "Below Table Rock Dam this is a trout river that happens to be called a lake. The water comes out of the bottom cold and gin-clear. The generators decide whether you wade or drift.",
+      "Last printed reading: 20 cfs at 01:00 CT. We will not invent the next hour. Southwestern Power keeps the live sheet. The number is 866-494-1993. Call it in the parking lot. Off or near-off: pink Power Worm, wade, kids. Two-thousand-plus: dock or boat, fish the seams.",
+      "Light line \u2014 two to six pound. Rainbows are most of the creel. Slot in the upper water: put the 12-to-20-inch rainbows back. Don't horse them in this clarity. Don't wad a rising tailrace."
     ]
   },
   "editor": {
     "stamp": "Hooked on Branson",
-    "checked": "2026-11-30",
-    "note": "Two-lake daily rebuilt from the morning fishing scout plus the prior week of files. We print a level only when the scout had one. Carry-forward mornings are labeled. No invented bite ratings. Call 866-494-1993 before wading Taneycomo."
+    "checked": "2026-12-02",
+    "note": "Always-on desk: live USACE Little Rock gage (tabrock.htm) plus seasonal playbook. No Mac scout this morning \u2014 lid-closed path. Call 866-494-1993 before wading Taneycomo."
   }
 }
