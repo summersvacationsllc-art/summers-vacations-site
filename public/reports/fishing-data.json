@@ -2,10 +2,10 @@
   "date": "2026-12-02",
   "conditions": {
     "tableRock": {
-      "level": "908.81 ft (USACE)"
+      "level": "908.71 ft (USACE)"
     },
     "taneycomo": {
-      "generation": "~6646 cfs (scout) \u2014 verify via SWPA 866-494-1993",
+      "generation": "~6860 cfs (scout) \u2014 verify via SWPA 866-494-1993",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: During minimum flow periods on Taneycomo, target seams and current breaks with 1/16- to 1/8-oz micro jigs in natural colors (brown, black, white, sculpin) or a zebra midge under an indicator. When generation kicks in, switch to heavier rigs and work the deeper seams. Always check the SW Deadline-guard carry from 2026-12-01.",
+  "tip": "Insider tip: During minimum flow periods on Taneycomo, target seams and current breaks with 1/16- to 1/8-oz micro jigs in natural colors (brown, black, white, sculpin) or a zebra midge under an indicator. When generation kicks in, switch to heavier rigs and work the deeper seams. Always check the SW",
   "source": "scout",
-  "last_verified": "2026-12-01T05:54:45-06:00"
+  "last_verified": "2026-12-02T08:04:34-06:00"
 }
