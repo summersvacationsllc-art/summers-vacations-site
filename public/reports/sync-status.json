@@ -1,17 +1,17 @@
 {
-  "ok": true,
-  "generated_at": "2026-12-02T10:54:44+00:00",
-  "checkedAt": "2026-12-02T04:54:44-06:00",
+  "ok": false,
+  "generated_at": "2026-12-02T13:16:22+00:00",
+  "checkedAt": "2026-12-02T07:16:22-06:00",
   "todayCT": "2026-12-02",
-  "lastSyncAt": "2026-12-02T10:54:42+00:00",
+  "lastSyncAt": "2026-12-02T13:16:19+00:00",
   "syncDataDate": "2026-12-02",
   "liveDataDate": "2026-12-02",
   "liveSource": "github",
   "expectedInHouse": [
-    "Penthouse 2026-12-02 \u2192 2026-12-04",
-    "Rustic Ozark 2026-12-02 \u2192 2026-12-04",
-    "Silver Dollar Hideaway 2026-12-01 \u2192 2026-12-05",
-    "Woodland Retreat 2026-11-29 \u2192 2026-12-04"
+    "Penthouse 2026-12-02 → 2026-12-04",
+    "Rustic Ozark 2026-12-02 → 2026-12-04",
+    "Silver Dollar Hideaway 2026-12-01 → 2026-12-05",
+    "Woodland Retreat 2026-11-29 → 2026-12-04"
   ],
   "kioskUnits": {
     "the-penthouse": "Penthouse",
@@ -24,7 +24,9 @@
     "silver-dollar-suite": null,
     "the-whistle-stop": null
   },
-  "errors": [],
+  "errors": [
+    "daily sync had not published guest data for today by the 7 AM CT deadline (monitor rebuilt it)"
+  ],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/46865898361 late=0 rebuild=success"
+  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/46889677235 late=1 rebuild=success"
 }
