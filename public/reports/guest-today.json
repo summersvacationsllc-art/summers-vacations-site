@@ -1,24 +1,18 @@
 {
-  "date": "2026-12-02",
-  "generated_at": "2026-12-02T15:59:39+00:00",
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T12:48:58+00:00",
   "headline": {
-    "check_ins": 2,
+    "check_ins": 1,
     "check_outs": 0,
     "turnovers": 0,
     "same_day_turnovers": 0,
     "in_house_units": 4,
-    "units_total": 6
+    "units_total": 7
   },
   "check_ins": [
     {
       "property": "Penthouse",
       "guests": 5,
-      "platform": "vrbo",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Rustic Ozark",
-      "guests": 4,
       "platform": "airbnb2",
       "time": "4:00 PM"
     }
@@ -57,6 +51,14 @@
       "check_in": "2026-12-02",
       "check_out": "2026-12-04",
       "nights": 2
+    },
+    {
+      "property": "Penthouse",
+      "guests": 5,
+      "platform": "airbnb2",
+      "check_in": "2026-12-03",
+      "check_out": "2026-12-04",
+      "nights": 1
     }
   ],
   "sync_notes": {

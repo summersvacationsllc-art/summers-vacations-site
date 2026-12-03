@@ -13,9 +13,11 @@
       "sortMinutes": 600,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6539477,
+      "lng": -93.2795662
     },
     {
       "name": "Branson's Christmas Wonderland",
@@ -31,7 +33,7 @@
       "sortMinutes": 600,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
       "ticketOk": false
     },
@@ -49,7 +51,7 @@
       "sortMinutes": 600,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -67,7 +69,7 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -85,7 +87,7 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎶",
+      "icon": "\ud83c\udfb6",
       "for": "music",
       "ticketOk": false
     },
@@ -103,7 +105,7 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -121,7 +123,7 @@
       "sortMinutes": 1020,
       "bucket": "late_afternoon",
       "chip": "comedy",
-      "icon": "😂",
+      "icon": "\ud83d\ude02",
       "for": "comedy",
       "ticketOk": false
     },
@@ -137,9 +139,11 @@
       "sortMinutes": 1020,
       "bucket": "late_afternoon",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6539477,
+      "lng": -93.2795662
     },
     {
       "name": "Branson's Christmas Wonderland",
@@ -155,7 +159,7 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
       "ticketOk": false
     },
@@ -173,7 +177,7 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "comedy",
-      "icon": "😂",
+      "icon": "\ud83d\ude02",
       "for": "comedy",
       "ticketOk": false
     },
@@ -191,7 +195,7 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -200,25 +204,27 @@
       "time": "8:00 PM",
       "venue": "Presleys' Country Jubilee",
       "venueAddress": "2920 West 76 Country Blvd",
-      "desc": "Festive country Christmas show with the Presley family’s harmonies and comedy",
+      "desc": "Festive country Christmas show with the Presley family\u2019s harmonies and comedy",
       "price": "",
       "ticketNote": "Tickets available",
       "sources": "bransonmoconcerts.com, concerts50.com (verified Thursday, December 3, 2026)",
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64035,
+      "lng": -93.24015
     }
   ],
   "freeEvents": [],
   "magazineBuilt": "2026-12-03",
-  "last_verified": "2026-12-03T06:00:45-06:00",
+  "last_verified": "2026-12-03T06:48:57-06:00",
   "status": "fresh",
   "scoutDate": "2026-12-03",
   "scoutFile": "2026-12-03.md",
   "source": "scout",
   "listHash": "e86b3aca6dda",
-  "generated_at": "2026-12-03T06:00:45-06:00"
+  "generated_at": "2026-12-03T06:48:57-06:00"
 }
