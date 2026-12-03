@@ -115,7 +115,12 @@ export async function GET() {
       .map((listing) => {
         const slug = resolveSlug(listing.guesty_id, listing.title, listing.nickname);
         const hardcoded = PROPERTIES.find((p) => p.slug === slug);
-        const name = listing.title || listing.nickname || hardcoded?.name || "Untitled";
+        // Hideaway: Guesty title is the long marketing name; the home card uses
+        // the shorter curated name so the grid title does not wrap 2–3 lines.
+        const name =
+          slug === "remodeled-condo" && hardcoded?.name
+            ? hardcoded.name
+            : listing.title || listing.nickname || hardcoded?.name || "Untitled";
         const sleeps = listing.accommodates > 0 ? String(listing.accommodates) : hardcoded?.sleeps || "?";
         return {
           guesty_id: listing.guesty_id,

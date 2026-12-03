@@ -156,7 +156,7 @@ export const PROPERTIES: PropertyCard[] = [
     vrboUrl: "https://www.vrbo.com/5183812",
   },
   {
-    name: "Remodeled Condo",
+    name: "Silver Dollar Hideaway",
     tag: "First Floor · Remodeled",
     sleeps: "6",
     beds: "2BR",
@@ -168,7 +168,13 @@ export const PROPERTIES: PropertyCard[] = [
     bookUrl: "https://notchcondos.guestybookings.com/properties/6abe3566a78519004a84f031",
     airbnbUrl: "https://www.airbnb.com/rooms/1128338659082307697",
     vrboUrl: "https://www.vrbo.com/5557690",
-    guestyAliases: ["No-Stairs Condo", "NEW Remodeled Condo w/NO Stairs", "scotts-unit"],
+    guestyAliases: [
+      "No-Stairs Condo",
+      "NEW Remodeled Condo w/NO Stairs",
+      "scotts-unit",
+      "Silver Dollar Hideaway",
+      "Silver Dollar Hideaway - Remodeled, No Stairs!",
+    ],
   },
   {
     // Top floor only of 189 Notch Ln, Bldg 21, Unit 1 (Guesty 6aea02aaf9dffe005a3939fc).
@@ -254,7 +260,7 @@ export const GALLERY_PHOTOS: { src: string; alt: string; pos?: string }[] = [
   { src: "/property-photos/branson-family-haven/DJI_0197.jpeg", alt: "Family Haven from above" },
   { src: "/property-photos/branson-family-haven/IMG_9172.jpeg", alt: "Haven living room" },
   // Scott's unit / No-Stairs Condo
-  { src: "/property-photos/scotts-unit/aaa-living.jpg", alt: "Remodeled Condo open living room" },
+  { src: "/property-photos/scotts-unit/aaa-living.jpg", alt: "Silver Dollar Hideaway open living room" },
   { src: "/property-photos/scotts-unit/aaa-kitchen.jpg", alt: "Remodeled kitchen with island" },
   { src: "/property-photos/scotts-unit/aaa-living-deck.jpg", alt: "Living room looking out to the deck" },
   // Klein's condo / Silver Dollar Adventure Escape

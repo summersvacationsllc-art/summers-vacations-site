@@ -80,7 +80,10 @@ export default function Home() {
               }) => {
                 const hardcoded = PROPERTIES.find((p) => p.slug === l.slug);
                 return {
-                  name: l.name || l.title || hardcoded?.name || "Untitled",
+                  name:
+                    l.slug === "remodeled-condo" && hardcoded?.name
+                      ? hardcoded.name
+                      : l.name || l.title || hardcoded?.name || "Untitled",
                   slug: l.slug,
                   photo: l.photo || hardcoded?.photo || null,
                   sleeps:

@@ -22,6 +22,8 @@ export interface Photo {
 
 export interface PropertyDetail {
   name: string;
+  /** Optional property-page H1 when it should be longer than the card name. */
+  heading?: string;
   tag: string;
   sleeps: string;
   beds: string;
@@ -1050,7 +1052,8 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
   },
 
   "remodeled-condo": {
-    name: "Remodeled Condo",
+    name: "Silver Dollar Hideaway",
+    heading: "Silver Dollar Hideaway - Remodeled, No Stairs!",
     tag: "✨ First Floor · Remodeled",
     sleeps: "6",
     beds: "2BR",

@@ -600,8 +600,8 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
   "remodeled-condo": {
     id: "remodeled-condo",
     slug: "remodeled-condo",
-    name: "Remodeled Condo",
-    shortName: "Scotts unit",
+    name: "Silver Dollar Hideaway",
+    shortName: "Hideaway",
     address: "289 Notch Lane, Unit 6, Branson West, MO 65737",
     guestyListingId: "6abe3566a78519004a84f031",
     aliases: [
