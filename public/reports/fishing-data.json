@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "conditions": {
     "tableRock": {
-      "level": "908.71 ft (USACE)"
+      "level": "908.69 ft (USACE)"
     },
     "taneycomo": {
-      "generation": "~6860 cfs (scout) \u2014 verify via SWPA 866-494-1993",
+      "generation": "~6800 cfs (scout) \u2014 verify via SWPA 866-494-1993",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
   },
-  "biteOfDay": "Trout on Taneycomo remain active in the cold clear water, especially during generation pulses when shad and other forage move through. Recent reports from late November show solid catches of 20\u201330 fish per trip when conditions line up, with both rainbows and quality browns showing. On Table Rock the bass bite is transitioning as fish move deeper with the cooling water and low levels exposing more ",
+  "biteOfDay": "Trout on Taneycomo stay active in the clear cold water, especially during generation when forage moves through the system. Recent local reports describe solid catches of 20-30 fish per trip on good days, with rainbows and quality browns both showing. On Table Rock, bass have moved deeper as water cools, holding on points, gravel transitions, and offshore structure in 20-40 ft.",
   "species": [
     {
       "name": "Bass",
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: During minimum flow periods on Taneycomo, target seams and current breaks with 1/16- to 1/8-oz micro jigs in natural colors (brown, black, white, sculpin) or a zebra midge under an indicator. When generation kicks in, switch to heavier rigs and work the deeper seams. Always check the SW",
+  "tip": "Insider tip: On the lighter early flows on Taneycomo, target current seams and breaks with 1/16- to 1/8-oz micro jigs in natural colors (brown, black, olive, sculpin) or a zebra midge under an indicator. When generation increases, switch to heavier rigs and longer drifts through the deeper seams. Ch",
   "source": "scout",
-  "last_verified": "2026-12-02T08:04:34-06:00"
+  "last_verified": "2026-12-03T05:00:41-06:00"
 }

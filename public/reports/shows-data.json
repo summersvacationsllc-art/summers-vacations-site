@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "shows": [
     {
       "name": "Beach Boys California Dreamin'",
@@ -260,12 +260,13 @@
     }
   ],
   "freeEvents": [],
-  "magazineBuilt": "2026-12-02",
-  "last_verified": "2026-12-02T06:20:58-06:00",
-  "status": "fresh",
+  "magazineBuilt": "2026-12-03",
+  "last_verified": "2026-12-03T05:00:41-06:00",
+  "status": "fallback",
   "scoutDate": "2026-12-02",
   "scoutFile": "2026-12-02.md",
   "source": "scout",
   "listHash": "c2365f7c9416",
-  "generated_at": "2026-12-02T06:20:58-06:00"
+  "note": "Show list from the 2026-12-02 scout (today's scout missing). Confirm times at the box office.",
+  "generated_at": "2026-12-03T05:00:41-06:00"
 }
