@@ -30,6 +30,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/property/no-stairs-condo",
+        destination: "/property/remodeled-condo",
+        permanent: true,
+      },
+      {
         source: "/guidebook/scotts-unit",
         destination: "/guidebook/remodeled-condo",
         permanent: true,
