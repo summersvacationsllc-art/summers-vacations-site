@@ -1,18 +1,81 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+// Weight-axis variable fonts from @fontsource-variable (OFL files sit beside them).
+// The previous next/font/google calls named discrete weights and did not set
+// Fraunces axes, so SOFT, WONK, and opsz are not included. Every value passed to
+// next/font/local is a literal because Turbopack reads the call at compile time.
+// unicode-range is the latin subset next/font/google applied to these families.
+const plusJakarta = localFont({
+  src: [
+    {
+      path: "../fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+      weight: "800",
+      style: "normal",
+    },
+  ],
+  display: "swap",
   variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  declarations: [
+    { prop: "font-family", value: "Plus Jakarta Sans" },
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 });
 
-const fraunces = Fraunces({
+const Fraunces = localFont({
+  src: [
+    {
+      path: "../fonts/fraunces-latin-wght-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/fraunces-latin-wght-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../fonts/fraunces-latin-wght-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  display: "swap",
   variable: "--font-fraunces",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  adjustFontFallback: "Times New Roman",
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 });
 
 const GA_MEASUREMENT_ID = "G-LGZ67283DT";
@@ -45,7 +108,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${fraunces.variable} antialiased`}
+      className={`${plusJakarta.variable} ${Fraunces.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col font-sans">
         <Script
