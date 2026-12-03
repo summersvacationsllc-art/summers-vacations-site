@@ -1,48 +1,48 @@
 {
-  "for": "2026-11-30",
-  "headline": "Monday on the Lake: Crisp Air, Sunny Skies, and Holiday Cheer",
-  "lede": "Monday, November 30 brings a beautiful sunny day to Branson with highs near 52°F and low wind — perfect for a relaxed start to the week after a stormy weekend. Enjoy the crisp morning air, take in the holiday lights at Silver Dollar City, or stroll the Branson Landing for fountain shows and waterfront dining.",
+  "for": "2026-12-03",
+  "headline": "Thursday in Branson: Mild Skies and Holiday Sparkle",
+  "lede": "Thursday, December 3 offers mild December weather with highs in the mid-50s and a chance of light rain — ideal for indoor holiday shows or a cozy lakeside drive. The Branson Daily brings you the best of what tomorrow holds for first-time visitors staying with us.",
   "heat": false,
   "featured": {
-    "title": "Silver Dollar City Christmas Lights",
-    "when": "Open until 7 PM",
+    "title": "Silver Dollar City Christmas",
+    "when": "All day",
     "where": "Silver Dollar City",
-    "why": "The park is beautifully decorated for the holidays with millions of lights, festive shows, and holiday treats — a magical experience for first-timers.",
+    "why": "Millions of lights, festive shows, and holiday treats create a magical atmosphere perfect for families and first-timers. Confirm current hours at the gate.",
     "url": "https://www.silverdollarcity.com/"
   },
   "plan": [
     {
       "when": "Dawn",
-      "title": "Catch the sunrise over Table Rock Lake",
-      "detail": "Head to the Indian Point area or a lakeside viewpoint for peaceful morning views. Water levels are stable; verify current conditions at the dock."
+      "title": "Lakeside sunrise",
+      "detail": "Quiet views over Table Rock Lake. Stable water levels; verify dock conditions locally."
     },
     {
       "when": "Afternoon",
-      "title": "Explore the Branson Landing",
-      "detail": "Walk the waterfront, watch the fountain show, and enjoy lunch at one of the lakeside spots. Holiday decorations add extra cheer."
+      "title": "Holiday lights and shows",
+      "detail": "Head to Silver Dollar City or a theater matinee. Mild temps make outdoor walking pleasant."
     },
     {
       "when": "Dusk",
-      "title": "Evening lights at Silver Dollar City",
-      "detail": "Drive over for the Christmas lights display. Park opens early for the season; confirm hours and ticket prices at the gate."
+      "title": "Evening at the Landing",
+      "detail": "Fountain shows and waterfront lights. Grab dinner and enjoy the holiday atmosphere."
     }
   ],
   "indoor": [
     {
       "name": "Legends in Concert",
-      "detail": "Tribute show with live band and costumes. Multiple shows daily.",
+      "detail": "Tribute performances with live music. Multiple shows; confirm times locally.",
       "url": "https://www.legendsinconcert.com/branson/"
     },
     {
       "name": "Shanghai Circus",
-      "detail": "Acrobatics and thrills at the Mickey Gilley Theatre.",
+      "detail": "Acrobatic thrills and family entertainment at the theater.",
       "url": "https://www.bransonmoconcerts.com/"
     },
     {
-      "name": "Branson Christmas Wonderland",
-      "detail": "Festive holiday production with music and lights.",
+      "name": "Branson Christmas Shows",
+      "detail": "Festive productions with music, lights, and holiday spirit.",
       "url": "https://www.bransonmoconcerts.com/"
     }
   ],
-  "honesty": "Editor notes prepared from current weather forecasts (NWS/Open-Meteo), existing shows-data.json, and dining-data.json. No new scouts available for 2026-11-30; carried forward verified content. Verify showtimes and park hours locally as holiday schedules can change. Restaurant spotlight: Steamy Joe Cafe (Monday rotation per rule). Bright blue only. No guest names or ops. Plan and indoor are objects."
+  "honesty": "Editor notes prepared with Open-Meteo forecast, carried-forward shows and dining data (no new scouts for 2026-12-03), and verified attractions. Restaurant spotlight: White River Fish House (Thursday rotation). No invented times or prices. Bright blue magazine style enforced. Plan and indoor are proper objects."
 }
