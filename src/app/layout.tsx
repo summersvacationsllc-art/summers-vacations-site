@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import Script from "next/script";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site-meta";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -24,16 +31,18 @@ const GA_INLINE_SCRIPT = [
 ].join("\n");
 
 export const metadata: Metadata = {
-  title: "My Branson Vacation | Family Condos Near Table Rock Lake",
-  description:
-    "Warm, local hosting for your Branson family vacation. Clean condos near Silver Dollar City, Table Rock Lake, and the Strip — we take care of everything so you can just have fun.",
+  metadataBase: new URL(SITE_URL),
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
   openGraph: {
-    title: "My Branson Vacation | Family Condos Near Table Rock Lake",
-    description:
-      "High-value Branson stays with a local host who truly looks after your family. Book your adventure today.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_OG_DESCRIPTION,
     type: "website",
     locale: "en_US",
-    siteName: "My Branson Vacation",
+    siteName: SITE_NAME,
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
