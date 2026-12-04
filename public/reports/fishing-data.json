@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "conditions": {
     "tableRock": {
-      "level": "908.66 ft (USACE 06:00 CT)"
+      "level": "908.69 ft (USACE)"
     },
     "taneycomo": {
       "generation": "~158 cfs at 06:00 CT (USACE live). Overnight ~20; afternoon peak ~158. Call SWPA 866-494-1993 before you wad.",
@@ -56,6 +56,6 @@
     "wind": "verify locally"
   },
   "tip": "Insider tip: On the lighter early flows on Taneycomo, target current seams and breaks with 1/16- to 1/8-oz micro jigs in natural colors (brown, black, olive, sculpin) or a zebra midge under an indicator. When generation increases, switch to heavier rigs and longer drifts through the deeper seams. Ch",
-  "source": "usace-always-on",
-  "last_verified": "2026-12-03T06:48:57-06:00"
+  "source": "scout",
+  "last_verified": "2026-12-04T05:06:13-06:00"
 }
