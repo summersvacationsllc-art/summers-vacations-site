@@ -119,9 +119,9 @@ export interface PropertyGuidebook {
     accessNote: string;
   };
 
+  /** Whether this home has Wi-Fi details. The network and password are server-only. */
   wifi: {
-    network: string;
-    password: string;
+    available: boolean;
   };
 
   appliances: {
@@ -282,7 +282,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       accessNote: COMMON.accessNote,
     },
 
-    wifi: { network: "MyAltice 3a35c7", password: "linen-680-659" },
+    wifi: { available: true },
 
     appliances: {
       coffeeMaker: {
@@ -343,7 +343,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       accessNote: COMMON.accessNote,
     },
 
-    wifi: { network: "MyOptimum d6d285", password: "3616-cyan-52" },
+    wifi: { available: true },
 
     appliances: {
       coffeeMaker: {
@@ -405,10 +405,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       accessNote: COMMON.accessNote,
     },
 
-    wifi: {
-      network: "Unit 7: MyOptimum d6d285 / Unit 11: MyAltice 3a35c7",
-      password: "Unit 7: 3616-cyan-52 / Unit 11: linen-680-659",
-    },
+    wifi: { available: true },
 
     appliances: {
       coffeeMaker: {
@@ -475,7 +472,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
         "We have keyless entry. Your door code will be sent in your booking messages before check-in. It is active at 4:00 PM on check-in day.",
     },
 
-    wifi: { network: "44 Timber Trace", password: "welcome44" },
+    wifi: { available: true },
 
     appliances: {
       coffeeMaker: {
@@ -564,7 +561,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       accessNote: COMMON.accessNote,
     },
 
-    wifi: { network: "My Optimum c950bf", password: "brick-148-543" },
+    wifi: { available: true },
 
     appliances: {
       coffeeMaker: {
@@ -626,7 +623,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
         "We have keyless entry. Your door code will be sent in your booking messages before check-in. It works from 4:00 PM on arrival day until 10:00 AM checkout.",
     },
 
-    wifi: { network: "MyAltice 34f945", password: "3259-lavender-11" },
+    wifi: { available: true },
 
     appliances: {
       coffeeMaker: {
@@ -736,8 +733,8 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       accessNote: `Self check-in. Instructions were emailed before arrival. Your door code opens both the front door and the stairwell door. ${UPSTAIRS_DOWNSTAIRS_DOOR}`,
     },
 
-    // Wi-Fi network and password match the in-unit kiosk.
-    wifi: { network: "midwestaf", password: "Nebraska!!" },
+    // This home has Wi-Fi details. They are served only after the stay is verified.
+    wifi: { available: true },
 
     appliances: {
       coffeeMaker: {
@@ -832,8 +829,8 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       accessNote: `Self check-in. Instructions were emailed before arrival. ${SUITE_FRONT_DOOR} ${STAIRWELL_DOORS_CLOSED}`,
     },
 
-    // No network name or password in this guidebook. Details stay in the pre-arrival email.
-    wifi: { network: "", password: "" },
+    // No Wi-Fi details in the guidebook. Details stay in the pre-arrival email.
+    wifi: { available: false },
 
     appliances: {
       coffeeMaker: {
@@ -936,7 +933,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
         "We have keyless entry. Your door code is sent in your booking messages before check-in, and it activates at 4:00 PM on check-in day.",
     },
 
-    wifi: { network: "", password: "" },
+    wifi: { available: false },
 
     appliances: {
       coffeeMaker: { type: "" },
