@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-04",
-  "generated_at": "2026-12-05T02:21:23+00:00",
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T18:52:41+00:00",
   "headline": {
-    "check_ins": 6,
-    "check_outs": 4,
+    "check_ins": 1,
+    "check_outs": 1,
     "turnovers": 0,
     "same_day_turnovers": 0,
     "in_house_units": 7,
@@ -11,37 +11,7 @@
   },
   "check_ins": [
     {
-      "property": "Indian Point",
-      "guests": 14,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Klein's condo",
-      "guests": 8,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Penthouse",
-      "guests": 2,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Rustic Ozark",
-      "guests": 5,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "WhistleStop",
-      "guests": 5,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Woodland Retreat",
+      "property": "Silver Dollar Hideaway",
       "guests": 6,
       "platform": "airbnb2",
       "time": "4:00 PM"
@@ -49,40 +19,14 @@
   ],
   "check_outs": [
     {
-      "property": "Woodland Retreat",
-      "guests": 2,
-      "platform": "airbnb2",
-      "time": "10:00 AM"
-    },
-    {
-      "property": "Penthouse",
-      "guests": 5,
-      "platform": "vrbo",
-      "time": "10:00 AM"
-    },
-    {
-      "property": "Rustic Ozark",
-      "guests": 4,
-      "platform": "airbnb2",
-      "time": "10:00 AM"
-    },
-    {
-      "property": "Penthouse",
-      "guests": 5,
+      "property": "Silver Dollar Hideaway",
+      "guests": 3,
       "platform": "airbnb2",
       "time": "10:00 AM"
     }
   ],
   "turnovers": [],
   "in_house": [
-    {
-      "property": "Silver Dollar Hideaway",
-      "guests": 3,
-      "platform": "airbnb2",
-      "check_in": "2026-12-01",
-      "check_out": "2026-12-05",
-      "nights": 4
-    },
     {
       "property": "Indian Point",
       "guests": 14,
@@ -130,6 +74,14 @@
       "check_in": "2026-12-04",
       "check_out": "2026-12-06",
       "nights": 2
+    },
+    {
+      "property": "Silver Dollar Hideaway",
+      "guests": 6,
+      "platform": "airbnb2",
+      "check_in": "2026-12-05",
+      "check_out": "2026-12-08",
+      "nights": 3
     }
   ],
   "sync_notes": {
