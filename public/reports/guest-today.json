@@ -1,13 +1,13 @@
 {
   "date": "2026-12-04",
-  "generated_at": "2026-12-04T22:44:56+00:00",
+  "generated_at": "2026-12-05T00:23:31+00:00",
   "headline": {
     "check_ins": 6,
     "check_outs": 4,
     "turnovers": 0,
     "same_day_turnovers": 0,
     "in_house_units": 7,
-    "units_total": 7
+    "units_total": 8
   },
   "check_ins": [
     {
