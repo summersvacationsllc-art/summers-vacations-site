@@ -1,7 +1,7 @@
 {
-  "for": "2026-12-03",
-  "headline": "Thursday in Branson: Mild Skies and Holiday Sparkle",
-  "lede": "Thursday, December 3 offers mild December weather with highs in the mid-50s and a chance of light rain — ideal for indoor holiday shows or a cozy lakeside drive. The Branson Daily brings you the best of what tomorrow holds for first-time visitors staying with us.",
+  "for": "2026-12-06",
+  "headline": "Sunday in Branson: Cool Rain & Warm Theater Lights",
+  "lede": "Sunday, December 6 brings cool temperatures in the low 60s with a high chance of rain — the perfect day to lean into Branson’s world-class indoor shows, cozy dining, and holiday sparkle while staying dry at the lake.",
   "heat": false,
   "featured": {
     "title": "Silver Dollar City Christmas",
@@ -13,36 +13,36 @@
   "plan": [
     {
       "when": "Dawn",
-      "title": "Lakeside sunrise",
-      "detail": "Quiet views over Table Rock Lake. Stable water levels; verify dock conditions locally."
+      "title": "Coffee & planning",
+      "detail": "Start slow with a warm drink and review show times. Steady lake levels; verify any dock conditions locally."
     },
     {
       "when": "Afternoon",
-      "title": "Holiday lights and shows",
-      "detail": "Head to Silver Dollar City or a theater matinee. Mild temps make outdoor walking pleasant."
+      "title": "Indoor holiday shows",
+      "detail": "Choose from dozens of Christmas productions. Rain makes theaters the smart choice today."
     },
     {
       "when": "Dusk",
-      "title": "Evening at the Landing",
-      "detail": "Fountain shows and waterfront lights. Grab dinner and enjoy the holiday atmosphere."
+      "title": "Lights at The Landing",
+      "detail": "Waterfront fountain and holiday lights. Covered dining options keep the evening comfortable."
     }
   ],
   "indoor": [
     {
       "name": "Legends in Concert",
-      "detail": "Tribute performances with live music. Multiple shows; confirm times locally.",
+      "detail": "Holiday tribute performances with live music. Multiple shows daily; confirm box office for exact times.",
       "url": "https://www.legendsinconcert.com/branson/"
     },
     {
       "name": "Shanghai Circus",
-      "detail": "Acrobatic thrills and family entertainment at the theater.",
+      "detail": "Acrobatic thrills and family-friendly entertainment in a climate-controlled theater.",
       "url": "https://www.bransonmoconcerts.com/"
     },
     {
       "name": "Branson Christmas Shows",
-      "detail": "Festive productions with music, lights, and holiday spirit.",
+      "detail": "Festive productions featuring music, lights, and seasonal spirit throughout December.",
       "url": "https://www.bransonmoconcerts.com/"
     }
   ],
-  "honesty": "Editor notes prepared with Open-Meteo forecast, carried-forward shows and dining data (no new scouts for 2026-12-03), and verified attractions. Restaurant spotlight: White River Fish House (Thursday rotation). No invented times or prices. Bright blue magazine style enforced. Plan and indoor are proper objects."
+  "honesty": "Editor notes prepared ahead of scouts using Open-Meteo forecast (63°F high, 87% precip), carried-forward shows/dining from 2026-12-05 data, verified Silver Dollar City holiday season, and Sunday restaurant rotation (Steamy Joe Cafe). No new scout files for 2026-12-06. Plan and indoor are proper objects per 2026-08-29 GHA fix. No guest names, no invented times/prices, bright blue only."
 }
