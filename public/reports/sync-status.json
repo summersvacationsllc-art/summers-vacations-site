@@ -1,33 +1,29 @@
 {
   "ok": true,
-  "generated_at": "2026-12-06T01:33:47+00:00",
-  "checkedAt": "2026-12-05T19:33:47-06:00",
-  "todayCT": "2026-12-05",
-  "lastSyncAt": "2026-12-06T01:33:44+00:00",
-  "syncDataDate": "2026-12-05",
-  "liveDataDate": "2026-12-05",
+  "generated_at": "2026-12-06T18:50:08+00:00",
+  "checkedAt": "2026-12-06T12:50:08-06:00",
+  "todayCT": "2026-12-06",
+  "lastSyncAt": "2026-12-06T18:50:04+00:00",
+  "syncDataDate": "2026-12-06",
+  "liveDataDate": "2026-12-06",
   "liveSource": "github",
   "expectedInHouse": [
-    "Indian Point 2026-12-04 \u2192 2026-12-06",
-    "Klein's condo 2026-12-04 \u2192 2026-12-06",
-    "Penthouse 2026-12-04 \u2192 2026-12-06",
     "Rustic Ozark 2026-12-04 \u2192 2026-12-07",
     "Silver Dollar Hideaway 2026-12-05 \u2192 2026-12-08",
-    "WhistleStop 2026-12-04 \u2192 2026-12-06",
-    "Woodland Retreat 2026-12-04 \u2192 2026-12-06"
+    "Silver Dollar Suite 2026-12-06 \u2192 2026-12-09"
   ],
   "kioskUnits": {
-    "the-penthouse": "Penthouse",
+    "the-penthouse": null,
     "rustic-ozark-retreat": "Rustic Ozark",
     "double-condo": null,
-    "branson-family-haven": "Indian Point",
-    "woodland-retreat": "Woodland Retreat",
+    "branson-family-haven": null,
+    "woodland-retreat": null,
     "scotts-unit": "Silver Dollar Hideaway",
-    "silver-dollar-adventure-escape": "Klein's condo",
-    "silver-dollar-suite": null,
-    "the-whistle-stop": "WhistleStop"
+    "silver-dollar-adventure-escape": null,
+    "silver-dollar-suite": "Silver Dollar Suite",
+    "the-whistle-stop": null
   },
   "errors": [],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/47593689305 late=0 rebuild=success"
+  "context": "guest-daily-sync run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/47687630291"
 }
