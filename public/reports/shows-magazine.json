@@ -1,17 +1,10 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
-  "hed": "Saturday full board",
-  "deck": "Today's lineup in Branson is packed with holiday cheer, featuring multiple Christmas-themed productions, family-friendly matinees, and high-energy evening tribute and variety shows. A strong mix of seasonal musicals, circus acts, and classic Branson entertainment makes it an excellent day for vacationers.",
-  "pick": {
-    "title": "The Haygoods",
-    "when": "7:30 PM",
-    "where": "Clay Cooper Theatre",
-    "why": "Easy multi-age pick.",
-    "url": "",
-    "source": "desk"
-  },
+  "hed": "Sunday show day",
+  "deck": "Family-friendly boards and indoor A/C picks. Verify Sunday times — some houses run a different schedule.",
+  "pick": null,
   "buckets": [
     {
       "id": "matinee",
@@ -267,12 +260,12 @@
   "tomorrow": "Boards reshuffle overnight — open this tab tomorrow for a fresh pick and times.",
   "editor": {
     "stamp": "Tonight in Branson desk",
-    "checked": "2026-12-05",
-    "note": "Times and seats change — confirm at the box office before you drive. Sources: scout 2026-12-05.md, shows-data board. Scout prose on file."
+    "checked": "2026-12-06",
+    "note": "Show list from the 2026-12-05 scout (today's not in yet). Confirm times at the box office."
   },
   "counts": {
     "shows": 16,
     "withTickets": 0
   },
-  "generated_at": "2026-12-05T12:52:39-06:00"
+  "generated_at": "2026-12-06T05:55:42-06:00"
 }
