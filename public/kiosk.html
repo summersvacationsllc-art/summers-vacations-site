@@ -820,7 +820,7 @@ const UNITS = {
         "Charcoal grill outside only. Bring your own charcoal."
       ],
       checkoutItems: [
-        "Load and start the dishwasher.",
+        "Please leave used dishes in the sink.",
         "Please take your trash to the on-site dumpster.",
         "Set the thermostat to 60°F for heat or 75°F for A/C.",
         "Turn off the lights, lock up, and close the doors behind you."
@@ -859,7 +859,7 @@ const UNITS = {
         "Charcoal grill outside only. Bring your own charcoal."
       ],
       checkoutItems: [
-        "Load and start the dishwasher.",
+        "Please leave used dishes in the sink.",
         "Please take your trash to the on-site dumpster.",
         "Set the thermostat to 60°F for heat or 75°F for A/C.",
         "Turn off the lights, lock up, and close the doors behind you."
@@ -1214,9 +1214,7 @@ function renderWifi() {
   const towels = unit.isHaven
     ? "Used towels on the downstairs front bathroom shower floor."
     : "Used towels on the hallway bathroom shower floor.";
-  const dishes = unit.isHaven
-    ? "Start the dishwasher with any remaining dishes."
-    : "Hand wash remaining dishes and leave them to dry. Staff will put them away.";
+  const dishes = "Please leave used dishes in the sink.";
   const smokeRule = unit.isHaven
     ? "NO SMOKING tobacco, marijuana, or vaping inside the house or on the decks."
     : "NO SMOKING tobacco, marijuana, or vaping inside buildings or units, decks (front / rear), walkways, pool areas, and playgrounds.";
@@ -1314,7 +1312,7 @@ function renderWifi() {
         <li>Use only plastic utensils on cookware (prevents scratching)</li>
         <li>Discard cooking oil in the trash — not down the drain</li>
         <li>${trashRule}</li>
-        <li>Please wash your dishes</li>
+        <li>Please leave used dishes in the sink</li>
         <li>No food or drink in the bedrooms</li>
         <li>No rearranging the furniture</li>
         <li>${towelRule}</li>

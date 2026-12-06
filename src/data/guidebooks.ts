@@ -170,7 +170,7 @@ const COMMON = {
     "Quiet hours: 10 PM – 8 AM",
     "No parties or events",
     "Pool rules must be followed at all times",
-    "Please start the dishwasher before checkout",
+    "Please leave used dishes in the sink",
   ],
   commonVideos: [
     { title: "Access Codes & Instructions", url: "https://www.youtube.com/watch?v=2DvVB7xTuNk" },
@@ -521,7 +521,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       "Quiet hours: 10 PM – 8 AM",
       "No parties or events",
       "Community pool and hot tub rules must be followed at all times",
-      "Please start the dishwasher before checkout",
+      "Please leave used dishes in the sink",
     ],
     trash: "Please take your trash to the on-site dumpster.",
     emergency: { hospital: COMMON.hospital, localContact: COMMON.localContact, call911: COMMON.call911 },
