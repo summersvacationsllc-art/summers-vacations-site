@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "kicker": "Hooked on Branson",
   "brand": "The daily read",
   "hed": "The Water Is Falling",
-  "deck": "Table Rock this morning: 908.69 ft. Taneycomo still eats on a pink worm if the generators give you a window.",
+  "deck": "Table Rock this morning: 908.87 ft. Taneycomo still eats on a pink worm if the generators give you a window.",
   "play": {
-    "title": "Midge. Down. Slow.",
-    "body": "Winter rainbows eat tiny and they eat on the pause. If you can't see your fly, you're fishing."
+    "title": "Vertical or go trout.",
+    "body": "A jigging spoon on Table Rock is a specialist's game in January. Taneycomo will treat a first-timer better."
   },
   "season": {
     "name": "Winter trout",
@@ -19,14 +19,8 @@
     ]
   },
   "tomorrow": "Tomorrow we print a new level, a new play, and whether the dam spun overnight. Open it before you drive. The water will have moved.",
-  "weekGraf": "The pool walked down from 908.89 early in the week to 908.67 this morning \u2014 about 0.22 ft off that earlier mark, still under the 915 full pool. Live USACE reading 12:00 CT: 908.67 ft, 20 cfs through the dam. Ramps are still in. Shallow coves feel a falling pool first.",
+  "weekGraf": "Table Rock held near 908.87 ft all week, a hair under full pool (915). Ramps are still in. Shallow coves feel a falling pool first.",
   "week": [
-    {
-      "date": "2026-11-29",
-      "label": "Sun",
-      "level": "908.89",
-      "fresh": false
-    },
     {
       "date": "2026-11-30",
       "label": "Mon",
@@ -60,15 +54,21 @@
     {
       "date": "2026-12-05",
       "label": "Sat",
-      "level": "908.67",
+      "level": "908.69",
+      "fresh": true
+    },
+    {
+      "date": "2026-12-06",
+      "label": "Sun",
+      "level": "908.87",
       "fresh": true
     }
   ],
   "tableRock": {
     "hed": "Table Rock Lake",
-    "dek": "908.67 ft \u00b7 live USACE",
+    "dek": "908.87 ft \u00b7 bass \u00b7 walleye \u00b7 crappie",
     "now": {
-      "level": "908.67 ft (USACE 12:00 CT)",
+      "level": "908.87 ft",
       "temp": "Verify at the ramp \u2014 scout does not invent dawn temps",
       "clarity": "Clear near the dam; arms can stain. Verify locally."
     },
@@ -83,7 +83,7 @@
     "now": {
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F below the dam). Verify at the bank.",
       "clarity": "Very clear",
-      "generation": "~20 cfs at 12:00 CT (USACE live). Call SWPA 866-494-1993 before you wad."
+      "generation": "~298 cfs on the last printed reading. Not a live hourly. Call SWPA 866-494-1993 before you wad."
     },
     "working": [
       "Pink Power Worms",
@@ -100,7 +100,7 @@
   },
   "editor": {
     "stamp": "Hooked on Branson",
-    "checked": "2026-12-05",
+    "checked": "2026-12-06",
     "note": "Two-lake daily rebuilt from the morning fishing scout plus the prior week of files. We print a level only when the scout had one. Carry-forward mornings are labeled. No invented bite ratings. Call 866-494-1993 before wading Taneycomo."
   }
 }
