@@ -17,9 +17,19 @@ export const KIOSK_UNITS: { slug: string; name: string }[] = [
   { slug: "branson-family-haven", name: "Branson Family Haven (Indian Point)" },
   { slug: "woodland-retreat", name: "Woodland Retreat" },
   { slug: "scotts-unit", name: "Silver Dollar Hideaway" },
-  { slug: "silver-dollar-city-adventure-escape", name: "Silver Dollar Adventure Escape (Klein's unit)" },
+  { slug: "silver-dollar-adventure-escape", name: "Silver Dollar Adventure Escape (Klein's unit)" },
 ];
-const UNIT_SET = new Set(KIOSK_UNITS.map((u) => u.slug));
+/**
+ * Older unit keys still accepted for beats and merged into the current unit's
+ * status, so heartbeats already stored under the legacy key are not lost.
+ */
+const LEGACY_UNIT_KEYS: Record<string, string[]> = {
+  "silver-dollar-adventure-escape": ["silver-dollar-city-adventure-escape"],
+};
+const UNIT_SET = new Set([
+  ...KIOSK_UNITS.map((u) => u.slug),
+  ...Object.values(LEGACY_UNIT_KEYS).flat(),
+]);
 
 export const PREFIX = "kiosk-heartbeats/";
 const PROBE_DIR = "_probes";
@@ -255,7 +265,8 @@ export async function kioskStatus(now = new Date()) {
     .map(({ _probe, ...d }) => { void _probe; return d; });
 
   const units: UnitStatus[] = KIOSK_UNITS.map((u) => {
-    const mine = real.filter((d) => d.unit === u.slug).sort((a, b) => b.lastSeen.localeCompare(a.lastSeen));
+    const keys = new Set([u.slug, ...(LEGACY_UNIT_KEYS[u.slug] ?? [])]);
+    const mine = real.filter((d) => keys.has(d.unit)).sort((a, b) => b.lastSeen.localeCompare(a.lastSeen));
     const top = mine[0];
     if (!top) {
       return {
