@@ -1,18 +1,18 @@
 {
-  "ok": true,
-  "generated_at": "2026-12-08T02:01:23+00:00",
-  "checkedAt": "2026-12-07T20:01:23-06:00",
+  "ok": false,
+  "generated_at": "2026-12-08T04:38:16+00:00",
+  "checkedAt": "2026-12-07T22:38:16-06:00",
   "todayCT": "2026-12-07",
-  "lastSyncAt": "2026-12-08T02:01:21+00:00",
+  "lastSyncAt": "2026-12-08T04:38:14+00:00",
   "syncDataDate": "2026-12-07",
-  "liveDataDate": "2026-12-07",
-  "liveSource": "github",
+  "liveDataDate": "2026-12-08",
+  "liveSource": "bundled",
   "expectedInHouse": [
-    "Penthouse 2026-12-07 \u2192 2026-12-11",
-    "Rustic Ozark 2026-12-07 \u2192 2026-12-11",
-    "Silver Dollar Hideaway 2026-12-05 \u2192 2026-12-08",
-    "Silver Dollar Suite 2026-12-06 \u2192 2026-12-09",
-    "Woodland Retreat 2026-12-07 \u2192 2026-12-09"
+    "Penthouse 2026-12-07 → 2026-12-11",
+    "Rustic Ozark 2026-12-07 → 2026-12-11",
+    "Silver Dollar Hideaway 2026-12-05 → 2026-12-08",
+    "Silver Dollar Suite 2026-12-06 → 2026-12-09",
+    "Woodland Retreat 2026-12-07 → 2026-12-09"
   ],
   "kioskUnits": {
     "the-penthouse": "Penthouse",
@@ -25,7 +25,10 @@
     "silver-dollar-suite": "Silver Dollar Suite",
     "the-whistle-stop": null
   },
-  "errors": [],
+  "errors": [
+    "live /api/guest-today does not match sync data after 600s: live date=2026-12-08 generated_at=2026-12-07T22:00:52-06:00 in_house=[('Penthouse', '2026-12-07', '2026-12-11'), ('Rustic Ozark', '2026-12-07', '2026-12-11'), ('Silver Dollar Suite', '2026-12-06', '2026-12-09'), ('Woodland Retreat', '2026-12-07', '2026-12-09')]; expected date=2026-12-07 generated_at=2026-12-08T04:38:14+00:00 in_house=[('Penthouse', '2026-12-07', '2026-12-11'), ('Rustic Ozark', '2026-12-07', '2026-12-11'), ('Silver Dollar Hideaway', '2026-12-05', '2026-12-08'), ('Silver Dollar Suite', '2026-12-06', '2026-12-09'), ('Woodland Retreat', '2026-12-07', '2026-12-09')]",
+    "daily sync had not published guest data for today by the 7 AM CT deadline (monitor rebuilt it)"
+  ],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/47967367482 late=0 rebuild=success"
+  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/47988058405 late=1 rebuild=success"
 }
