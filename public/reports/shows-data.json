@@ -15,7 +15,7 @@
       "sortMinutes": 600,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -33,7 +33,7 @@
       "sortMinutes": 600,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -51,7 +51,7 @@
       "sortMinutes": 600,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
       "ticketOk": false
     },
@@ -68,9 +68,10 @@
       "sortMinutes": 600,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "venueAddress": "1600 W 76 Country Blvd"
     },
     {
       "name": "Clay Cooper's Country Express Show",
@@ -86,7 +87,7 @@
       "sortMinutes": 600,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -104,7 +105,7 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -122,7 +123,7 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎶",
+      "icon": "\ud83c\udfb6",
       "for": "music",
       "ticketOk": false
     },
@@ -140,7 +141,7 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -156,9 +157,11 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6501061,
+      "lng": -93.2917365
     },
     {
       "name": "Thank You for the Music",
@@ -174,7 +177,7 @@
       "sortMinutes": 1020,
       "bucket": "late_afternoon",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -190,9 +193,11 @@
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6654,
+      "lng": -93.26219
     },
     {
       "name": "The Haygoods",
@@ -208,7 +213,7 @@
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "family",
-      "icon": "👨‍👩‍👧",
+      "icon": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
       "for": "family",
       "ticketOk": false
     },
@@ -226,7 +231,7 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -243,9 +248,10 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "venueAddress": "1600 W 76 Country Blvd"
     },
     {
       "name": "Presley's Country Christmas",
@@ -261,18 +267,18 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     }
   ],
   "freeEvents": [],
   "magazineBuilt": "2026-12-08",
-  "last_verified": "2026-12-08T06:24:27-06:00",
+  "last_verified": "2026-12-08T16:01:28-06:00",
   "status": "fresh",
   "scoutDate": "2026-12-08",
   "scoutFile": "2026-12-08.md",
   "source": "scout",
   "listHash": "4d34d7d0bfea",
-  "generated_at": "2026-12-08T06:24:27-06:00"
+  "generated_at": "2026-12-08T16:01:28-06:00"
 }
