@@ -1,52 +1,25 @@
 {
-  "date": "2026-12-07",
-  "generated_at": "2026-12-08T05:55:08+00:00",
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T06:42:07+00:00",
   "headline": {
-    "check_ins": 3,
+    "check_ins": 0,
     "check_outs": 1,
     "turnovers": 0,
     "same_day_turnovers": 0,
-    "in_house_units": 5,
+    "in_house_units": 4,
     "units_total": 8
   },
-  "check_ins": [
-    {
-      "property": "Penthouse",
-      "guests": 2,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Rustic Ozark",
-      "guests": 2,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Woodland Retreat",
-      "guests": 4,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    }
-  ],
+  "check_ins": [],
   "check_outs": [
     {
-      "property": "Rustic Ozark",
-      "guests": 5,
+      "property": "Silver Dollar Hideaway",
+      "guests": 6,
       "platform": "airbnb2",
       "time": "10:00 AM"
     }
   ],
   "turnovers": [],
   "in_house": [
-    {
-      "property": "Silver Dollar Hideaway",
-      "guests": 6,
-      "platform": "airbnb2",
-      "check_in": "2026-12-05",
-      "check_out": "2026-12-08",
-      "nights": 3
-    },
     {
       "property": "Silver Dollar Suite",
       "guests": 2,
