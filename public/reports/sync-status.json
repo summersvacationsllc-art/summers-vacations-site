@@ -1,16 +1,15 @@
 {
-  "ok": false,
-  "generated_at": "2026-12-08T05:55:11+00:00",
-  "checkedAt": "2026-12-07T23:55:11-06:00",
-  "todayCT": "2026-12-07",
-  "lastSyncAt": "2026-12-08T05:55:08+00:00",
-  "syncDataDate": "2026-12-07",
+  "ok": true,
+  "generated_at": "2026-12-08T06:42:09+00:00",
+  "checkedAt": "2026-12-08T00:42:09-06:00",
+  "todayCT": "2026-12-08",
+  "lastSyncAt": "2026-12-08T06:42:07+00:00",
+  "syncDataDate": "2026-12-08",
   "liveDataDate": "2026-12-08",
-  "liveSource": "bundled",
+  "liveSource": "github",
   "expectedInHouse": [
     "Penthouse 2026-12-07 \u2192 2026-12-11",
     "Rustic Ozark 2026-12-07 \u2192 2026-12-11",
-    "Silver Dollar Hideaway 2026-12-05 \u2192 2026-12-08",
     "Silver Dollar Suite 2026-12-06 \u2192 2026-12-09",
     "Woodland Retreat 2026-12-07 \u2192 2026-12-09"
   ],
@@ -20,14 +19,12 @@
     "double-condo": null,
     "branson-family-haven": null,
     "woodland-retreat": "Woodland Retreat",
-    "scotts-unit": "Silver Dollar Hideaway",
+    "scotts-unit": null,
     "silver-dollar-adventure-escape": null,
     "silver-dollar-suite": "Silver Dollar Suite",
     "the-whistle-stop": null
   },
-  "errors": [
-    "live /api/guest-today does not match sync data after 600s: live date=2026-12-08 generated_at=2026-12-07T22:00:52-06:00 in_house=[('Penthouse', '2026-12-07', '2026-12-11'), ('Rustic Ozark', '2026-12-07', '2026-12-11'), ('Silver Dollar Suite', '2026-12-06', '2026-12-09'), ('Woodland Retreat', '2026-12-07', '2026-12-09')]; expected date=2026-12-07 generated_at=2026-12-08T05:55:08+00:00 in_house=[('Penthouse', '2026-12-07', '2026-12-11'), ('Rustic Ozark', '2026-12-07', '2026-12-11'), ('Silver Dollar Hideaway', '2026-12-05', '2026-12-08'), ('Silver Dollar Suite', '2026-12-06', '2026-12-09'), ('Woodland Retreat', '2026-12-07', '2026-12-09')]"
-  ],
+  "errors": [],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/47997962581 late=0 rebuild=success"
+  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/48004362489 late=0 rebuild=success"
 }
