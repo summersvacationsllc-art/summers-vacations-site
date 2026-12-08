@@ -1,48 +1,48 @@
 {
-  "for": "2026-12-06",
-  "headline": "Sunday in Branson: Cool Rain & Warm Theater Lights",
-  "lede": "Sunday, December 6 brings cool temperatures in the low 60s with a high chance of rain — the perfect day to lean into Branson’s world-class indoor shows, cozy dining, and holiday sparkle while staying dry at the lake.",
+  "for": "2026-12-08",
+  "headline": "Tuesday Market Day in Cool December Branson",
+  "lede": "Tuesday, December 8 brings mild temperatures with a chance of light rain — the perfect window for the Branson Farmers Market at the Landing, followed by cozy indoor shows and lakeside views while the crowds are lighter in the off-season.",
   "heat": false,
   "featured": {
-    "title": "Silver Dollar City Christmas",
-    "when": "All day",
-    "where": "Silver Dollar City",
-    "why": "Millions of lights, festive shows, and holiday treats create a magical atmosphere perfect for families and first-timers. Confirm current hours at the gate.",
-    "url": "https://www.silverdollarcity.com/"
+    "title": "Branson Farmers Market",
+    "when": "2:30–6:30 PM",
+    "where": "South lot by Bass Pro · Branson Landing",
+    "why": "Fresh local produce, handmade goods, and small-town feel. One of the best Tuesday rhythms in the Ozarks. Free to attend.",
+    "url": "https://www.explorebranson.com/blog-explore/blog/post/branson-farmers-markets-2026/"
   },
   "plan": [
     {
       "when": "Dawn",
-      "title": "Coffee & planning",
-      "detail": "Start slow with a warm drink and review show times. Steady lake levels; verify any dock conditions locally."
+      "title": "Lake or coffee",
+      "detail": "Table Rock or Taneycomo at first light for quiet fishing. Or start with a warm drink at a local cafe. Verify lake levels locally."
     },
     {
       "when": "Afternoon",
-      "title": "Indoor holiday shows",
-      "detail": "Choose from dozens of Christmas productions. Rain makes theaters the smart choice today."
+      "title": "Landing Farmers Market",
+      "detail": "Park once and stroll the stalls for peaches, crafts, and live music. Then head to The Farmhouse Restaurant for a sit-down meal."
     },
     {
       "when": "Dusk",
-      "title": "Lights at The Landing",
-      "detail": "Waterfront fountain and holiday lights. Covered dining options keep the evening comfortable."
+      "title": "Indoor holiday show",
+      "detail": "Choose from Christmas productions or tribute acts. Theaters provide warmth and reliable entertainment. Confirm box office times."
     }
   ],
   "indoor": [
     {
+      "name": "Silver Dollar City Christmas",
+      "detail": "Millions of lights, festive shows, and holiday treats. Confirm current operating hours at the gate as it is seasonal.",
+      "url": "https://www.silverdollarcity.com/"
+    },
+    {
       "name": "Legends in Concert",
-      "detail": "Holiday tribute performances with live music. Multiple shows daily; confirm box office for exact times.",
+      "detail": "Holiday tribute performances with live music and high production value. Multiple shows; verify latest schedule.",
       "url": "https://www.legendsinconcert.com/branson/"
     },
     {
-      "name": "Shanghai Circus",
-      "detail": "Acrobatic thrills and family-friendly entertainment in a climate-controlled theater.",
-      "url": "https://www.bransonmoconcerts.com/"
-    },
-    {
-      "name": "Branson Christmas Shows",
-      "detail": "Festive productions featuring music, lights, and seasonal spirit throughout December.",
-      "url": "https://www.bransonmoconcerts.com/"
+      "name": "Titanic Museum",
+      "detail": "Climate-controlled storytelling and artifacts. A relaxing indoor classic for first-timers on cooler days.",
+      "url": "https://titanicattraction.com/branson"
     }
   ],
-  "honesty": "Editor notes prepared ahead of scouts using Open-Meteo forecast (63°F high, 87% precip), carried-forward shows/dining from 2026-12-05 data, verified Silver Dollar City holiday season, and Sunday restaurant rotation (Steamy Joe Cafe). No new scout files for 2026-12-06. Plan and indoor are proper objects per 2026-08-29 GHA fix. No guest names, no invented times/prices, bright blue only."
+  "honesty": "No fresh scout files for 2026-12-08 (carry-forward from 2026-12-07 data and prior verified reports). Editor notes prepared using Open-Meteo forecast, Tuesday Farmers Market rule (Landing 2:30–6:30 south lot), restaurant rotation (Farmhouse), and normalized plan/indoor objects. No invented times, prices, or events. Bright blue theme only. Verify showtimes and market status locally. No guest names or operations content."
 }
