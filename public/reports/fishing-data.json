@@ -2,10 +2,10 @@
   "date": "2026-12-08",
   "conditions": {
     "tableRock": {
-      "level": "908.90 ft (USACE 17:00 CT)"
+      "level": "908.89 ft (USACE)"
     },
     "taneycomo": {
-      "generation": "~20 cfs at 17:00 CT (USACE live). Overnight ~20; afternoon peak ~20. Call SWPA 866-494-1993 before you wad.",
+      "generation": "~6700 cfs (scout) \u2014 verify via SWPA 866-494-1993",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: Take advantage of the light early-morning flows on Taneycomo. Drift or wade seams and current breaks with a 1/16- to 1/8-oz micro jig in brown, black, olive or sculpin colors, or hang a zebra midge under an indicator. When generation increases in the late afternoon, switch to heavier ri Deadline-guard carry from 2026-12-07.",
-  "source": "usace-always-on",
-  "last_verified": "2026-12-07T17:58:37-06:00"
+  "tip": "Insider tip: Take advantage of the light early-morning flows on Taneycomo. Drift or wade seams and current breaks with a 1/16- to 1/8-oz micro jig in brown, black, olive or sculpin colors, or hang a zebra midge under an indicator. When generation increases in the late afternoon, switch to heavier ri",
+  "source": "scout",
+  "last_verified": "2026-12-08T06:24:27-06:00"
 }
