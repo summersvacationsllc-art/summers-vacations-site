@@ -1,33 +1,38 @@
 {
-  "date": "2026-12-08",
-  "generated_at": "2026-12-09T03:04:19+00:00",
+  "date": "2026-12-09",
+  "generated_at": "2026-12-08T22:03:48-06:00",
   "headline": {
-    "check_ins": 0,
-    "check_outs": 1,
+    "check_ins": 1,
+    "check_outs": 2,
     "turnovers": 0,
     "same_day_turnovers": 0,
-    "in_house_units": 4,
+    "in_house_units": 3,
     "units_total": 8
   },
-  "check_ins": [],
+  "check_ins": [
+    {
+      "property": "Woodland Retreat",
+      "guests": 1,
+      "platform": "owner",
+      "time": "4:00 PM"
+    }
+  ],
   "check_outs": [
     {
-      "property": "Silver Dollar Hideaway",
-      "guests": 6,
+      "property": "Silver Dollar Suite",
+      "guests": 2,
+      "platform": "website",
+      "time": "10:00 AM"
+    },
+    {
+      "property": "Woodland Retreat",
+      "guests": 4,
       "platform": "airbnb2",
       "time": "10:00 AM"
     }
   ],
   "turnovers": [],
   "in_house": [
-    {
-      "property": "Silver Dollar Suite",
-      "guests": 2,
-      "platform": "website",
-      "check_in": "2026-12-06",
-      "check_out": "2026-12-09",
-      "nights": 3
-    },
     {
       "property": "Penthouse",
       "guests": 2,
@@ -46,11 +51,11 @@
     },
     {
       "property": "Woodland Retreat",
-      "guests": 4,
-      "platform": "airbnb2",
-      "check_in": "2026-12-07",
-      "check_out": "2026-12-09",
-      "nights": 2
+      "guests": 1,
+      "platform": "owner",
+      "check_in": "2026-12-09",
+      "check_out": "2026-12-13",
+      "nights": 4
     }
   ],
   "sync_notes": {
