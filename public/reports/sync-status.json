@@ -1,17 +1,17 @@
 {
-  "ok": true,
-  "generated_at": "2026-12-09T03:04:21+00:00",
-  "checkedAt": "2026-12-08T21:04:21-06:00",
+  "ok": false,
+  "generated_at": "2026-12-09T04:37:55+00:00",
+  "checkedAt": "2026-12-08T22:37:55-06:00",
   "todayCT": "2026-12-08",
-  "lastSyncAt": "2026-12-09T03:04:19+00:00",
+  "lastSyncAt": "2026-12-09T04:37:53+00:00",
   "syncDataDate": "2026-12-08",
-  "liveDataDate": "2026-12-08",
-  "liveSource": "github",
+  "liveDataDate": "2026-12-09",
+  "liveSource": "bundled",
   "expectedInHouse": [
-    "Penthouse 2026-12-07 \u2192 2026-12-11",
-    "Rustic Ozark 2026-12-07 \u2192 2026-12-11",
-    "Silver Dollar Suite 2026-12-06 \u2192 2026-12-09",
-    "Woodland Retreat 2026-12-07 \u2192 2026-12-09"
+    "Penthouse 2026-12-07 → 2026-12-11",
+    "Rustic Ozark 2026-12-07 → 2026-12-11",
+    "Silver Dollar Suite 2026-12-06 → 2026-12-09",
+    "Woodland Retreat 2026-12-07 → 2026-12-09"
   ],
   "kioskUnits": {
     "the-penthouse": "Penthouse",
@@ -24,7 +24,10 @@
     "silver-dollar-suite": "Silver Dollar Suite",
     "the-whistle-stop": null
   },
-  "errors": [],
+  "errors": [
+    "live /api/guest-today does not match sync data after 600s: live date=2026-12-09 generated_at=2026-12-08T22:03:48-06:00 in_house=[('Penthouse', '2026-12-07', '2026-12-11'), ('Rustic Ozark', '2026-12-07', '2026-12-11'), ('Woodland Retreat', '2026-12-09', '2026-12-13')]; expected date=2026-12-08 generated_at=2026-12-09T04:37:53+00:00 in_house=[('Penthouse', '2026-12-07', '2026-12-11'), ('Rustic Ozark', '2026-12-07', '2026-12-11'), ('Silver Dollar Suite', '2026-12-06', '2026-12-09'), ('Woodland Retreat', '2026-12-07', '2026-12-09')]",
+    "daily sync had not published guest data for today by the 7 AM CT deadline (monitor rebuilt it)"
+  ],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/48218014802 late=0 rebuild=success"
+  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/48229901996 late=1 rebuild=success"
 }
