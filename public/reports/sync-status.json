@@ -1,15 +1,16 @@
 {
   "ok": true,
-  "generated_at": "2026-12-10T05:56:55+00:00",
-  "checkedAt": "2026-12-09T23:56:55-06:00",
-  "todayCT": "2026-12-09",
-  "lastSyncAt": "2026-12-10T05:56:53+00:00",
-  "syncDataDate": "2026-12-09",
-  "liveDataDate": "2026-12-09",
+  "generated_at": "2026-12-10T07:15:41+00:00",
+  "checkedAt": "2026-12-10T01:15:41-06:00",
+  "todayCT": "2026-12-10",
+  "lastSyncAt": "2026-12-10T07:15:39+00:00",
+  "syncDataDate": "2026-12-10",
+  "liveDataDate": "2026-12-10",
   "liveSource": "github",
   "expectedInHouse": [
     "Penthouse 2026-12-07 \u2192 2026-12-11",
     "Rustic Ozark 2026-12-07 \u2192 2026-12-11",
+    "WhistleStop 2026-12-10 \u2192 2026-12-12",
     "Woodland Retreat 2026-12-09 \u2192 2026-12-13"
   ],
   "kioskUnits": {
@@ -21,9 +22,9 @@
     "scotts-unit": null,
     "silver-dollar-adventure-escape": null,
     "silver-dollar-suite": null,
-    "the-whistle-stop": null
+    "the-whistle-stop": "WhistleStop"
   },
   "errors": [],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/48483401923 late=0 rebuild=success"
+  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/48494072855 late=0 rebuild=success"
 }
