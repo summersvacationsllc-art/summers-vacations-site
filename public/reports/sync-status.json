@@ -1,17 +1,16 @@
 {
-  "ok": false,
-  "generated_at": "2026-12-09T04:37:55+00:00",
-  "checkedAt": "2026-12-08T22:37:55-06:00",
-  "todayCT": "2026-12-08",
-  "lastSyncAt": "2026-12-09T04:37:53+00:00",
-  "syncDataDate": "2026-12-08",
+  "ok": true,
+  "generated_at": "2026-12-10T01:02:56+00:00",
+  "checkedAt": "2026-12-09T19:02:56-06:00",
+  "todayCT": "2026-12-09",
+  "lastSyncAt": "2026-12-10T01:02:49+00:00",
+  "syncDataDate": "2026-12-09",
   "liveDataDate": "2026-12-09",
-  "liveSource": "bundled",
+  "liveSource": "github",
   "expectedInHouse": [
-    "Penthouse 2026-12-07 → 2026-12-11",
-    "Rustic Ozark 2026-12-07 → 2026-12-11",
-    "Silver Dollar Suite 2026-12-06 → 2026-12-09",
-    "Woodland Retreat 2026-12-07 → 2026-12-09"
+    "Penthouse 2026-12-07 \u2192 2026-12-11",
+    "Rustic Ozark 2026-12-07 \u2192 2026-12-11",
+    "Woodland Retreat 2026-12-09 \u2192 2026-12-13"
   ],
   "kioskUnits": {
     "the-penthouse": "Penthouse",
@@ -21,13 +20,10 @@
     "woodland-retreat": "Woodland Retreat",
     "scotts-unit": null,
     "silver-dollar-adventure-escape": null,
-    "silver-dollar-suite": "Silver Dollar Suite",
+    "silver-dollar-suite": null,
     "the-whistle-stop": null
   },
-  "errors": [
-    "live /api/guest-today does not match sync data after 600s: live date=2026-12-09 generated_at=2026-12-08T22:03:48-06:00 in_house=[('Penthouse', '2026-12-07', '2026-12-11'), ('Rustic Ozark', '2026-12-07', '2026-12-11'), ('Woodland Retreat', '2026-12-09', '2026-12-13')]; expected date=2026-12-08 generated_at=2026-12-09T04:37:53+00:00 in_house=[('Penthouse', '2026-12-07', '2026-12-11'), ('Rustic Ozark', '2026-12-07', '2026-12-11'), ('Silver Dollar Suite', '2026-12-06', '2026-12-09'), ('Woodland Retreat', '2026-12-07', '2026-12-09')]",
-    "daily sync had not published guest data for today by the 7 AM CT deadline (monitor rebuilt it)"
-  ],
+  "errors": [],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/48229901996 late=1 rebuild=success"
+  "context": "guest-daily-sync run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/48445009912"
 }
