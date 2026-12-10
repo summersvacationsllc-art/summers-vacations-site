@@ -1,17 +1,10 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
-  "hed": "Midweek on the 76",
-  "deck": "Today's lineup in Branson features a strong mix of holiday-themed productions and variety shows, with multiple matinee options in the morning and afternoon plus several evening performances perfect for Christmas vacationers.",
-  "pick": {
-    "title": "Clay Cooper's Country Express Show",
-    "when": "7:30 PM",
-    "where": "Clay Cooper Theatre",
-    "why": "Core Branson mainstage energy.",
-    "url": "",
-    "source": "desk"
-  },
+  "hed": "Thursday warm-up",
+  "deck": "Pre-weekend energy on the Strip. Pick one matinee or go straight to an evening show.",
+  "pick": null,
   "buckets": [
     {
       "id": "matinee",
@@ -263,12 +256,12 @@
   "tomorrow": "Boards reshuffle overnight — open this tab tomorrow for a fresh pick and times.",
   "editor": {
     "stamp": "Tonight in Branson desk",
-    "checked": "2026-12-09",
-    "note": "Times and seats change — confirm at the box office before you drive. Sources: scout 2026-12-09.md, shows-data board. Scout prose on file."
+    "checked": "2026-12-10",
+    "note": "Show list from the 2026-12-09 scout (today's not in yet). Confirm times at the box office."
   },
   "counts": {
     "shows": 15,
     "withTickets": 0
   },
-  "generated_at": "2026-12-09T19:02:48-06:00"
+  "generated_at": "2026-12-10T05:00:11-06:00"
 }
