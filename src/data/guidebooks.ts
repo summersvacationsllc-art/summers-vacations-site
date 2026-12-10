@@ -130,6 +130,8 @@ export interface PropertyGuidebook {
     tv: { type: string; streaming: string[] };
     washer: { instructions?: string; youtube?: string };
     stove?: string;
+    /** Optional kitchen-section text (e.g. a short dishwasher note). */
+    dishwasher?: string;
     fireplace?: { type: string; youtube?: string };
     waterFilter?: { youtube?: string };
     aroma360?: { youtube?: string };
@@ -943,6 +945,7 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       hvac: { type: "" },
       tv: { type: "", streaming: [] },
       washer: {},
+      dishwasher: "The condo has a full kitchen with a dishwasher.",
     },
 
     amenities: [
