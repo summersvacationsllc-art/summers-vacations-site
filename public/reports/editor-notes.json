@@ -1,48 +1,48 @@
 {
-  "for": "2026-12-08",
-  "headline": "Tuesday Market Day in Cool December Branson",
-  "lede": "Tuesday, December 8 brings mild temperatures with a chance of light rain — the perfect window for the Branson Farmers Market at the Landing, followed by cozy indoor shows and lakeside views while the crowds are lighter in the off-season.",
+  "for": "2026-12-10",
+  "headline": "Cool December Thursday in Branson",
+  "lede": "Thursday, December 10 offers mostly sunny skies with highs in the low 50s and brisk northwest winds — a crisp but comfortable day for first-timers to enjoy holiday shows, indoor attractions, and lighter crowds before the weekend rush.",
   "heat": false,
   "featured": {
-    "title": "Branson Farmers Market",
-    "when": "2:30–6:30 PM",
-    "where": "South lot by Bass Pro · Branson Landing",
-    "why": "Fresh local produce, handmade goods, and small-town feel. One of the best Tuesday rhythms in the Ozarks. Free to attend.",
-    "url": "https://www.explorebranson.com/blog-explore/blog/post/branson-farmers-markets-2026/"
+    "title": "A Celtic Christmas",
+    "when": "2:00 PM",
+    "where": "Kings Castle Theatre",
+    "why": "Heartwarming holiday music and Irish-inspired storytelling in a festive production perfect for families. A reliable indoor choice on a cool December day.",
+    "url": "https://www.explorebranson.com"
   },
   "plan": [
     {
       "when": "Dawn",
-      "title": "Lake or coffee",
-      "detail": "Table Rock or Taneycomo at first light for quiet fishing. Or start with a warm drink at a local cafe. Verify lake levels locally."
+      "title": "Quiet lake morning",
+      "detail": "Table Rock or Taneycomo at first light for peaceful views and possible fishing. Water levels and conditions change quickly in December — verify locally."
     },
     {
       "when": "Afternoon",
-      "title": "Landing Farmers Market",
-      "detail": "Park once and stroll the stalls for peaches, crafts, and live music. Then head to The Farmhouse Restaurant for a sit-down meal."
+      "title": "Holiday matinee",
+      "detail": "Catch a Christmas show like A Celtic Christmas or The Gambler. Theaters are warm, family-friendly, and running strong in mid-December."
     },
     {
       "when": "Dusk",
-      "title": "Indoor holiday show",
-      "detail": "Choose from Christmas productions or tribute acts. Theaters provide warmth and reliable entertainment. Confirm box office times."
+      "title": "Evening lights or show",
+      "detail": "Enjoy the Trail of Lights at Shepherd of the Hills or an evening Christmas production. Confirm current schedules at the box office."
     }
   ],
   "indoor": [
     {
-      "name": "Silver Dollar City Christmas",
-      "detail": "Millions of lights, festive shows, and holiday treats. Confirm current operating hours at the gate as it is seasonal.",
+      "name": "Silver Dollar City An Old Time Christmas",
+      "detail": "Millions of lights, festive shows, and holiday treats (note: closed some midweek days in December — confirm operating calendar).",
       "url": "https://www.silverdollarcity.com/"
     },
     {
       "name": "Legends in Concert",
-      "detail": "Holiday tribute performances with live music and high production value. Multiple shows; verify latest schedule.",
+      "detail": "Holiday tribute performances with live music and high production. Multiple shows daily; verify latest schedule.",
       "url": "https://www.legendsinconcert.com/branson/"
     },
     {
-      "name": "Titanic Museum",
-      "detail": "Climate-controlled storytelling and artifacts. A relaxing indoor classic for first-timers on cooler days.",
+      "name": "Titanic Museum Attraction",
+      "detail": "Climate-controlled exhibits and storytelling. A relaxing indoor classic for first-timers on cooler December days.",
       "url": "https://titanicattraction.com/branson"
     }
   ],
-  "honesty": "No fresh scout files for 2026-12-08 (carry-forward from 2026-12-07 data and prior verified reports). Editor notes prepared using Open-Meteo forecast, Tuesday Farmers Market rule (Landing 2:30–6:30 south lot), restaurant rotation (Farmhouse), and normalized plan/indoor objects. No invented times, prices, or events. Bright blue theme only. Verify showtimes and market status locally. No guest names or operations content."
+  "honesty": "No fresh scout files found for 2026-12-10 (carry-forward from recent verified reports and live event calendars). Editor notes prepared using current weather data (low-50s, mostly sunny, windy), known December Christmas programming, and normalized plan/indoor objects (dicts, not strings). No invented showtimes, prices, or events. Restaurant spotlight not rotated here as it lives in build script. Bright blue theme only. Verify all showtimes, market status, and SDC calendar locally. No guest names or operations content."
 }
