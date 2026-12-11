@@ -233,23 +233,24 @@ export const PROPERTIES: PropertyCard[] = [
 ];
 
 /** Real property photos for the mosaic / gallery strip (2–3 per property folder).
- *  `pos` = CSS object-position for the square/4:5 crops (keeps the subject in frame). */
-export const GALLERY_PHOTOS: { src: string; alt: string; pos?: string }[] = [
-  // Penthouse
-  { src: "/property-photos/penthouse/aaa-fall-porch.jpg", alt: "Penthouse porch dressed for fall" },
-  { src: "/property-photos/penthouse/aaa-fall-coffee.jpg", alt: "Coffee nook with fall garland", pos: "50% 20%" },
-  { src: "/property-photos/penthouse/aaa-fall-living.jpg", alt: "Living room with fall pillows" },
-  // Rustic Ozark
-  { src: "/property-photos/rustic-ozark-retreat/aaa-fall-porch.jpg", alt: "Rustic porch dressed for fall" },
+ *  `pos` = CSS object-position for the square/4:5 crops (keeps the subject in frame).
+ *  `fit: "contain"` shows the whole photo (letterboxed) instead of cropping it to the tile. */
+export const GALLERY_PHOTOS: { src: string; alt: string; pos?: string; fit?: "contain" }[] = [
+  // Penthouse — 2026 Christmas (host grid uses the first three)
+  { src: "/property-photos/penthouse/aaa-xmas-porch.jpg", alt: "Penthouse entry porch decorated for Christmas", fit: "contain" },
+  { src: "/property-photos/penthouse/aaa-xmas-coffee.jpg", alt: "Penthouse coffee bar decorated for Christmas", fit: "contain" },
+  { src: "/property-photos/penthouse/aaa-xmas-living.jpg", alt: "Penthouse living room decorated for Christmas", fit: "contain" },
+  // Rustic Ozark — porch and living have 2026 Christmas photos; deck does not
+  { src: "/property-photos/rustic-ozark-retreat/aaa-xmas-porch.jpg", alt: "Rustic Ozark Retreat front entry decorated for Christmas", fit: "contain" },
   { src: "/property-photos/rustic-ozark-retreat/aaa-fall-deck.jpg", alt: "Covered deck with fall garland" },
-  { src: "/property-photos/rustic-ozark-retreat/aaa-fall-living.jpg", alt: "Living room with fall pillows" },
-  // Woodland
+  { src: "/property-photos/rustic-ozark-retreat/aaa-xmas-living.jpg", alt: "Rustic Ozark Retreat living room decorated for Christmas", fit: "contain" },
+  // Woodland — kitchen has a 2026 Christmas photo; deck and living room do not
   { src: "/property-photos/woodland-retreat/aaa-fall-deck.jpg", alt: "Woodland deck in the trees" },
   { src: "/property-photos/woodland-retreat/aaa-fall-living.jpg", alt: "Living room dressed for fall" },
-  { src: "/property-photos/woodland-retreat/aaa-fall-kitchen.jpg", alt: "Kitchen with pumpkin-patch sign" },
-  // Extra deck views (Penthouse + Rustic)
-  { src: "/property-photos/penthouse/aaa-fall-deck.jpg", alt: "Penthouse deck with mountain views" },
-  { src: "/property-photos/penthouse/aaa-fall-deck.jpg", alt: "Penthouse deck dressed for fall" },
+  { src: "/property-photos/woodland-retreat/aaa-xmas-kitchen.jpg", alt: "Woodland kitchen with Christmas accents", fit: "contain" },
+  // Extra deck views (Penthouse Christmas deck; Rustic deck stays fall)
+  { src: "/property-photos/penthouse/aaa-xmas-deck.jpg", alt: "Penthouse covered deck with forest views", fit: "contain" },
+  { src: "/property-photos/penthouse/aaa-xmas-deck.jpg", alt: "Penthouse deck with Christmas garland", fit: "contain" },
   { src: "/property-photos/rustic-ozark-retreat/aaa-fall-deck.jpg", alt: "Rustic covered deck with fall garland" },
   // Double Condo
   { src: "/property-photos/double-condo/aaa-doublecondo.jpg", alt: "Double condo living area" },
