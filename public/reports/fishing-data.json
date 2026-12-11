@@ -2,7 +2,7 @@
   "date": "2026-12-11",
   "conditions": {
     "tableRock": {
-      "level": "908.88 ft (USACE 21:00 CT)"
+      "level": "908.9 ft (USACE)"
     },
     "taneycomo": {
       "generation": "~22 cfs at 21:00 CT (USACE live). Overnight ~20; afternoon peak ~2,764. Call SWPA 866-494-1993 before you wad.",
@@ -10,7 +10,7 @@
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
   },
-  "biteOfDay": "Quality brown trout and fresh rainbows are responding well to natural presentations in the seams and current breaks during lighter flows. Recent local patterns show consistent catches when anglers match the generation rhythm and fish clean. On Table Rock, bass hold on points and offshore structure as surface temps stay in the upper 40s to low 50s.",
+  "biteOfDay": "Quality brown trout and fresh-stocked rainbows are responding well to natural presentations in the seams and current breaks during lighter flows. Recent local patterns show consistent catches when anglers time the water right and fish clean. On Table Rock, bass hold on points and offshore structure as surface temps stay in the upper 40s to low 50s.",
   "species": [
     {
       "name": "Bass",
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: Fish the early low-flow windows on Taneycomo with a 1/16-oz micro jig (brown, olive, black, or sculpin) drifted slowly along seams or under an indicator with a zebra midge. Switch to heavier rigs and longer drifts when generation increases later in the day. Always confirm the current sc Deadline-guard carry from 2026-12-10.",
-  "source": "usace-always-on",
-  "last_verified": "2026-12-10T21:45:02-06:00"
+  "tip": "Insider tip: Fish the early low-flow windows on Taneycomo with a 1/16-oz micro jig (brown, olive, black, or sculpin) drifted slowly along seams or under an indicator with a zebra midge. Switch to heavier rigs and longer drifts when generation increases later in the day. Always confirm the current sc",
+  "source": "scout",
+  "last_verified": "2026-12-11T06:55:19-06:00"
 }
