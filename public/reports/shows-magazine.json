@@ -2,40 +2,23 @@
   "date": "2026-12-10",
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
-  "hed": "Thursday warm-up",
-  "deck": "Pre-weekend energy on the Strip. Pick one matinee or go straight to an evening show.",
-  "pick": null,
+  "hed": "Cool December Thursday in Branson",
+  "deck": "Thursday, December 10 offers mostly sunny skies with highs in the low 50s and brisk northwest winds — a crisp but comfortable day for first-timers to enjoy holiday shows, indoor attractions, and lighter crowds before the weekend rush.",
+  "pick": {
+    "title": "A Celtic Christmas",
+    "when": "2:00 PM",
+    "where": "Kings Castle Theatre",
+    "why": "Heartwarming holiday music and Irish-inspired storytelling in a festive production perfect for families. A reliable indoor choice on a cool December day.",
+    "url": "https://www.explorebranson.com",
+    "source": "night-editor"
+  },
   "buckets": [
     {
       "id": "matinee",
       "label": "Matinee",
       "blurb": "Before 4 PM",
-      "count": 8,
+      "count": 4,
       "shows": [
-        {
-          "name": "Absolutely Country, Definitely Gospel",
-          "time": "10:00 AM",
-          "venue": "Americana Theatre",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Uplifting blend of country and gospel music favorites",
-          "price": ""
-        },
-        {
-          "name": "Beach Boys California Dreamin'",
-          "time": "10:00 AM",
-          "venue": "Hamner's Variety Theater",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Tribute to the iconic sounds of The Beach Boys with classic surf rock hits",
-          "price": "$75"
-        },
         {
           "name": "Branson's Christmas Wonderland",
           "time": "10:00 AM",
@@ -45,11 +28,11 @@
           "chip": "music",
           "icon": "🎭",
           "ticketOk": false,
-          "desc": "Festive holiday spectacular filled with Christmas music, lights, and seasonal entertainment",
-          "price": "$89"
+          "desc": "Spectacular holiday production with singers, dancers, elaborate costumes and festive production numbers",
+          "price": "$90"
         },
         {
-          "name": "Hot Rods & High Heels",
+          "name": "Clay Cooper's Country Express Show",
           "time": "10:00 AM",
           "venue": "Clay Cooper Theatre",
           "type": null,
@@ -57,56 +40,32 @@
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "High-energy musical revue celebrating classic cars and glamorous performances",
-          "price": "$35–$79"
-        },
-        {
-          "name": "Christmas In The Heartland",
-          "time": "2:00 PM",
-          "venue": "Americana Theatre",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Heartwarming Christmas country music celebration",
-          "price": "$80–$85"
-        },
-        {
-          "name": "The Lion, The Witch And The Wardrobe",
-          "time": "2:00 PM",
-          "venue": "Branson Hillside Theatre",
-          "type": null,
-          "url": "",
-          "chip": "magic",
-          "icon": "🪄",
-          "ticketOk": false,
-          "desc": "Stage adaptation of the classic C.S. Lewis tale set in the magical land of Narnia",
+          "desc": "High-energy country music and comedy featuring the Clay Cooper family and guests",
           "price": ""
         },
         {
-          "name": "The Petersens",
+          "name": "#1 Hits of the 60s",
           "time": "2:00 PM",
-          "venue": "Little Opry Theatre",
-          "type": null,
-          "url": "",
-          "chip": "family",
-          "icon": "👨‍👩‍👧",
-          "ticketOk": false,
-          "desc": "Award-winning family bluegrass band delivering roots, gospel, and holiday favorites with tight harmonies",
-          "price": "$50–$100"
-        },
-        {
-          "name": "The Sound of Simon and Garfunkel Show",
-          "time": "2:00 PM",
-          "venue": "Hamner's Variety Theater",
+          "venue": "Clay Cooper Theatre",
           "type": null,
           "url": "",
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "Faithful tribute to the folk-rock duo's timeless hits",
-          "price": "$33–$75"
+          "desc": "Nostalgic musical revue celebrating the biggest hits and artists from the 1960s",
+          "price": ""
+        },
+        {
+          "name": "A Celtic Christmas",
+          "time": "2:00 PM",
+          "venue": "King's Castle Theatre",
+          "type": null,
+          "url": "",
+          "chip": "music",
+          "icon": "🎶",
+          "ticketOk": false,
+          "desc": "Heartwarming holiday show blending Celtic music, dance and Christmas spirit",
+          "price": ""
         }
       ]
     },
@@ -117,28 +76,28 @@
       "count": 2,
       "shows": [
         {
-          "name": "Back to The Bee Gees",
+          "name": "Aaron Wayne",
           "time": "5:00 PM",
-          "venue": "Hamner's Variety Theater",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "High-energy tribute to the Bee Gees' disco and pop classics",
-          "price": ""
-        },
-        {
-          "name": "Branson Comedy Bash",
-          "time": "5:00 PM",
-          "venue": "Playhouse Theatre at Shepherd of the Hills",
+          "venue": "Americana Theatre",
           "type": null,
           "url": "",
           "chip": "comedy",
           "icon": "😂",
           "ticketOk": false,
-          "desc": "Hilarious stand-up, sketch comedy, magic, and musical moments in a family-friendly dinner show format",
-          "price": "$50"
+          "desc": "Comedy hypnosis show featuring audience participation and hilarious “Sweet Dreams” segments",
+          "price": ""
+        },
+        {
+          "name": "Thank You For The Music",
+          "time": "5:00 PM",
+          "venue": "Hamners' Variety Theater",
+          "type": null,
+          "url": "",
+          "chip": "classic",
+          "icon": "🎸",
+          "ticketOk": false,
+          "desc": "ABBA tribute concert delivering all the hits from the iconic Swedish pop group",
+          "price": "$33–$45"
         }
       ]
     },
@@ -149,16 +108,16 @@
       "count": 3,
       "shows": [
         {
-          "name": "Clay Cooper's Country Express Show",
+          "name": "The Haygoods Christmas Show",
           "time": "7:30 PM",
           "venue": "Clay Cooper Theatre",
           "type": null,
           "url": "",
-          "chip": "classic",
-          "icon": "🎸",
+          "chip": "comedy",
+          "icon": "😂",
           "ticketOk": false,
-          "desc": "High-octane country music, comedy, and family-friendly entertainment",
-          "price": "$45–$99"
+          "desc": "Multi-talented sibling group delivering high-energy holiday music, comedy and family entertainment",
+          "price": ""
         },
         {
           "name": "Branson's Christmas Wonderland",
@@ -169,8 +128,8 @@
           "chip": "music",
           "icon": "🎭",
           "ticketOk": false,
-          "desc": "Festive holiday spectacular filled with Christmas music, lights, and seasonal entertainment",
-          "price": "$85–$89"
+          "desc": "Spectacular holiday production with singers, dancers, elaborate costumes and festive production numbers",
+          "price": "$96–$117"
         },
         {
           "name": "Presley's Country Christmas",
@@ -181,87 +140,56 @@
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "Classic country Christmas show with the Presleys' signature music, comedy, and holiday cheer",
-          "price": "$72–$95"
-        }
-      ]
-    },
-    {
-      "id": "anytime",
-      "label": "Time TBA",
-      "blurb": "Confirm box office",
-      "count": 2,
-      "shows": [
-        {
-          "name": "Miracle of Christmas - Live On Stage",
-          "time": "Check times",
-          "venue": "Sight & Sound Theatres",
-          "type": null,
-          "url": "",
-          "chip": "music",
-          "icon": "🎭",
-          "ticketOk": false,
-          "desc": "Spectacular biblical retelling of the Christmas story with massive sets, live animals, and immersive production",
-          "price": "$59–$124"
-        },
-        {
-          "name": "Shanghai Circus",
-          "time": "Check times",
-          "venue": "Mickey Gilley Grand Shanghai Theatre",
-          "type": null,
-          "url": "",
-          "chip": "thrill",
-          "icon": "🤸",
-          "ticketOk": false,
-          "desc": "Acrobatic thrills, daring feats, and spectacular circus performances",
-          "price": ""
+          "desc": "Festive country, gospel and comedy performance from the legendary Presley family in a Christmas edition",
+          "price": "$105"
         }
       ]
     }
   ],
   "chips": [
     {
-      "id": "classic",
-      "label": "Classic",
-      "count": 8
-    },
-    {
       "id": "music",
       "label": "Music",
       "count": 3
     },
     {
-      "id": "magic",
-      "label": "Magic",
-      "count": 1
-    },
-    {
-      "id": "family",
-      "label": "Family",
-      "count": 1
+      "id": "classic",
+      "label": "Classic",
+      "count": 4
     },
     {
       "id": "comedy",
       "label": "Comedy",
-      "count": 1
-    },
-    {
-      "id": "thrill",
-      "label": "Thrill",
-      "count": 1
+      "count": 2
     }
   ],
-  "indoor": [],
+  "indoor": [
+    {
+      "name": "Silver Dollar City An Old Time Christmas",
+      "detail": "Millions of lights, festive shows, and holiday treats (note: closed some midweek days in December — confirm operating calendar).",
+      "url": "https://www.silverdollarcity.com/"
+    },
+    {
+      "name": "Legends in Concert",
+      "detail": "Holiday tribute performances with live music and high production. Multiple shows daily; verify latest schedule.",
+      "url": "https://www.legendsinconcert.com/branson/"
+    },
+    {
+      "name": "Titanic Museum Attraction",
+      "detail": "Climate-controlled exhibits and storytelling. A relaxing indoor classic for first-timers on cooler December days.",
+      "url": "https://titanicattraction.com/branson"
+    }
+  ],
   "free": [],
   "tomorrow": "Boards reshuffle overnight — open this tab tomorrow for a fresh pick and times.",
   "editor": {
     "stamp": "Tonight in Branson desk",
     "checked": "2026-12-10",
-    "note": "Show list from the 2026-12-09 scout (today's not in yet). Confirm times at the box office."
+    "note": "Times and seats change — confirm at the box office before you drive. Sources: night editor, scout 2026-12-10.md, shows-data board. Scout prose on file."
   },
   "counts": {
-    "shows": 15,
+    "shows": 9,
     "withTickets": 0
   },
-  "generated_at": "2026-12-10T05:00:11-06:00"
+  "generated_at": "2026-12-10T21:45:02-06:00"
 }
