@@ -511,23 +511,42 @@ export default function Home() {
                 GALLERY_PHOTOS[1],
                 GALLERY_PHOTOS[2],
                 GALLERY_PHOTOS[3],
-              ].map((photo, i) => (
-                <div
-                  key={photo.src}
-                  className={`rounded-2xl overflow-hidden shadow-md ${
-                    i % 2 === 1 ? "mt-6 sm:mt-10" : ""
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    className="w-full aspect-[4/5] object-cover hover:scale-105 transition-transform duration-700"
-                    style={photo.pos ? { objectPosition: photo.pos } : undefined}
-                    loading="lazy"
-                  />
-                </div>
-              ))}
+              ].map((photo, i) =>
+                photo.fit === "contain" ? (
+                  // Whole photo shown (never cropped): same 4:5 tile, photo
+                  // fitted and centered with its own rounded corners.
+                  <div
+                    key={photo.src}
+                    className={`aspect-[4/5] flex items-center justify-center ${
+                      i % 2 === 1 ? "mt-6 sm:mt-10" : ""
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="block max-w-full max-h-full w-auto h-auto rounded-2xl shadow-md hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    key={photo.src}
+                    className={`rounded-2xl overflow-hidden shadow-md ${
+                      i % 2 === 1 ? "mt-6 sm:mt-10" : ""
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="w-full aspect-[4/5] object-cover hover:scale-105 transition-transform duration-700"
+                      style={photo.pos ? { objectPosition: photo.pos } : undefined}
+                      loading="lazy"
+                    />
+                  </div>
+                )
+              )}
             </div>
           </div>
         </div>
@@ -848,7 +867,9 @@ export default function Home() {
           {GALLERY_PHOTOS.map((photo, i) => (
             <div
               key={`${photo.src}-${i}`}
-              className={`overflow-hidden bg-sky-100 ${
+              className={`overflow-hidden ${
+                photo.fit === "contain" ? "bg-sky-50" : "bg-sky-100"
+              } ${
                 i === 0 || i === 5
                   ? "md:col-span-1 aspect-square"
                   : "aspect-square"
@@ -859,8 +880,14 @@ export default function Home() {
                 src={photo.src}
                 alt={photo.alt}
                 loading="lazy"
-                className="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
-                style={photo.pos ? { objectPosition: photo.pos } : undefined}
+                className={`w-full h-full ${
+                  photo.fit === "contain" ? "object-contain" : "object-cover"
+                } hover:scale-110 transition-transform duration-700`}
+                style={
+                  photo.fit !== "contain" && photo.pos
+                    ? { objectPosition: photo.pos }
+                    : undefined
+                }
               />
             </div>
           ))}
@@ -903,8 +930,8 @@ export default function Home() {
           <div className="absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/property-photos/penthouse/aaa-fall-deck.jpg"
-              alt="Penthouse deck ready for vacation"
+              src="/property-photos/penthouse/aaa-xmas-deck.jpg"
+              alt="Penthouse deck decorated for Christmas"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0c4a6e]/70 via-[#0c4a6e]/45 to-teal-700/30" />
