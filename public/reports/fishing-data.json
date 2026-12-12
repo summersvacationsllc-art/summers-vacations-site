@@ -2,10 +2,10 @@
   "date": "2026-12-11",
   "conditions": {
     "tableRock": {
-      "level": "908.9 ft (USACE)"
+      "level": "908.87 ft (USACE 21:00 CT)"
     },
     "taneycomo": {
-      "generation": "~22 cfs at 21:00 CT (USACE live). Overnight ~20; afternoon peak ~2,764. Call SWPA 866-494-1993 before you wad.",
+      "generation": "~22 cfs at 21:00 CT (USACE live). Overnight ~20; afternoon peak ~22. Call SWPA 866-494-1993 before you wad.",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
@@ -56,6 +56,6 @@
     "wind": "verify locally"
   },
   "tip": "Insider tip: Fish the early low-flow windows on Taneycomo with a 1/16-oz micro jig (brown, olive, black, or sculpin) drifted slowly along seams or under an indicator with a zebra midge. Switch to heavier rigs and longer drifts when generation increases later in the day. Always confirm the current sc",
-  "source": "scout",
-  "last_verified": "2026-12-11T06:55:19-06:00"
+  "source": "usace-always-on",
+  "last_verified": "2026-12-11T21:38:19-06:00"
 }
