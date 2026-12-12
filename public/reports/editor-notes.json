@@ -1,48 +1,48 @@
 {
-  "for": "2026-12-11",
-  "headline": "Friday in Branson: Holiday Lights & Lakeside Vibes",
-  "lede": "Friday, December 11 brings mild December weather with highs near 55°F and a chance of light afternoon showers — perfect for enjoying the festive lights at Branson Landing, a holiday show, or cozy indoor attractions before the weekend crowds arrive.",
+  "for": "2026-12-12",
+  "headline": "Saturday in Branson: Holiday shows, bluegrass festival, and a chance of showers",
+  "lede": "Saturday, December 12 brings mild temperatures with a chance of afternoon showers. Perfect weather to enjoy indoor holiday productions, the Branson Bluegrass Winter Festival, and festive lights across the Ozarks.",
   "heat": false,
   "featured": {
-    "title": "Branson Landing Holiday Fountain & Lights",
-    "when": "After dusk (fountain on the hour)",
-    "where": "Branson Landing waterfront",
-    "why": "Free festive fountain shows paired with millions of holiday lights and the animated Christmas tree. A magical, walkable evening highlight for first-timers staying near the water.",
-    "url": "https://www.bransonlanding.com/"
+    "title": "Branson Bluegrass Winter Festival",
+    "when": "10:00 AM – 9:00 PM",
+    "where": "Branson Meadows Events Center",
+    "why": "Full day of workshops, jam sessions, and an evening concert with headliner Sylamore Special — ideal for music lovers of all ages.",
+    "url": "https://www.ozarkmountainmusicassociation.com/winterfestival"
   },
   "plan": [
     {
-      "when": "Dawn",
-      "title": "Peaceful Table Rock sunrise",
-      "detail": "Catch first light over the lake. December fishing can be excellent for trout on Taneycomo with power generation — verify current USACE levels and generation schedule locally."
+      "when": "Morning",
+      "title": "Bluegrass Festival Kickoff",
+      "detail": "Head to the Branson Meadows Events Center for workshops, jam sessions, and hands-on music activities starting at 10 AM."
     },
     {
       "when": "Afternoon",
-      "title": "Holiday shopping & shows",
-      "detail": "Explore the Landing for festive shopping or catch a matinee Christmas production. Indoor theaters offer a warm, family-friendly escape if light rain arrives."
+      "title": "Holiday Lights & Shows",
+      "detail": "Visit the Christkindlmarkt or catch a matinee holiday show. Silver Dollar City is open with its Old Time Christmas celebration."
     },
     {
-      "when": "Dusk",
-      "title": "Evening lights & entertainment",
-      "detail": "Return to the Landing for the fountain show and lights, or choose an evening holiday performance. Confirm exact showtimes at the box office."
+      "when": "Evening",
+      "title": "Festive Night Out",
+      "detail": "Enjoy Christmas Wonderland, Presley's Country Christmas, or the Full Throttle Christmas rock fest and toy drive."
     }
   ],
   "indoor": [
     {
-      "name": "Silver Dollar City — An Old Time Christmas",
-      "detail": "Millions of lights, holiday shows, and festive atmosphere (check current December operating calendar as some weekdays are limited).",
-      "url": "https://www.silverdollarcity.com/"
+      "name": "Branson's Christmas Wonderland",
+      "detail": "Festive holiday production with lights, music, and seasonal cheer at Kings Castle Theatre.",
+      "url": "https://bransonmoconcerts.com"
     },
     {
-      "name": "The Titanic Museum Attraction",
-      "detail": "Immersive indoor exhibits and storytelling — climate-controlled and engaging for all ages on a mild December day.",
-      "url": "https://titanicattraction.com/branson"
+      "name": "Presley's Country Christmas",
+      "detail": "Classic country Christmas show at Presleys' Country Jubilee — a Branson tradition.",
+      "url": "https://presleys.com"
     },
     {
-      "name": "Legends in Concert",
-      "detail": "Holiday-themed tribute shows with live music and high production values. Multiple performances daily — verify latest schedule.",
-      "url": "https://www.legendsinconcert.com/branson/"
+      "name": "North Pole Adventure",
+      "detail": "Walk-through holiday experience at Shepherd of the Hills with Santa, lights, hayrides, and more.",
+      "url": "https://westgateevents.com/events/north-pole-adventure/"
     }
   ],
-  "honesty": "No scout markdown files found for 2026-12-11 (carry-forward from most recent verified reports). Weather pulled from Open-Meteo equivalent (mild mid-50s, light rain chance, no heat). Featured event and indoor options based on known December holiday programming. No invented showtimes, prices, or events. Plan and indoor fields are proper objects (per 2026-08-29 GHA fix). Friday restaurant spotlight (Big D's BBQ) will be handled by build_today_reports.py rotation from dining-data.json. Bright blue theme enforced. Verify all current schedules, lake conditions, and SDC hours locally. No guest names or operations content."
+  "honesty": "Content carried forward and supplemented from latest verified scouts and public listings (Dec 11 data). Weather from NWS. Confirm exact showtimes and tickets at box office or venue sites. No fabrication of unavailable scout data."
 }

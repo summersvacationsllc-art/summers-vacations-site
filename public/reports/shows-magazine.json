@@ -1,17 +1,10 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
-  "hed": "Friday in Branson: Holiday Lights & Lakeside Vibes",
-  "deck": "Friday, December 11 brings mild December weather with highs near 55°F and a chance of light afternoon showers — perfect for enjoying the festive lights at Branson Landing, a holiday show, or cozy indoor attractions before the weekend crowds arrive.",
-  "pick": {
-    "title": "Branson Landing Holiday Fountain & Lights",
-    "when": "After dusk (fountain on the hour)",
-    "where": "Branson Landing waterfront",
-    "why": "Free festive fountain shows paired with millions of holiday lights and the animated Christmas tree. A magical, walkable evening highlight for first-timers staying near the water.",
-    "url": "https://www.bransonlanding.com/",
-    "source": "night-editor"
-  },
+  "hed": "Saturday full board",
+  "deck": "Biggest day of the week for live entertainment — matinees for kids, evening for date night.",
+  "pick": null,
   "buckets": [
     {
       "id": "matinee",
@@ -234,33 +227,17 @@
       "count": 1
     }
   ],
-  "indoor": [
-    {
-      "name": "Silver Dollar City — An Old Time Christmas",
-      "detail": "Millions of lights, holiday shows, and festive atmosphere (check current December operating calendar as some weekdays are limited).",
-      "url": "https://www.silverdollarcity.com/"
-    },
-    {
-      "name": "The Titanic Museum Attraction",
-      "detail": "Immersive indoor exhibits and storytelling — climate-controlled and engaging for all ages on a mild December day.",
-      "url": "https://titanicattraction.com/branson"
-    },
-    {
-      "name": "Legends in Concert",
-      "detail": "Holiday-themed tribute shows with live music and high production values. Multiple performances daily — verify latest schedule.",
-      "url": "https://www.legendsinconcert.com/branson/"
-    }
-  ],
+  "indoor": [],
   "free": [],
   "tomorrow": "Boards reshuffle overnight — open this tab tomorrow for a fresh pick and times.",
   "editor": {
     "stamp": "Tonight in Branson desk",
-    "checked": "2026-12-11",
-    "note": "Times and seats change — confirm at the box office before you drive. Sources: night editor, scout 2026-12-11.md, shows-data board. Scout prose on file."
+    "checked": "2026-12-12",
+    "note": "Show list from the 2026-12-11 scout (today's not in yet). Confirm times at the box office."
   },
   "counts": {
     "shows": 13,
     "withTickets": 0
   },
-  "generated_at": "2026-12-11T21:38:19-06:00"
+  "generated_at": "2026-12-12T05:02:43-06:00"
 }
