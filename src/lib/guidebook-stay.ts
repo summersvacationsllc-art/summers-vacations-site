@@ -12,15 +12,9 @@ import { guestyGet } from "@/lib/guesty";
 import { guidebooks, getGuidebook } from "@/data/guidebooks";
 import { PROPERTIES } from "@/lib/site";
 import { todayCT } from "@/lib/live-report-json";
+import { firstToken, isBookedStatus, matchStayRows, type StayCandidate } from "@/lib/guidebook-wifi";
 
-type Res = {
-  slug: string | null;
-  checkin: string;
-  checkout: string;
-  conf: string[];
-  phoneLast4: string[];
-  first: string;
-};
+type Res = StayCandidate & { slug: string | null };
 
 const DEAD = new Set(["canceled", "cancelled", "declined", "expired", "inquiry", "closed", "awaiting_payment_canceled"]);
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -70,9 +64,6 @@ function last4(p: unknown): string | null {
   return digits.length >= 4 ? digits.slice(-4) : null;
 }
 
-function firstToken(s: unknown): string {
-  return String(s ?? "").toLowerCase().normalize("NFKD").replace(/[^a-z\s'-]/g, "").trim().split(/[\s'-]+/)[0] || "";
-}
 
 async function listingSlugs(): Promise<Map<string, string | null>> {
   if (listingCache && Date.now() - listingCache.at < 6 * 3600_000) return listingCache.map;
@@ -133,6 +124,7 @@ async function fetchReservations(): Promise<Res[]> {
         slug: slugs.get(lid) ?? null,
         checkin: ci,
         checkout: co,
+        status,
         conf: [r.confirmationCode, r._id].filter(Boolean).map((c) => String(c).trim().toLowerCase()),
         phoneLast4: [...new Set(phones)],
         first: firstToken(g.firstName || g.fullName),
@@ -155,32 +147,23 @@ async function fetchReservations(): Promise<Res[]> {
 }
 
 export type StayQuery = { property: string; code?: string; name?: string; conf?: string };
-export type StayMatch = { checkin: string; checkout: string };
+export type StayMatch = { checkin: string; checkout: string; status: string };
+export type StayLookupOptions = {
+  /** Drop reservations that are not a booked stay. Wi-Fi uses this. The date lookup does not. */
+  bookedOnly?: boolean;
+  /** Ignore the public guidebook link's ?name=Guest placeholder. */
+  ignorePlaceholderName?: boolean;
+};
 
-export async function findGuidebookStay(q: StayQuery): Promise<StayMatch | null> {
+export async function findGuidebookStay(q: StayQuery, opts?: StayLookupOptions): Promise<StayMatch | null> {
   const gb = getGuidebook(q.property);
   if (!gb) return null;
   const code = ""; // door/phone-digit matching removed: codes are no longer accepted from links
-  const conf = (q.conf || "").trim().toLowerCase();
-  const name = firstToken(q.name);
-  if (!conf && code.length < 4 && name.length < 2) return null;
-  const rows = (await loadReservations()).filter((r) => r.slug === gb.slug);
-  const byName = (list: Res[]) => (name ? list.filter((r) => r.first && r.first === name) : list);
-
-  let hits: Res[] = [];
-  if (conf) hits = byName(rows.filter((r) => r.conf.includes(conf)));
-  // {{guest_access_code}} is made by Guesty Locks Manager, not stored on the
-  // reservation: it is the last 4 digits of the booking phone (random when the
-  // booking has no phone, which then falls back to conf/name or old behavior).
-  if (!hits.length && code.length >= 4) hits = byName(rows.filter((r) => r.phoneLast4.includes(code.slice(-4))));
-  // Name-only links (e.g. Scott's unit has no code param): property + first name, must be unique.
-  if (!hits.length && !conf && code.length < 4 && name.length >= 2) {
-    hits = byName(rows);
-    if (hits.length !== 1) return null;
-  }
-  if (!hits.length) return null;
-  // Ambiguous (door-code collision across different stays) -> no match.
-  const keys = new Set(hits.map((h) => `${h.checkin}|${h.checkout}`));
-  if (keys.size !== 1) return null;
-  return { checkin: hits[0].checkin, checkout: hits[0].checkout };
+  let name = q.name;
+  if (opts?.ignorePlaceholderName && firstToken(name) === "guest") name = "";
+  let rows = (await loadReservations()).filter((r) => r.slug === gb.slug);
+  if (opts?.bookedOnly) rows = rows.filter((r) => isBookedStatus(r.status));
+  const hit = matchStayRows(rows, { code, conf: q.conf, name });
+  if (!hit) return null;
+  return { checkin: hit.checkin, checkout: hit.checkout, status: hit.status };
 }
