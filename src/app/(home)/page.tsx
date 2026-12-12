@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import ReviewsStrip from "@/components/ReviewsStrip";
+import ChristmasSnowWeekSection from "@/components/ChristmasSnowWeekSection";
 import {
   Phone,
   Mail,
@@ -339,6 +340,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ═══════════ CHRISTMAS IN THE SNOW (temporary, Dec 13–18) ═══════════ */}
+      <ChristmasSnowWeekSection />
 
       {/* ═══════════ PROPERTIES ═══════════ */}
       <section id="stays" className="py-20 sm:py-28 px-4 sm:px-6">
