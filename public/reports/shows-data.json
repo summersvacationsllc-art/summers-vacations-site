@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "shows": [
     {
       "name": "Matt Gumm",
@@ -276,12 +276,13 @@
     }
   ],
   "freeEvents": [],
-  "magazineBuilt": "2026-12-12",
-  "last_verified": "2026-12-12T22:01:05-06:00",
-  "status": "fresh",
+  "magazineBuilt": "2026-12-13",
+  "last_verified": "2026-12-13T05:00:12-06:00",
+  "status": "fallback",
   "scoutDate": "2026-12-12",
   "scoutFile": "2026-12-12.md",
   "source": "scout",
   "listHash": "5e78b5c148a4",
-  "generated_at": "2026-12-12T22:01:05-06:00"
+  "note": "Show list from the 2026-12-12 scout (today's scout missing). Confirm times at the box office.",
+  "generated_at": "2026-12-13T05:00:12-06:00"
 }
