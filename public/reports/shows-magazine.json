@@ -2,9 +2,16 @@
   "date": "2026-12-12",
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
-  "hed": "Saturday full board",
-  "deck": "Biggest day of the week for live entertainment — matinees for kids, evening for date night.",
-  "pick": null,
+  "hed": "Saturday in Branson: Holiday shows, bluegrass festival, and a chance of showers",
+  "deck": "Saturday, December 12 brings mild temperatures with a chance of afternoon showers. Perfect weather to enjoy indoor holiday productions, the Branson Bluegrass Winter Festival, and festive lights across the Ozarks.",
+  "pick": {
+    "title": "Branson Bluegrass Winter Festival",
+    "when": "10:00 AM – 9:00 PM",
+    "where": "Branson Meadows Events Center",
+    "why": "Full day of workshops, jam sessions, and an evening concert with headliner Sylamore Special — ideal for music lovers of all ages.",
+    "url": "https://www.ozarkmountainmusicassociation.com/winterfestival",
+    "source": "night-editor"
+  },
   "buckets": [
     {
       "id": "matinee",
@@ -13,43 +20,31 @@
       "count": 8,
       "shows": [
         {
-          "name": "Hot Rods & High Heels",
+          "name": "Matt Gumm",
           "time": "10:00 AM",
           "venue": "Clay Cooper Theatre",
           "type": null,
           "url": "",
-          "chip": "classic",
-          "icon": "🎸",
+          "chip": "comedy",
+          "icon": "😂",
           "ticketOk": false,
-          "desc": "High-energy 1950s rock 'n' roll celebration with singing, dancing, and a live band performing hits like \"Great Balls of Fire.\"",
-          "price": "$94"
-        },
-        {
-          "name": "The Sound of Simon and Garfunkel",
-          "time": "10:00 AM",
-          "venue": "Hamners' Variety Theater (Branson, MO)",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Tribute performance capturing the harmonious folk-rock sounds of Simon & Garfunkel",
+          "desc": "High-energy comedy and music show featuring a variety of artists in a fun morning slot",
           "price": ""
         },
         {
-          "name": "Branson's Christmas Wonderland",
-          "time": "2:00 PM",
-          "venue": "Kings Castle Theatre (Branson, MO)",
+          "name": "Miracle of Christmas",
+          "time": "11:30 AM",
+          "venue": "Sight & Sound Theatres",
           "type": null,
           "url": "",
           "chip": "music",
           "icon": "🎭",
           "ticketOk": false,
-          "desc": "Festive holiday production filled with Christmas songs, lights, and seasonal entertainment",
-          "price": ""
+          "desc": "Spectacular live biblical production with massive sets, live animals, and the Christmas story",
+          "price": "$135–$165"
         },
         {
-          "name": "Clay Cooper's Country Express Show",
+          "name": "#1 Hits of The 60s",
           "time": "2:00 PM",
           "venue": "Clay Cooper Theatre",
           "type": null,
@@ -57,23 +52,11 @@
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "High-energy country music and comedy show featuring the Cooper family talents",
-          "price": ""
+          "desc": "Nostalgic musical revue celebrating the biggest hits and artists from the 1960s",
+          "price": "$47–$65"
         },
         {
-          "name": "Rick Thomas",
-          "time": "2:00 PM",
-          "venue": "Americana Theatre",
-          "type": null,
-          "url": "",
-          "chip": "magic",
-          "icon": "🪄",
-          "ticketOk": false,
-          "desc": "Grand-scale illusions and theatrical magic performed by award-winning illusionist Rick Thomas",
-          "price": "$93–$107"
-        },
-        {
-          "name": "Shanghai Circus",
+          "name": "Amazing Acrobats of Shanghai / Shanghai Circus",
           "time": "2:00 PM",
           "venue": "Mickey Gilley Grand Shanghai Theatre",
           "type": null,
@@ -81,20 +64,44 @@
           "chip": "thrill",
           "icon": "🤸",
           "ticketOk": false,
-          "desc": "Spectacular acrobatics, dance, comedy, and aerial feats celebrating Chinese circus traditions",
-          "price": "$88–$106"
+          "desc": "Thrilling acrobatic and circus acts from China featuring high-flying stunts and colorful costumes",
+          "price": "$45–$89"
         },
         {
-          "name": "Thank You For The Music",
+          "name": "Branson's Christmas Wonderland",
           "time": "2:00 PM",
-          "venue": "Hamners' Variety Theater (Branson, MO)",
+          "venue": "King's Castle Theatre",
           "type": null,
           "url": "",
-          "chip": "classic",
-          "icon": "🎸",
+          "chip": "music",
+          "icon": "🎭",
           "ticketOk": false,
-          "desc": "ABBA tribute show delivering the iconic pop hits of the Swedish supergroup",
-          "price": ""
+          "desc": "Lavish Christmas spectacular with singers, dancers, and dazzling holiday production numbers",
+          "price": "$42–$85"
+        },
+        {
+          "name": "Christmas In The Heartland",
+          "time": "2:00 PM",
+          "venue": "Americana Theatre",
+          "type": null,
+          "url": "",
+          "chip": "music",
+          "icon": "🎭",
+          "ticketOk": false,
+          "desc": "Heartwarming holiday musical filled with Christmas classics and festive cheer",
+          "price": "$45–$60"
+        },
+        {
+          "name": "The Lion, The Witch And The Wardrobe",
+          "time": "2:00 PM",
+          "venue": "Branson Hillside Theatre",
+          "type": null,
+          "url": "",
+          "chip": "magic",
+          "icon": "🪄",
+          "ticketOk": false,
+          "desc": "Live stage adaptation of the classic C.S. Lewis tale with magic, adventure, and holiday spirit",
+          "price": "$102"
         },
         {
           "name": "Miracle of Christmas",
@@ -105,8 +112,8 @@
           "chip": "music",
           "icon": "🎭",
           "ticketOk": false,
-          "desc": "Breathtaking live retelling of the Nativity story with massive sets, live animals, and immersive holiday atmosphere",
-          "price": "$59–$134"
+          "desc": "Spectacular live biblical production with massive sets, live animals, and the Christmas story",
+          "price": "$135–$273"
         }
       ]
     },
@@ -117,16 +124,16 @@
       "count": 1,
       "shows": [
         {
-          "name": "The Heatherlys / Hits On Route 66",
+          "name": "Aaron Wayne",
           "time": "5:00 PM",
           "venue": "Americana Theatre",
           "type": null,
           "url": "",
-          "chip": "family",
-          "icon": "👨‍👩‍👧",
+          "chip": "comedy",
+          "icon": "😂",
           "ticketOk": false,
-          "desc": "Nostalgic musical journey through Route 66-era hits with the talented Heatherly family",
-          "price": "$93"
+          "desc": "Hilarious comedy hypnosis show that pulls volunteers on stage for unforgettable laughs",
+          "price": "$42–$55"
         }
       ]
     },
@@ -134,43 +141,79 @@
       "id": "evening",
       "label": "Evening",
       "blurb": "7 PM and after",
-      "count": 3,
+      "count": 6,
       "shows": [
         {
-          "name": "The Duttons",
+          "name": "Miracle of Christmas",
           "time": "7:30 PM",
-          "venue": "Dutton Family Theater (Branson, MO)",
+          "venue": "Sight & Sound Theatres",
           "type": null,
           "url": "",
-          "chip": "family",
-          "icon": "👨‍👩‍👧",
+          "chip": "music",
+          "icon": "🎭",
           "ticketOk": false,
-          "desc": "Multi-generational family performing a high-energy mix of musical heritage, harmonies, and entertainment",
-          "price": "$40–$50"
+          "desc": "Spectacular live biblical production with massive sets, live animals, and the Christmas story",
+          "price": "$59–$145"
         },
         {
-          "name": "Anthems of Rock",
+          "name": "Shanghai Circus / Amazing Acrobats",
+          "time": "7:30 PM",
+          "venue": "Mickey Gilley Grand Shanghai Theatre",
+          "type": null,
+          "url": "",
+          "chip": "thrill",
+          "icon": "🤸",
+          "ticketOk": false,
+          "desc": "Thrilling acrobatic and circus acts from China featuring high-flying stunts and colorful costumes",
+          "price": "$45–$89"
+        },
+        {
+          "name": "Branson's Christmas Wonderland",
           "time": "8:00 PM",
-          "venue": "Kings Castle Theatre (Branson, MO)",
+          "venue": "King's Castle Theatre",
+          "type": null,
+          "url": "",
+          "chip": "music",
+          "icon": "🎭",
+          "ticketOk": false,
+          "desc": "Lavish Christmas spectacular with singers, dancers, and dazzling holiday production numbers",
+          "price": "$42–$85"
+        },
+        {
+          "name": "Legends in Concert: A Merry Country Christmas",
+          "time": "8:00 PM",
+          "venue": "Pepsi Legends Theater",
           "type": null,
           "url": "",
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "High-octane tribute to classic rock anthems and hits performed with energy and precision",
-          "price": "$37–$65"
+          "desc": "Tribute show featuring country legends like Johnny Cash, Kenny Chesney, Elvis, and The Blues Brothers with holiday twists",
+          "price": ""
         },
         {
           "name": "Presley's Country Christmas",
           "time": "8:00 PM",
-          "venue": "Presleys' Country Jubilee (Branson, MO)",
+          "venue": "Presleys' Country Jubilee",
           "type": null,
           "url": "",
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "Festive country and gospel music with comedy from the legendary Presley family in a holiday edition",
-          "price": "$45–$134"
+          "desc": "Multi-generational family celebration blending classic country, folk, and festive Christmas favorites",
+          "price": "$74–$110"
+        },
+        {
+          "name": "Rick Thomas",
+          "time": "8:00 PM",
+          "venue": "Americana Theatre",
+          "type": null,
+          "url": "",
+          "chip": "magic",
+          "icon": "🪄",
+          "ticketOk": false,
+          "desc": "World-class illusionist delivering high-energy magic, comedy, and audience interaction",
+          "price": "$93"
         }
       ]
     },
@@ -181,15 +224,15 @@
       "count": 1,
       "shows": [
         {
-          "name": "Branson Comedy Bash",
+          "name": "WhoDunnit Hoedown / Branson Murder Mystery Dinner Show",
           "time": "Check times",
-          "venue": "Playhouse Theatre at Shepherd of the Hills",
+          "venue": "The Shepherd of the Hills",
           "type": null,
           "url": "",
-          "chip": "comedy",
-          "icon": "😂",
+          "chip": "dinner",
+          "icon": "🍽️",
           "ticketOk": false,
-          "desc": "Non-stop laughter with stand-up, sketch comedy, magic, and musical moments in a family-friendly dinner show format",
+          "desc": "Interactive murder mystery dinner show with hoedown music, comedy, and audience participation",
           "price": ""
         }
       ]
@@ -197,47 +240,63 @@
   ],
   "chips": [
     {
-      "id": "classic",
-      "label": "Classic",
-      "count": 6
+      "id": "comedy",
+      "label": "Comedy",
+      "count": 2
     },
     {
       "id": "music",
       "label": "Music",
+      "count": 6
+    },
+    {
+      "id": "classic",
+      "label": "Classic",
+      "count": 3
+    },
+    {
+      "id": "thrill",
+      "label": "Thrill",
       "count": 2
     },
     {
       "id": "magic",
       "label": "Magic",
-      "count": 1
-    },
-    {
-      "id": "thrill",
-      "label": "Thrill",
-      "count": 1
-    },
-    {
-      "id": "family",
-      "label": "Family",
       "count": 2
     },
     {
-      "id": "comedy",
-      "label": "Comedy",
+      "id": "dinner",
+      "label": "Dinner",
       "count": 1
     }
   ],
-  "indoor": [],
+  "indoor": [
+    {
+      "name": "Branson's Christmas Wonderland",
+      "detail": "Festive holiday production with lights, music, and seasonal cheer at Kings Castle Theatre.",
+      "url": "https://bransonmoconcerts.com"
+    },
+    {
+      "name": "Presley's Country Christmas",
+      "detail": "Classic country Christmas show at Presleys' Country Jubilee — a Branson tradition.",
+      "url": "https://presleys.com"
+    },
+    {
+      "name": "North Pole Adventure",
+      "detail": "Walk-through holiday experience at Shepherd of the Hills with Santa, lights, hayrides, and more.",
+      "url": "https://westgateevents.com/events/north-pole-adventure/"
+    }
+  ],
   "free": [],
   "tomorrow": "Boards reshuffle overnight — open this tab tomorrow for a fresh pick and times.",
   "editor": {
     "stamp": "Tonight in Branson desk",
     "checked": "2026-12-12",
-    "note": "Show list from the 2026-12-11 scout (today's not in yet). Confirm times at the box office."
+    "note": "Times and seats change — confirm at the box office before you drive. Sources: night editor, scout 2026-12-12.md, shows-data board. Scout prose on file."
   },
   "counts": {
-    "shows": 13,
+    "shows": 16,
     "withTickets": 0
   },
-  "generated_at": "2026-12-12T05:02:43-06:00"
+  "generated_at": "2026-12-12T20:11:44-06:00"
 }
