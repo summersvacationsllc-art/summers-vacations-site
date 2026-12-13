@@ -3,74 +3,33 @@
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
   "hed": "Sunday show day",
-  "deck": "Family-friendly boards and indoor A/C picks. Verify Sunday times — some houses run a different schedule.",
-  "pick": null,
+  "deck": "Today's lineup features a strong mix of holiday-themed productions and classic Branson variety, with Christmas music, gospel, country, tribute acts, and acrobatics all performing on this mid-December Sunday.",
+  "pick": {
+    "title": "Clay Cooper's Country Express Show",
+    "when": "7:30 PM",
+    "where": "Clay Cooper Theatre",
+    "why": "Core Branson mainstage energy.",
+    "url": "",
+    "source": "desk"
+  },
   "buckets": [
     {
       "id": "matinee",
       "label": "Matinee",
       "blurb": "Before 4 PM",
-      "count": 8,
+      "count": 3,
       "shows": [
-        {
-          "name": "Matt Gumm",
-          "time": "10:00 AM",
-          "venue": "Clay Cooper Theatre",
-          "type": null,
-          "url": "",
-          "chip": "comedy",
-          "icon": "😂",
-          "ticketOk": false,
-          "desc": "High-energy comedy and music show featuring a variety of artists in a fun morning slot",
-          "price": ""
-        },
-        {
-          "name": "Miracle of Christmas",
-          "time": "11:30 AM",
-          "venue": "Sight & Sound Theatres",
-          "type": null,
-          "url": "",
-          "chip": "music",
-          "icon": "🎭",
-          "ticketOk": false,
-          "desc": "Spectacular live biblical production with massive sets, live animals, and the Christmas story",
-          "price": "$135–$165"
-        },
-        {
-          "name": "#1 Hits of The 60s",
-          "time": "2:00 PM",
-          "venue": "Clay Cooper Theatre",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Nostalgic musical revue celebrating the biggest hits and artists from the 1960s",
-          "price": "$47–$65"
-        },
-        {
-          "name": "Amazing Acrobats of Shanghai / Shanghai Circus",
-          "time": "2:00 PM",
-          "venue": "Mickey Gilley Grand Shanghai Theatre",
-          "type": null,
-          "url": "",
-          "chip": "thrill",
-          "icon": "🤸",
-          "ticketOk": false,
-          "desc": "Thrilling acrobatic and circus acts from China featuring high-flying stunts and colorful costumes",
-          "price": "$45–$89"
-        },
         {
           "name": "Branson's Christmas Wonderland",
           "time": "2:00 PM",
           "venue": "King's Castle Theatre",
           "type": null,
           "url": "",
-          "chip": "music",
-          "icon": "🎭",
+          "chip": "magic",
+          "icon": "🪄",
           "ticketOk": false,
-          "desc": "Lavish Christmas spectacular with singers, dancers, and dazzling holiday production numbers",
-          "price": "$42–$85"
+          "desc": "Sparkling large-scale holiday spectacular with singers, dancers, dazzling costumes, and festive stage magic for the whole family",
+          "price": "$51–$117"
         },
         {
           "name": "Christmas In The Heartland",
@@ -78,35 +37,23 @@
           "venue": "Americana Theatre",
           "type": null,
           "url": "",
-          "chip": "music",
-          "icon": "🎭",
+          "chip": "classic",
+          "icon": "🎸",
           "ticketOk": false,
-          "desc": "Heartwarming holiday musical filled with Christmas classics and festive cheer",
-          "price": "$45–$60"
+          "desc": "Heartwarming holiday performance blending classic country, timeless Christmas tunes, and classical instrumentation in an intimate theater setting",
+          "price": "$85–$105"
         },
         {
-          "name": "The Lion, The Witch And The Wardrobe",
-          "time": "2:00 PM",
-          "venue": "Branson Hillside Theatre",
+          "name": "Legends in Concert",
+          "time": "3:00 PM",
+          "venue": "Pepsi Legends Theater",
           "type": null,
           "url": "",
-          "chip": "magic",
-          "icon": "🪄",
+          "chip": "classic",
+          "icon": "🎸",
           "ticketOk": false,
-          "desc": "Live stage adaptation of the classic C.S. Lewis tale with magic, adventure, and holiday spirit",
-          "price": "$102"
-        },
-        {
-          "name": "Miracle of Christmas",
-          "time": "3:30 PM",
-          "venue": "Sight & Sound Theatres",
-          "type": null,
-          "url": "",
-          "chip": "music",
-          "icon": "🎭",
-          "ticketOk": false,
-          "desc": "Spectacular live biblical production with massive sets, live animals, and the Christmas story",
-          "price": "$135–$273"
+          "desc": "World-class tribute show featuring holiday renditions of Johnny Cash, Kenny Chesney, The Blues Brothers, and Elvis Presley gospel",
+          "price": ""
         }
       ]
     },
@@ -117,7 +64,7 @@
       "count": 1,
       "shows": [
         {
-          "name": "Aaron Wayne",
+          "name": "Southern Gospel Sundays",
           "time": "5:00 PM",
           "venue": "Americana Theatre",
           "type": null,
@@ -125,8 +72,8 @@
           "chip": "comedy",
           "icon": "😂",
           "ticketOk": false,
-          "desc": "Hilarious comedy hypnosis show that pulls volunteers on stage for unforgettable laughs",
-          "price": "$42–$55"
+          "desc": "Uplifting evening of Southern Gospel favorites, Christmas music, original songs, live piano, comedy from Sister Bertha, and faith-filled testimonies (featuring The Frosts)",
+          "price": "$93–$109"
         }
       ]
     },
@@ -134,22 +81,22 @@
       "id": "evening",
       "label": "Evening",
       "blurb": "7 PM and after",
-      "count": 6,
+      "count": 4,
       "shows": [
         {
-          "name": "Miracle of Christmas",
+          "name": "Clay Cooper's Country Express Show",
           "time": "7:30 PM",
-          "venue": "Sight & Sound Theatres",
+          "venue": "Clay Cooper Theatre",
           "type": null,
           "url": "",
-          "chip": "music",
-          "icon": "🎭",
+          "chip": "classic",
+          "icon": "🎸",
           "ticketOk": false,
-          "desc": "Spectacular live biblical production with massive sets, live animals, and the Christmas story",
-          "price": "$59–$145"
+          "desc": "High-energy country music, comedy, and family-friendly variety entertainment in a classic Branson theater",
+          "price": "$98–$104"
         },
         {
-          "name": "Shanghai Circus / Amazing Acrobats",
+          "name": "Shanghai Circus",
           "time": "7:30 PM",
           "venue": "Mickey Gilley Grand Shanghai Theatre",
           "type": null,
@@ -157,8 +104,8 @@
           "chip": "thrill",
           "icon": "🤸",
           "ticketOk": false,
-          "desc": "Thrilling acrobatic and circus acts from China featuring high-flying stunts and colorful costumes",
-          "price": "$45–$89"
+          "desc": "Spectacular acrobatics, traditional Chinese dance, magic, comedy, and high-flying aerial feats in a full-scale production",
+          "price": "$93–$109"
         },
         {
           "name": "Branson's Christmas Wonderland",
@@ -166,14 +113,14 @@
           "venue": "King's Castle Theatre",
           "type": null,
           "url": "",
-          "chip": "music",
-          "icon": "🎭",
+          "chip": "magic",
+          "icon": "🪄",
           "ticketOk": false,
-          "desc": "Lavish Christmas spectacular with singers, dancers, and dazzling holiday production numbers",
-          "price": "$42–$85"
+          "desc": "Sparkling large-scale holiday spectacular with singers, dancers, dazzling costumes, and festive stage magic for the whole family",
+          "price": "$90–$117"
         },
         {
-          "name": "Legends in Concert: A Merry Country Christmas",
+          "name": "Legends in Concert",
           "time": "8:00 PM",
           "venue": "Pepsi Legends Theater",
           "type": null,
@@ -181,51 +128,7 @@
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "Tribute show featuring country legends like Johnny Cash, Kenny Chesney, Elvis, and The Blues Brothers with holiday twists",
-          "price": ""
-        },
-        {
-          "name": "Presley's Country Christmas",
-          "time": "8:00 PM",
-          "venue": "Presleys' Country Jubilee",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Multi-generational family celebration blending classic country, folk, and festive Christmas favorites",
-          "price": "$74–$110"
-        },
-        {
-          "name": "Rick Thomas",
-          "time": "8:00 PM",
-          "venue": "Americana Theatre",
-          "type": null,
-          "url": "",
-          "chip": "magic",
-          "icon": "🪄",
-          "ticketOk": false,
-          "desc": "World-class illusionist delivering high-energy magic, comedy, and audience interaction",
-          "price": "$93"
-        }
-      ]
-    },
-    {
-      "id": "anytime",
-      "label": "Time TBA",
-      "blurb": "Confirm box office",
-      "count": 1,
-      "shows": [
-        {
-          "name": "WhoDunnit Hoedown / Branson Murder Mystery Dinner Show",
-          "time": "Check times",
-          "venue": "The Shepherd of the Hills",
-          "type": null,
-          "url": "",
-          "chip": "dinner",
-          "icon": "🍽️",
-          "ticketOk": false,
-          "desc": "Interactive murder mystery dinner show with hoedown music, comedy, and audience participation",
+          "desc": "World-class tribute show featuring holiday renditions of Johnny Cash, Kenny Chesney, The Blues Brothers, and Elvis Presley gospel",
           "price": ""
         }
       ]
@@ -233,33 +136,23 @@
   ],
   "chips": [
     {
-      "id": "comedy",
-      "label": "Comedy",
-      "count": 2
-    },
-    {
-      "id": "music",
-      "label": "Music",
-      "count": 6
-    },
-    {
-      "id": "classic",
-      "label": "Classic",
-      "count": 3
-    },
-    {
-      "id": "thrill",
-      "label": "Thrill",
-      "count": 2
-    },
-    {
       "id": "magic",
       "label": "Magic",
       "count": 2
     },
     {
-      "id": "dinner",
-      "label": "Dinner",
+      "id": "classic",
+      "label": "Classic",
+      "count": 4
+    },
+    {
+      "id": "comedy",
+      "label": "Comedy",
+      "count": 1
+    },
+    {
+      "id": "thrill",
+      "label": "Thrill",
       "count": 1
     }
   ],
@@ -269,11 +162,11 @@
   "editor": {
     "stamp": "Tonight in Branson desk",
     "checked": "2026-12-13",
-    "note": "Show list from the 2026-12-12 scout (today's not in yet). Confirm times at the box office."
+    "note": "Times and seats change — confirm at the box office before you drive. Sources: scout 2026-12-13.md, shows-data board. Scout prose on file."
   },
   "counts": {
-    "shows": 16,
+    "shows": 8,
     "withTickets": 0
   },
-  "generated_at": "2026-12-13T05:00:12-06:00"
+  "generated_at": "2026-12-13T09:01:08-06:00"
 }
