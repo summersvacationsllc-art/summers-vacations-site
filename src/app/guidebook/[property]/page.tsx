@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { normalizeStayDate, stayMode, doorWindow, stayDateLabel, isIsoDate, type StayDate, type DoorState } from "@/lib/stay-window";
 import dynamic from "next/dynamic";
 import { getGuidebook, SEASONS, UPSTAIRS_DOWNSTAIRS_DOOR, SUITE_FRONT_DOOR, STAIRWELL_DOORS_CLOSED, ROKU_GUEST_MODE_OTHER, type PropertyGuidebook, type SeasonalTheme } from "@/data/guidebooks";
+import { publishedTowelLocation, towelLocationCardHtml } from "@/data/towel-location";
 import { STREAMING_HELP_HTML, STREAMING_HELP_SUBTITLE, STREAMING_HELP_TITLE } from "@/data/streaming";
 import type { WeatherPayload } from "@/lib/weather";
 import FishingMagazine from "@/components/FishingMagazine";
@@ -288,6 +289,11 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
     </div>
   );
 
+  const towel = publishedTowelLocation(prop.id);
+  const towelCard = towel
+    ? guideItem("#dbeafe", "🛁", "Towel location", "Where to find towels", towelLocationCardHtml(towel))
+    : null;
+
   const btn = (href: string, label: string, style: string) => (
     <a href={href} target="_blank" rel="noopener" className={`text-[11px] font-semibold px-3 py-1.5 rounded-md no-underline inline-block ${style}`}>{label}</a>
   );
@@ -569,6 +575,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                     '<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;">'+
                     '<strong style="color:#b91c1c;">⏰ Check-out by 10:00 AM</strong><br>'+
                     '<span style="color:#dc2626;font-size:12px;">Late checkout is rarely possible if guests are arriving that day. Please plan ahead.</span></div><br>'+
+                    '🛁 <strong>Towels on bathroom floor</strong> — Place used towels on the hallway bathroom shower floor.<br><br>'+
                     'Questions about checkout? Message us right here in your booking conversation.<br><br>'+
                     '<div style="text-align:center;margin-top:10px;font-size:12px;color:#0369a1;">Thank you for staying with us!<br>— Brian &amp; Chantel</div>',
                     true)}
@@ -700,10 +707,14 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                   {!isKlein && !isSuite && !isWhistle && guideItem('#fef9c3','🍳','Kitchen & Supplies','Appliances, cookware & provided items','<strong>🧊 Fridge/Freezer:</strong> You shouldn&apos;t need to adjust any settings. '+(prop && prop.id === 'remodeled-condo' ? 'There are ice trays in the freezer (no ice maker).' : 'There is an icemaker in the freezer.')+'<br><br><strong>🔥 Stovetop & Oven:</strong> Both the stovetop and oven are electric.<br><br><strong>📦 Supplies Provided:</strong><br>• Roll of paper towels<br>• Dish soap<br>• One dish sponge<br>• A couple trash bags<br>• Dish cloths<br>• Drying towel<br>• Pots, pans & skillet<br>• Casserole dish<br>• Pizza pan & pizza cutter<br>• Cookie sheet, cake pan & muffin pan<br>• Crockpot<br>• Coffee pot<br>• Strainers<br>• Tupperware<br>• Blender<br>• Toaster<br>• Electric can opener<br>• Measuring cups<br>• Spatula & whisk<br>• Grilling tools<br>• Large serving utensils<br>• Silverware<br>• Dinner plates<br>• Salad plates<br>• Cereal bowls<br>• Wine glasses<br>• Coffee cups<br>• Juice glasses & tumblers<br>• Mixing bowls<br>• Cutting board<br>• Knife set<br>• Wine opener<br>• Bottle opener<br>• Potholders')}
                   {!isWhistle && guideItem('#d1fae5','☕',isSDC ? 'Morning Coffee' : 'Coffee Bar',prop.appliances.coffeeMaker.type,(isSDC ? (prop.appliances.coffeeMaker.instructions || '').replace(/&/g,'&amp;') : prop.appliances.coffeeMaker.instructions) + (prop.appliances.coffeeMaker.youtube ? ' ⏯️ <a href="' + prop.appliances.coffeeMaker.youtube + '" target="_blank" style="color:#166534;">Video guide</a>' : ''))}
                   {isSDC && guideItem('#e0f2fe','🧺','Washer & Dryer','In the unit', (prop.appliances.washer.instructions || 'Washer and dryer are in the unit.') + (prop.appliances.washer.youtube ? '<br><br>⏯️ <a href="' + prop.appliances.washer.youtube + '" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the washer and dryer</a>' : ''))}
+                  {isSuite && towelCard}
                   {isSDC && guideItem('#fef9c3','📡','Microwave','Kitchen', '⏯️ <a href="https://youtu.be/9LSLin-DBU4" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the microwave</a>')}
                   {isSDC && guideItem('#fce7f3','🍳','Glass-Top Range','Kitchen', '⏯️ <a href="https://youtu.be/kvYy4XFpz0s" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the glass-top range</a>')}
                   {isSDC && guideItem('#dbeafe','🧼','Dishwasher','Kitchen', 'Please load and start the dishwasher before checkout.<br><br>' + '⏯️ <a href="https://youtu.be/dVR1ssnmWco" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the dishwasher</a>')}
                   {!isHaven && !isKlein && !isSuite && !isWhistle && guideItem('#e0f2fe','🧺','Washer & Dryer','In-unit laundry, iron & cleaning','<strong>📍 Location:</strong> Washer and separate dryer located in the hallway by the front door.<br><br><strong>🧼 Detergent:</strong> A starter supply of detergent pods is provided. For more washes, you&apos;ll need to pick up additional pods at the store.<br><br><strong>🧹 Cleaning Supplies:</strong> Broom located next to the washer/dryer. Iron, ironing board, and vacuum cleaner are in the bedroom closets.')}
+                  {!isHaven && !isKlein && !isSuite && !isWhistle && towelCard}
+                  {isWhistle && guideItem('#e0f2fe','🧺','Washer & Dryer','In the unit', prop.appliances.washer.instructions || 'Washer and dryer are in the unit.')}
+                  {isWhistle && towelCard}
                   {(isPenthouse) && guideItem('#fce7f3','🌸','Aroma 360','Essential oil diffuser','Aroma 360 diffuser pre-loaded. Plug in and enjoy. ⏯️ <a href="https://www.youtube.com/watch?v=Th_8nI2pdjM" target="_blank" style="color:#166534;">Demo</a>')}
                   {(isPenthouse || isRustic) && guideItem('#d1fae5','💧','Water Filter','Drinking water filtration system','Water filter system for clean drinking water. ⏯️ <a href="https://www.youtube.com/watch?v=awyb9DSggcg" target="_blank" style="color:#166534;">Demo</a>')}
                   {(isPenthouse || isRustic || isDouble) && guideItem('#fee2e2','🔥','Fireplace & Ambiance','Electric fireplace & candles','Electric fireplace with remote. Flame without heat in summer.')}
