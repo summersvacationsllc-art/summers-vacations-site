@@ -167,12 +167,20 @@
   ],
   "freeEvents": [],
   "magazineBuilt": "2026-12-15",
+<<<<<<< HEAD
   "last_verified": "2026-12-15T01:53:08-06:00",
+=======
+  "last_verified": "2026-12-15T05:01:02-06:00",
+>>>>>>> 0d4fa934 (guest daily sync: 2026-12-15 Branson report data)
   "status": "fallback",
   "scoutDate": "2026-12-14",
   "scoutFile": "2026-12-14.md",
   "source": "scout",
   "listHash": "977f548d020a",
   "note": "Show list from the 2026-12-14 scout (today's scout missing). Confirm times at the box office.",
+<<<<<<< HEAD
   "generated_at": "2026-12-15T01:53:08-06:00"
+=======
+  "generated_at": "2026-12-15T05:01:02-06:00"
+>>>>>>> 0d4fa934 (guest daily sync: 2026-12-15 Branson report data)
 }

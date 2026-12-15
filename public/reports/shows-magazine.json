@@ -183,5 +183,9 @@
     "shows": 9,
     "withTickets": 0
   },
+<<<<<<< HEAD
   "generated_at": "2026-12-15T01:53:08-06:00"
+=======
+  "generated_at": "2026-12-15T05:01:02-06:00"
+>>>>>>> 0d4fa934 (guest daily sync: 2026-12-15 Branson report data)
 }
