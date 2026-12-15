@@ -2,16 +2,7 @@
   "date": "2026-12-15",
   "conditions": {
     "tableRock": {
-<<<<<<< HEAD
-      "level": "908.97 ft (USACE 01:00 CT)"
-=======
       "level": "908.99 ft (USACE)"
->>>>>>> 0d4fa934 (guest daily sync: 2026-12-15 Branson report data)
-    },
-    "taneycomo": {
-      "generation": "~20 cfs at 01:00 CT (USACE live). Overnight ~20; afternoon peak ~20. Call SWPA 866-494-1993 before you wad.",
-      "clarity": "Very clear",
-      "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
   },
   "biteOfDay": "Quality brown trout and stocked rainbows respond to natural presentations in seams and current breaks during lighter flows. Recent reports note consistent catches when anglers match the generation schedule and fish clean drifts. On Table Rock, bass remain on points and offshore structure as surface temps stay in the upper 40s to low 50s.",
@@ -60,11 +51,6 @@
     "wind": "verify locally"
   },
   "tip": "Insider tip: Fish the early low-flow window on Taneycomo (pre-6 AM) with a 1/16 oz micro jig in brown, olive, black or sculpin, drifted slowly along seams or under an indicator with a zebra midge. Switch to heavier rigs and longer drifts once generation starts. Always confirm the current schedule at",
-<<<<<<< HEAD
-  "source": "usace-always-on",
-  "last_verified": "2026-12-15T01:53:08-06:00"
-=======
   "source": "scout",
-  "last_verified": "2026-12-15T05:01:02-06:00"
->>>>>>> 0d4fa934 (guest daily sync: 2026-12-15 Branson report data)
+  "last_verified": "2026-12-15T05:01:54-06:00"
 }

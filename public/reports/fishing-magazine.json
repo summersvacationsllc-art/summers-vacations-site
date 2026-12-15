@@ -37,12 +37,12 @@
       "date": "2026-12-11",
       "label": "Fri",
       "level": "908.9",
-      "fresh": false
+      "fresh": true
     },
     {
       "date": "2026-12-12",
       "label": "Sat",
-      "level": "908.87",
+      "level": "908.90",
       "fresh": true
     },
     {
@@ -60,7 +60,7 @@
     {
       "date": "2026-12-15",
       "label": "Tue",
-      "level": "908.97",
+      "level": "908.99",
       "fresh": true
     }
   ],
