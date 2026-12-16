@@ -640,6 +640,40 @@
     pointer-events: none;
     box-shadow: 0 8px 28px rgba(0,0,0,.45);
   }
+  /* Silver Dollar Adventure Escape amenities page (portrait). Other units keep six pages. */
+  #deck.with-amenities { width: 700%; }
+  #deck.with-amenities > .screen { flex-basis: calc(100% / 7); }
+  #amenities.screen {
+    display: none;
+    flex-direction: column;
+    padding: 16px 16px 6.55rem;
+    overflow: hidden;
+  }
+  #deck.with-amenities > #amenities.screen { display: flex; }
+  #amenities .am-head { display:flex; align-items:flex-start; justify-content:space-between; gap: 10px; margin-bottom: 12px; }
+  #amenities .am-head h2 { margin: 0; }
+  #amenities .am-head .sub { font-size: .95rem; color: var(--link); margin: 2px 0 0; }
+  #amenities .sec-h { display:flex; align-items:center; gap:.45rem; margin-bottom: 8px; }
+  #amenities .sec-h .label { font-size:.76rem; }
+  #amenities .sec-h .rule { flex:1; height:1px; background: var(--line); }
+  #amenities .in-row { display:grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  #amenities .in-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding: 6px; display:flex; flex-direction:column; }
+  #amenities .in-card img { width:100%; height:104px; object-fit:cover; border-radius:9px; display:block; margin-bottom: 6px; }
+  #amenities .in-card h3 { font-size: 1.02rem; margin: 0 0 2px; line-height:1.1; padding: 0 3px; }
+  #amenities .in-card p { font-size: .78rem; line-height: 1.28; margin:0; padding: 0 3px 3px; }
+  #amenities .towel { grid-column: 1 / -1; margin-top: 2px; background:#eff6ff; border:2px solid #0284c7; border-radius:14px; padding: 9px 12px 10px; display:flex; flex-direction:column; justify-content:center; }
+  #amenities .towel .label { display:block; margin-bottom: 2px; }
+  #amenities .towel h3 { font-size: 1.12rem; margin: 0 0 4px; }
+  #amenities .towel p { font-size: .86rem; line-height: 1.34; margin:0; }
+  #amenities .towel p.co { margin-top: 5px; font-weight: 700; }
+  #amenities .n-sec { margin-top: 14px; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  #amenities .n-grid { flex: 1 1 auto; min-height: 0; display:grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  #amenities .n-tile { position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; min-height: 0; }
+  #amenities .n-tile .ph { position:relative; flex: 1 1 auto; min-height: 0; overflow:hidden; background:#e0f2fe; }
+  #amenities .n-tile .ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  #amenities .n-tile .cap { padding: 6px 10px 7px; }
+  #amenities .n-tile h3 { font-size: 1.08rem; margin:0 0 1px; line-height:1.1; }
+  #amenities .n-tile p { font-size: .8rem; line-height: 1.28; margin:0; }
 </style>
 </head>
 <body>
@@ -663,6 +697,39 @@
 <div id="deck">
   <section class="screen" id="welcome"></section>
   <section class="screen" id="wifi"></section>
+  <section class="screen" id="amenities" aria-label="Enjoy your amenities">
+    <div class="am-head">
+      <div>
+        <h2>Enjoy your amenities</h2>
+        <p class="sub">Silver Dollar Adventure Escape · everything here for your stay, inside and around Notch Estates</p>
+      </div>
+    </div>
+    <div>
+      <div class="sec-h"><span class="label">In your condo</span><span class="rule"></span></div>
+      <div class="in-row">
+        <div class="in-card"><img src="/property-photos/silver-dollar-city-adventure-escape/35-laundry.jpg" alt="Washer and dryer"><h3>Washer &amp; Dryer</h3><p>Washer and dryer are in the unit.</p></div>
+        <div class="in-card"><img src="/property-photos/silver-dollar-city-adventure-escape/44-coffee-station.jpg" alt="Coffee station"><h3>Morning Coffee</h3><p>A Keurig for single cups and a Black &amp; Decker drip machine for a full pot.</p></div>
+        <div class="in-card"><img src="/property-photos/silver-dollar-city-adventure-escape/03-arcade-tv-console.jpg" style="object-position:center 45%" alt="Arcade cabinet and TV"><h3>Roku Smart TV</h3><p>Guest mode — sign in with your own streaming apps.</p></div>
+        <div class="in-card"><img src="/property-photos/silver-dollar-city-adventure-escape/08-kitchen-stainless.jpg" alt="Kitchen with stainless appliances"><h3>Full Kitchen</h3><p>Stainless appliances, dishwasher, coffee station, toaster and blender.</p></div>
+        <div class="in-card"><img src="/property-photos/silver-dollar-city-adventure-escape/38-deck-adirondacks.jpg" alt="Deck with Adirondack chairs"><h3>Deck &amp; Patio</h3><p>Covered front patio, plus a deck with outdoor dining and Adirondack chairs.</p></div>
+        <div class="towel"><span class="label">Bathrooms</span><h3>Towel location</h3><p>Bath towels are provided for your stay.</p><p class="co">At checkout: Load and start the dishwasher.</p></div>
+      </div>
+    </div>
+    <div class="n-sec">
+      <div class="sec-h"><span class="label">Around Notch Estates</span><span class="rule"></span></div>
+      <div class="n-grid">
+        <div class="n-tile"><div class="ph"><img src="/property-photos/notch-estates/08-playground.jpg" style="object-position:center 45%" alt="Playground"></div><div class="cap"><h3>Playground</h3><p>Near the main pool, with swings and a slide. Adult supervision required.</p></div></div>
+        <div class="n-tile"><div class="ph"><img src="/property-photos/notch-estates/horseshoe-brian.jpg" style="object-position:center 78%" alt="Horseshoe pit"></div><div class="cap"><h3>Horseshoes</h3><p>Pits by the larger pool. Horseshoes are left at the pit.</p></div></div>
+        <div class="n-tile"><div class="ph"><img src="/property-photos/notch-estates/11-basketball-court.jpg" style="object-position:center 40%" alt="Basketball court"></div><div class="cap"><h3>Basketball Court</h3><p>Near the pool area. Basketballs are on the rack by the court.</p></div></div>
+        <div class="n-tile"><div class="ph"><img src="/property-photos/notch-estates/12-pool.jpg" alt="Community pool"></div><div class="cap"><h3>Community Pools</h3><p>Community pools are seasonal and closed for the season.</p></div></div>
+        <div class="n-tile"><div class="ph"><img src="/property-photos/notch-estates/07-nature-trail.jpg" style="object-position:center 55%" alt="Nature trail sign"></div><div class="cap"><h3>Walking Trail</h3><p>Circles the private lake. Steep and rocky, so wear sturdy shoes.</p></div></div>
+        <div class="n-tile"><div class="ph"><img src="/property-photos/notch-estates/03-lake-covered-dock.jpg" alt="Lake dock"></div><div class="cap"><h3>Private Lake &amp; Dock</h3><p>A short walk away. Catch-and-release fishing. Watch children near the water.</p></div></div>
+        <div class="n-tile"><div class="ph"></div><div class="cap"><h3>Boat &amp; Trailer Parking</h3><p>Boat parking is first come, first served.</p></div></div>
+        <div class="n-tile"><div class="ph"><img src="/property-photos/notch-estates/09-grill-pavilion.jpg" alt="Grill pavilion"></div><div class="cap"><h3>Grill Pavilion</h3><p>Shared charcoal grills. Please bring your own charcoal.</p></div></div>
+        <div class="n-tile"><div class="ph"></div><div class="cap"><h3>Coin Laundry</h3><p>Shared facility near the main pool. Open during pool hours.</p></div></div>
+      </div>
+    </div>
+  </section>
   <section class="screen" id="howto"></section>
   <section class="screen" id="go-screen">
     <h2>The Branson Daily</h2>
@@ -1105,24 +1172,36 @@ function wxIcon(code) {
 }
 
 let slug = resolveSlug();
-const PAGE_NAMES = ["Welcome", "Wi-Fi", "How-to", "Daily", "App", "Map"];
 let screenIndex = 0;
-const SCREEN_COUNT = 6;
 let idleTimer = null;
 let stayCache = null;
 let forecastCache = null;
 
+function hasAmenitiesPage() {
+  return slug === "silver-dollar-adventure-escape";
+}
+function pageNames() {
+  const names = ["Welcome", "Wi-Fi", "How-to", "Daily", "App", "Map"];
+  if (hasAmenitiesPage()) names.splice(2, 0, "Amenities");
+  return names;
+}
 function goTo(i) {
-  screenIndex = Math.max(0, Math.min(i, SCREEN_COUNT - 1));
-  document.getElementById("deck").style.transform = "translateX(-" + (screenIndex * (100 / SCREEN_COUNT)) + "%)";
+  const count = pageNames().length;
+  screenIndex = Math.max(0, Math.min(i, count - 1));
+  document.getElementById("deck").style.transform = "translateX(-" + (screenIndex * (100 / count)) + "%)";
   document.querySelectorAll(".dot").forEach((el, n) => el.classList.toggle("on", n === screenIndex));
   const prev = document.getElementById("prev-page");
   const next = document.getElementById("next-page");
   prev.disabled = screenIndex === 0;
-  next.disabled = screenIndex === SCREEN_COUNT - 1;
+  next.disabled = screenIndex === count - 1;
   prev.textContent = "Previous page";
   next.textContent = "Next page";
   bumpIdle();
+}
+function refreshPages() {
+  document.getElementById("deck").classList.toggle("with-amenities", hasAmenitiesPage());
+  buildDots();
+  goTo(screenIndex);
 }
 function bumpIdle() {
   clearTimeout(idleTimer);
@@ -1140,6 +1219,7 @@ function renderPicker() {
       try { localStorage.setItem(STORE, slug); } catch (e) {}
       document.getElementById("picker").classList.remove("on");
       lockThisTablet();
+      refreshPages();
       bootUnit();
     });
   });
@@ -1504,9 +1584,9 @@ function loadMap() {
 }
 
 function buildDots() {
-  const labels = ["Welcome", "Wi-Fi", "How-to", "Daily", "App", "Map"];
+  const labels = pageNames();
   document.getElementById("dots").innerHTML = labels.map((name, i) =>
-    `<button class="dot${i === 0 ? " on" : ""}" data-i="${i}" aria-label="${name}"></button>`
+    `<button class="dot${i === screenIndex ? " on" : ""}" data-i="${i}" aria-label="${name}"></button>`
   ).join("");
   document.querySelectorAll(".dot").forEach((btn) => {
     btn.addEventListener("click", (e) => {
@@ -1782,9 +1862,8 @@ function closeFirePlan() {
 }
 
 function init() {
-  buildDots();
   bindNav();
-  goTo(0);
+  refreshPages();
   bumpIdle();
   renderPicker();
   bindFirePlan();
@@ -1806,7 +1885,7 @@ function init() {
   document.getElementById("map-open").addEventListener("click", (e) => {
     e.stopPropagation();
     /* Stay on tablet — jump to Map screen; do not fully.loadUrl away */
-    goTo(5);
+    goTo(pageNames().indexOf("Map"));
     loadMap();
   });
   document.getElementById("daily-guide").addEventListener("click", (e) => {
