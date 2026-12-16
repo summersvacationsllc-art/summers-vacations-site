@@ -1,17 +1,10 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
-  "hed": "Tuesday ticket window",
-  "deck": "Today's lineup in Branson features a strong mix of holiday-themed productions and variety entertainment, with several Christmas spectacles and dinner shows running alongside classic rock and tribute performances.",
-  "pick": {
-    "title": "Anthems of Rock",
-    "when": "8:00 PM",
-    "where": "King's Castle Theatre",
-    "why": "Core Branson mainstage energy.",
-    "url": "",
-    "source": "desk"
-  },
+  "hed": "Midweek on the 76",
+  "deck": "Hump-day boards mix country classics, illusion, and family productions — confirm times at the box office.",
+  "pick": null,
   "buckets": [
     {
       "id": "matinee",
@@ -190,12 +183,12 @@
   "tomorrow": "Boards reshuffle overnight — open this tab tomorrow for a fresh pick and times.",
   "editor": {
     "stamp": "Tonight in Branson desk",
-    "checked": "2026-12-15",
-    "note": "Times and seats change — confirm at the box office before you drive. Sources: scout 2026-12-15.md, shows-data board. Scout prose on file."
+    "checked": "2026-12-16",
+    "note": "Show list from the 2026-12-15 scout (today's not in yet). Confirm times at the box office."
   },
   "counts": {
     "shows": 10,
     "withTickets": 0
   },
-  "generated_at": "2026-12-15T22:50:20-06:00"
+  "generated_at": "2026-12-16T05:00:23-06:00"
 }

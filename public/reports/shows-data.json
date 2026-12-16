@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "shows": [
     {
       "name": "Branson's Christmas Wonderland",
@@ -7,17 +7,15 @@
       "venue": "King's Castle Theatre",
       "venueAddress": "2701 W 76 Country Blvd",
       "desc": "A sparkling cast of singers and dancers takes you on a magical sleigh ride through Christmas fun and holiday favorites",
-      "price": "$45\u2013$65",
-      "ticketNote": "Tickets from ~$45\u2013$65",
+      "price": "$45–$65",
+      "ticketNote": "Tickets from ~$45–$65",
       "sources": "bransonmoconcerts.com, concerts50.com, getbransontickets.com (verified Tuesday, December 15, 2026)",
       "sortMinutes": 600,
       "bucket": "matinee",
       "chip": "magic",
-      "icon": "\ud83e\ude84",
+      "icon": "🪄",
       "for": "magic",
-      "ticketOk": false,
-      "lat": 36.64044,
-      "lng": -93.26808
+      "ticketOk": false
     },
     {
       "name": "The Lion, The Witch And The Wardrobe",
@@ -31,11 +29,9 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "family",
-      "icon": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+      "icon": "👨‍👩‍👧",
       "for": "family",
-      "ticketOk": false,
-      "lat": 36.6501061,
-      "lng": -93.2917365
+      "ticketOk": false
     },
     {
       "name": "Miracle of Christmas",
@@ -43,17 +39,15 @@
       "venue": "Sight & Sound Theatres",
       "venueAddress": "1001 Shepherd Of The Hills Expressway",
       "desc": "Spectacular live retelling of the biblical Christmas story with massive sets, live animals, and immersive staging",
-      "price": "$103\u2013$130",
-      "ticketNote": "Tickets from ~$103\u2013$130",
+      "price": "$103–$130",
+      "ticketNote": "Tickets from ~$103–$130",
       "sources": "sight-sound.com, nightout.com, americanarenas.com (verified Tuesday, December 15, 2026)",
       "sortMinutes": 930,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "\ud83c\udfad",
+      "icon": "🎭",
       "for": "music",
-      "ticketOk": false,
-      "lat": 36.6654,
-      "lng": -93.26219
+      "ticketOk": false
     },
     {
       "name": "An Old Trail Christmas Chuckwagon Show",
@@ -67,11 +61,9 @@
       "sortMinutes": 1020,
       "bucket": "late_afternoon",
       "chip": "dinner",
-      "icon": "\ud83c\udf7d\ufe0f",
+      "icon": "🍽️",
       "for": "dinner",
-      "ticketOk": false,
-      "lat": 36.667,
-      "lng": -93.30589
+      "ticketOk": false
     },
     {
       "name": "Honky Tonk Heartland",
@@ -84,7 +76,7 @@
       "sortMinutes": 1020,
       "bucket": "late_afternoon",
       "chip": "music",
-      "icon": "\ud83c\udfad",
+      "icon": "🎭",
       "for": "music",
       "ticketOk": false
     },
@@ -94,17 +86,15 @@
       "venue": "Sight & Sound Theatres",
       "venueAddress": "1001 Shepherd Of The Hills Expressway",
       "desc": "Spectacular live retelling of the biblical Christmas story with massive sets, live animals, and immersive staging",
-      "price": "$114\u2013$134",
-      "ticketNote": "Tickets from ~$114\u2013$134",
+      "price": "$114–$134",
+      "ticketNote": "Tickets from ~$114–$134",
       "sources": "sight-sound.com, nightout.com, americanarenas.com (verified Tuesday, December 15, 2026)",
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "music",
-      "icon": "\ud83c\udfad",
+      "icon": "🎭",
       "for": "music",
-      "ticketOk": false,
-      "lat": 36.6654,
-      "lng": -93.26219
+      "ticketOk": false
     },
     {
       "name": "Whodunnit Hoedown Murder Mystery Dinner Show",
@@ -118,11 +108,9 @@
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "dinner",
-      "icon": "\ud83c\udf7d\ufe0f",
+      "icon": "🍽️",
       "for": "dinner",
-      "ticketOk": false,
-      "lat": 36.667,
-      "lng": -93.30589
+      "ticketOk": false
     },
     {
       "name": "Anthems of Rock",
@@ -130,17 +118,15 @@
       "venue": "King's Castle Theatre",
       "venueAddress": "2701 W 76 Country Blvd",
       "desc": "High-energy live band tribute performing classic rock anthems from Queen, Journey, and other arena rock legends",
-      "price": "$37\u2013$73",
-      "ticketNote": "Tickets from ~$37\u2013$73",
+      "price": "$37–$73",
+      "ticketNote": "Tickets from ~$37–$73",
       "sources": "bransonmoconcerts.com, getbransontickets.com, nightout.com (verified Tuesday, December 15, 2026)",
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "\ud83c\udfb8",
+      "icon": "🎸",
       "for": "classic",
-      "ticketOk": false,
-      "lat": 36.64044,
-      "lng": -93.26808
+      "ticketOk": false
     },
     {
       "name": "Hughes Brothers Christmas Show",
@@ -154,11 +140,9 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "family",
-      "icon": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+      "icon": "👨‍👩‍👧",
       "for": "family",
-      "ticketOk": false,
-      "lat": 36.64046,
-      "lng": -93.28431
+      "ticketOk": false
     },
     {
       "name": "Legends in Concert",
@@ -172,20 +156,19 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "\ud83c\udfb8",
+      "icon": "🎸",
       "for": "classic",
-      "ticketOk": false,
-      "lat": 36.64151,
-      "lng": -93.24753
+      "ticketOk": false
     }
   ],
   "freeEvents": [],
-  "magazineBuilt": "2026-12-15",
-  "last_verified": "2026-12-15T22:50:20-06:00",
-  "status": "fresh",
+  "magazineBuilt": "2026-12-16",
+  "last_verified": "2026-12-16T05:00:23-06:00",
+  "status": "fallback",
   "scoutDate": "2026-12-15",
   "scoutFile": "2026-12-15.md",
   "source": "scout",
   "listHash": "13d4d1484987",
-  "generated_at": "2026-12-15T22:50:20-06:00"
+  "note": "Show list from the 2026-12-15 scout (today's scout missing). Confirm times at the box office.",
+  "generated_at": "2026-12-16T05:00:23-06:00"
 }
