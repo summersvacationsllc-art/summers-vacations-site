@@ -1,48 +1,48 @@
 {
-  "for": "2026-12-12",
-  "headline": "Saturday in Branson: Holiday shows, bluegrass festival, and a chance of showers",
-  "lede": "Saturday, December 12 brings mild temperatures with a chance of afternoon showers. Perfect weather to enjoy indoor holiday productions, the Branson Bluegrass Winter Festival, and festive lights across the Ozarks.",
+  "for": "2026-12-16",
+  "headline": "Wednesday in Branson: Mild December days, holiday shows, and lights on the Landing",
+  "lede": "Wednesday, December 16 offers mild mid-50s temperatures with a good mix of sunshine and clouds — ideal weather for first-timers to enjoy the Ozark Mountain Christmas season without the summer heat or crowds.",
   "heat": false,
   "featured": {
-    "title": "Branson Bluegrass Winter Festival",
-    "when": "10:00 AM – 9:00 PM",
-    "where": "Branson Meadows Events Center",
-    "why": "Full day of workshops, jam sessions, and an evening concert with headliner Sylamore Special — ideal for music lovers of all ages.",
-    "url": "https://www.ozarkmountainmusicassociation.com/winterfestival"
+    "title": "Branson Landing Christmas Lights & Fountain Show",
+    "when": "All day, best at dusk",
+    "where": "Branson Landing boardwalk",
+    "why": "Thousands of lights, the famous animated fountain show synced to music, and festive holiday atmosphere right on the water. Free and walkable.",
+    "url": "https://www.bransonlanding.com/"
   },
   "plan": [
     {
       "when": "Morning",
-      "title": "Bluegrass Festival Kickoff",
-      "detail": "Head to the Branson Meadows Events Center for workshops, jam sessions, and hands-on music activities starting at 10 AM."
+      "title": "Holiday Show Matinee",
+      "detail": "Catch a daytime performance of Branson's Christmas Wonderland or Miracle of Christmas at Sight & Sound. Both offer spectacular sets and holiday spirit perfect for families."
     },
     {
       "when": "Afternoon",
-      "title": "Holiday Lights & Shows",
-      "detail": "Visit the Christkindlmarkt or catch a matinee holiday show. Silver Dollar City is open with its Old Time Christmas celebration."
+      "title": "Explore the Landing",
+      "detail": "Stroll the boardwalk, enjoy the lights and shops, and time your visit for one of the fountain shows. Grab a warm drink and watch the lake."
     },
     {
       "when": "Evening",
-      "title": "Festive Night Out",
-      "detail": "Enjoy Christmas Wonderland, Presley's Country Christmas, or the Full Throttle Christmas rock fest and toy drive."
+      "title": "Evening Show + Lights",
+      "detail": "Choose from Hughes Brothers Christmas, Legends in Concert holiday edition, or Anthems of Rock. End the night with the illuminated Landing and fountain."
     }
   ],
   "indoor": [
     {
       "name": "Branson's Christmas Wonderland",
-      "detail": "Festive holiday production with lights, music, and seasonal cheer at Kings Castle Theatre.",
+      "detail": "Sparkling cast, lights, and holiday favorites at King's Castle Theatre.",
       "url": "https://bransonmoconcerts.com"
     },
     {
-      "name": "Presley's Country Christmas",
-      "detail": "Classic country Christmas show at Presleys' Country Jubilee — a Branson tradition.",
-      "url": "https://presleys.com"
+      "name": "Miracle of Christmas at Sight & Sound",
+      "detail": "Biblical Christmas story with live animals, massive sets, and immersive staging.",
+      "url": "https://sight-sound.com"
     },
     {
-      "name": "North Pole Adventure",
-      "detail": "Walk-through holiday experience at Shepherd of the Hills with Santa, lights, hayrides, and more.",
-      "url": "https://westgateevents.com/events/north-pole-adventure/"
+      "name": "Hughes Brothers Christmas",
+      "detail": "Award-winning family Christmas production with harmonies, dances, and Santa.",
+      "url": "https://hughesentertainmentinc.com"
     }
   ],
-  "honesty": "Content carried forward and supplemented from latest verified scouts and public listings (Dec 11 data). Weather from NWS. Confirm exact showtimes and tickets at box office or venue sites. No fabrication of unavailable scout data."
+  "honesty": "No fresh scouts for 2026-12-16. Editor notes built from latest verified shows-data.json (Dec 15), dining-data.json, attractions-data.json, and carry-forward fishing conditions. Weather beat from Open-Meteo forecast for mild December conditions. Confirm all showtimes and availability at box office. Honest carry-forward with no fabrication."
 }
