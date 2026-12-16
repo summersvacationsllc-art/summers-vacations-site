@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import ReviewsStrip from "@/components/ReviewsStrip";
 import ChristmasSnowWeekSection from "@/components/ChristmasSnowWeekSection";
+import TravelProtectionCallout from "@/components/TravelProtectionCallout";
 import {
   Phone,
   Mail,
@@ -453,6 +454,7 @@ export default function Home() {
               Direct booking · Best rates · Instant peace of mind
             </p>
           </div>
+          <TravelProtectionCallout variant="home" className="mt-10" />
         </div>
       </section>
 

@@ -15,6 +15,7 @@ import {
 import { bookingUrl, isComingSoon, propertyKeyFromPageSlug, EMAIL, PHONE, PHONE_HREF } from "@/lib/site";
 import { trackBookClick } from "@/lib/analytics";
 import BookYourWay from "@/components/BookYourWay";
+import TravelProtectionCallout from "@/components/TravelProtectionCallout";
 import PropertyGallery, { photoDims } from "@/components/PropertyGallery";
 import { PROPERTY_DETAILS } from "@/lib/property-details";
 
@@ -147,6 +148,9 @@ export default function PropertyPage() {
                 </a>
                 )}
               </div>
+              )}
+              {!comingSoon && (
+                <TravelProtectionCallout variant="property" className="mt-6 max-w-xl" />
               )}
               {comingSoon && (
                 <>
