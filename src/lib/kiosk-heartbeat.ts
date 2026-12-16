@@ -18,8 +18,24 @@ export const KIOSK_UNITS: { slug: string; name: string }[] = [
   { slug: "woodland-retreat", name: "Woodland Retreat" },
   { slug: "scotts-unit", name: "Silver Dollar Hideaway" },
   { slug: "silver-dollar-city-adventure-escape", name: "Silver Dollar Adventure Escape (Klein's unit)" },
+  { slug: "the-whistle-stop", name: "The Whistle Stop at Notch" },
 ];
 const UNIT_SET = new Set(KIOSK_UNITS.map((u) => u.slug));
+
+/**
+ * URL aliases that kiosk.html also accepts (see canonicalUnitSlug there).
+ * A beat sent under an alias is filed under the canonical slug so one tablet
+ * never shows up as two units.
+ */
+const UNIT_ALIASES: Record<string, string> = {
+  "whistle-stop": "the-whistle-stop",
+  whistlestop: "the-whistle-stop",
+};
+
+/** Map a sanitized unit value to its canonical KIOSK_UNITS slug (unchanged when not an alias). */
+export function canonicalKioskUnit(unit: string): string {
+  return UNIT_ALIASES[unit] || unit;
+}
 
 export const PREFIX = "kiosk-heartbeats/";
 const PROBE_DIR = "_probes";
@@ -58,7 +74,7 @@ const num = (v: unknown, lo: number, hi: number) => {
 export function parseHeartbeat(raw: unknown, ua: string): HeartbeatRecord | null {
   if (!raw || typeof raw !== "object") return null;
   const b = raw as Record<string, unknown>;
-  const unit = str(b.unit, 40, /[^a-z0-9-]/g);
+  const unit = canonicalKioskUnit(str(b.unit, 40, /[^a-z0-9-]/g));
   const deviceId = str(b.deviceId, 64, /[^a-z0-9-]/g);
   if (!deviceId || deviceId.length < 4) return null;
   const probe =
