@@ -1,18 +1,17 @@
 {
   "ok": true,
-  "generated_at": "2026-12-16T05:57:25+00:00",
-  "checkedAt": "2026-12-15T23:57:25-06:00",
-  "todayCT": "2026-12-15",
-  "lastSyncAt": "2026-12-16T05:57:23+00:00",
-  "syncDataDate": "2026-12-15",
-  "liveDataDate": "2026-12-15",
+  "generated_at": "2026-12-16T07:28:48+00:00",
+  "checkedAt": "2026-12-16T01:28:48-06:00",
+  "todayCT": "2026-12-16",
+  "lastSyncAt": "2026-12-16T07:28:46+00:00",
+  "syncDataDate": "2026-12-16",
+  "liveDataDate": "2026-12-16",
   "liveSource": "github",
   "expectedInHouse": [
-    "Penthouse 2026-12-11 \u2192 2026-12-16",
     "Woodland Retreat 2026-12-15 \u2192 2026-12-17"
   ],
   "kioskUnits": {
-    "the-penthouse": "Penthouse",
+    "the-penthouse": null,
     "rustic-ozark-retreat": null,
     "double-condo": null,
     "branson-family-haven": null,
@@ -24,5 +23,5 @@
   },
   "errors": [],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/49730625874 late=0 rebuild=success"
+  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/49744064066 late=0 rebuild=success"
 }
