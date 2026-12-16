@@ -8,6 +8,7 @@ import { STREAMING_HELP_HTML, STREAMING_HELP_SUBTITLE, STREAMING_HELP_TITLE } fr
 import type { WeatherPayload } from "@/lib/weather";
 import FishingMagazine from "@/components/FishingMagazine";
 import ShowsMagazine from "@/components/ShowsMagazine";
+import { GuidebookWifiCard, useGuidebookWifi, wifiEntertainmentHtml } from "@/components/GuidebookWifi";
 
 const GuideMap = dynamic(() => import("@/app/map/GuideMap"), { ssr: false });
 
@@ -90,6 +91,8 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
   const [diningData, setDiningData] = useState<any>(null);
   const [attractionsData, setAttractionsData] = useState<any>(null);
   const [weather, setWeather] = useState<WeatherPayload | null>(null);
+  const [wifiHome, setWifiHome] = useState<{ slug: string; available: boolean } | null>(null);
+  const wifi = useGuidebookWifi(wifiHome?.slug ?? null, !!wifiHome?.available);
 
   useEffect(() => {
     (async () => {
@@ -100,6 +103,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
       const gb = getGuidebook(raw);
       if (!gb) return;
       setProp(gb);
+      setWifiHome({ slug: gb.slug, available: gb.wifi.available });
       // Door codes are never read from the URL (links sent earlier may still carry ?code=).
       if (sp.name) setGuestName(sp.name);
       // Dates: raw YYYY-MM-DD (original), Guesty text ("Oct 20th, 2026"), or junk kept verbatim.
@@ -216,10 +220,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
   const doorTag = doorState === 'ready' ? '✦ Ready'
     : doorState === 'early' ? '⏳ Waiting'
     : doorState === 'before' ? '🕐 Upcoming' : '🏁 Ended';
-  const isActive = doorState === 'ready' || doorState === 'early';
-  const wifiVisible = isActive ? prop.wifi.network : 'Available at check-in';
-  const wifiNote = isActive ? '' : '🔒';
-  const hasWifiCreds = !!(prop.wifi.network || prop.wifi.password);
+  const hasWifiCreds = prop.wifi.available;
   const todayFormatted = today.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   const todayWx = weather?.days?.[0];
   const upcomingWx = (weather?.days || []).slice(1, 3);
@@ -449,27 +450,11 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
               </div>
             </div>
 
+            {(mode === 'guest' || wifi.kind === 'active' || wifi.kind === 'before') && (
+              <GuidebookWifiCard wifi={wifi} emptyText={isWhistle ? 'In your booking messages.' : 'Details are in your pre-arrival email.'} />
+            )}
             {mode === 'guest' && (
             <>
-            <div className="mx-3.5 mt-1.5 bg-white rounded-lg px-3 py-2.5 text-center border border-sky-100">
-              <div className="text-[10px] uppercase tracking-wide text-sky-900 font-semibold">WiFi {hasWifiCreds ? wifiNote : ''}</div>
-              {!hasWifiCreds ? (
-                <div className="text-[13px] font-bold text-sky-900 mt-0.5">{isWhistle ? 'In your booking messages.' : 'Details are in your pre-arrival email.'}</div>
-              ) : isActive ? (
-                <>
-                  <div className="text-[10px] uppercase tracking-wide text-sky-700 mt-1">Network</div>
-                  <div className="text-[13px] font-bold text-sky-900 break-words">{prop.wifi.network}</div>
-                  {prop.wifi.password && (
-                    <>
-                      <div className="text-[10px] uppercase tracking-wide text-sky-700 mt-1">Password</div>
-                      <div className="text-[13px] font-bold text-sky-900 break-words select-all">{prop.wifi.password}</div>
-                    </>
-                  )}
-                </>
-              ) : (
-                <div className="text-[13px] font-bold text-sky-900 mt-0.5">{wifiVisible}</div>
-              )}
-            </div>
             <div className="flex gap-2 px-3.5 pt-1.5">
               <div className="flex-1 bg-white rounded-lg px-3 py-2.5 text-center border border-sky-100"><div className="text-[10px] uppercase tracking-wide text-sky-900 font-semibold">Check-out</div><div className="text-[13px] font-bold text-sky-900 mt-0.5">10 AM</div></div>
               <div className="flex-1 bg-white rounded-lg px-3 py-2.5 text-center border border-sky-100"><div className="text-[10px] uppercase tracking-wide text-sky-900 font-semibold">{isHaven ? 'Pools' : 'Pool'}</div><div className="text-[13px] font-bold text-sky-900 mt-0.5">{isSDC ? 'Closed for the season' : isHaven ? '2 + hot tub' : isWhistle ? 'May–Sep' : '8–10PM'}</div></div>
@@ -648,7 +633,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                   {!hasWifiCreds && isKlein && guideItem('#dbeafe','📶','Wi-Fi','In your pre-arrival email','Wi-Fi details are in the check-in email sent before arrival. TVs and a game console are in the game zone.')}
                   {!hasWifiCreds && isWhistle && guideItem('#dbeafe','📶','Wi-Fi','In your booking messages','Wi-Fi details are in your booking messages. Message us right here in your booking conversation if you need them.')}
                   {!hasWifiCreds && !isKlein && !isWhistle && guideItem('#dbeafe','📶','Wi-Fi','In your pre-arrival email','Wi-Fi details are in the check-in email sent before arrival.')}
-                  {hasWifiCreds && guideItem('#dbeafe','📶','WiFi & Entertainment','Network, password, streaming','<strong>Network:</strong> '+(isActive ? prop.wifi.network : 'Revealed on your check-in day')+'<br><strong>Password:</strong> '+(isActive ? (prop.wifi.password || 'Scan the Wi-Fi QR code in your unit.') : 'Revealed on your check-in day')+'<br><br>Smart TV with Roku. Netflix, Hulu, Disney+, Prime Video.'+(isKlein ? '<br><br>TVs and a game console are in the game zone.' : ''))}
+                  {hasWifiCreds && guideItem('#dbeafe','📶','WiFi & Entertainment','Network, password, streaming', wifiEntertainmentHtml(wifi, !!isKlein))}
                   <div className="bg-white rounded-lg mb-1 border border-sky-100 overflow-hidden">
                     <details className="group">
                       <summary className="flex items-center gap-2 px-3.5 py-3 cursor-pointer list-none">
