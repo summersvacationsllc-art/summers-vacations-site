@@ -8,6 +8,7 @@
  */
 import { guestyGetOptional } from "@/lib/guesty";
 import { todayCT } from "@/lib/live-report-json";
+import { limitGuestyReads, searchReservations } from "@/lib/reservations-v3";
 import { readRusticReservationRows, readTokenFieldId, tokensEqual, type MintRow } from "./token-job";
 import { codePhase, pickGuestCode, type CodePhase } from "./display";
 import type { TestUnit } from "./units";
@@ -53,19 +54,6 @@ function addDays(ymd: string, n: number): string {
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
 }
 
-function ctDate(iso: unknown): string | null {
-  if (typeof iso !== "string") return null;
-  const t = Date.parse(iso);
-  if (!Number.isFinite(t)) return null;
-  return todayCT(new Date(t));
-}
-
-function ymd(value: unknown, fallbackIso: unknown): string | null {
-  const direct = typeof value === "string" ? value : "";
-  if (/^\d{4}-\d{2}-\d{2}$/.test(direct)) return direct;
-  return ctDate(fallbackIso);
-}
-
 function readFields(raw: unknown): { fieldId: string; value: string }[] {
   if (!Array.isArray(raw)) return [];
   const out: { fieldId: string; value: string }[] = [];
@@ -89,42 +77,34 @@ function rowMatches(row: Row, token: string, fieldId: string): boolean {
 
 async function listRows(listingId: string): Promise<Row[]> {
   const today = todayCT();
-  const filters = JSON.stringify([
-    { field: "checkOut", operator: "$gte", value: `${addDays(today, -3)}T00:00:00.000Z` },
-    { field: "checkIn", operator: "$lte", value: `${addDays(today, 400)}T00:00:00.000Z` },
-  ]);
-  const fields = encodeURIComponent(
-    "listingId status checkIn checkOut checkInDateLocalized checkOutDateLocalized customFields",
-  );
-  const rows: Row[] = [];
-  let skip = 0;
-  for (let page = 0; page < 8; page++) {
-    const json = await guestyGetOptional(
-      `/v1/reservations?limit=100&skip=${skip}&sort=checkIn&fields=${fields}&filters=${encodeURIComponent(filters)}`,
-    );
+  const parsed = await searchReservations(async (path) => {
+    const json = await guestyGetOptional(path);
     if (!json) throw new Error("empty reservation list");
-    const results = (json.results as Record<string, unknown>[]) || [];
-    for (const r of results) {
-      const status = String(r.status ?? "").toLowerCase();
-      if (DEAD.has(status)) continue;
-      const id = String(r._id ?? "");
-      const lid = String(r.listingId ?? "");
-      if (lid !== listingId || !RES_ID.test(id)) continue;
-      const checkIn = ymd(r.checkInDateLocalized, r.checkIn);
-      const checkOut = ymd(r.checkOutDateLocalized, r.checkOut);
-      if (!checkIn || !checkOut || checkOut <= checkIn) continue;
-      const fieldsLoaded = Array.isArray(r.customFields);
-      rows.push({
-        id,
-        listingId: lid,
-        checkIn,
-        checkOut,
-        fields: fieldsLoaded ? readFields(r.customFields) : [],
-        fieldsLoaded,
-      });
-    }
-    skip += 100;
-    if (results.length < 100 || skip >= Number(json.count ?? 0)) break;
+    return json;
+  }, {
+    checkOutGte: addDays(today, -3),
+    checkInLte: addDays(today, 400),
+    sort: "checkIn",
+    limit: 100,
+    maxPages: 8,
+  }, limitGuestyReads);
+  const rows: Row[] = [];
+  for (const r of parsed) {
+    if (DEAD.has(r.status.toLowerCase())) continue;
+    const stay = r.stays.find((segment) => segment.listingId === listingId);
+    if (!stay || !RES_ID.test(r.reservationId)) continue;
+    const checkIn = stay.checkIn || r.checkIn;
+    const checkOut = stay.checkOut || r.checkOut;
+    if (!checkIn || !checkOut || checkOut <= checkIn) continue;
+    const fieldsLoaded = r.customFields != null;
+    rows.push({
+      id: r.reservationId,
+      listingId: stay.listingId,
+      checkIn,
+      checkOut,
+      fields: fieldsLoaded ? readFields(r.customFields) : [],
+      fieldsLoaded,
+    });
   }
   return rows;
 }
@@ -133,6 +113,7 @@ async function ensureFields(row: Row, fieldId: string): Promise<void> {
   if (row.fieldsLoaded && row.fields.some((field) => field.fieldId === fieldId)) return;
   // Same resource the mint PUT writes, so a token saved moments ago is visible
   // even when the reservation list has not echoed customFields yet.
+  await limitGuestyReads();
   const json = await guestyGetOptional(`/v1/reservations-v3/${row.id}/custom-fields`);
   const fresh = readFields(json?.customFields ?? json);
   const rest = row.fields.filter((field) => field.fieldId !== fieldId);
@@ -141,6 +122,7 @@ async function ensureFields(row: Row, fieldId: string): Promise<void> {
 }
 
 async function guestCode(reservationId: string): Promise<string | null> {
+  await limitGuestyReads();
   const json = await guestyGetOptional(
     `/v1/guest-code?reservationId=${encodeURIComponent(reservationId)}`,
   );
