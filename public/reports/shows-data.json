@@ -6,15 +6,18 @@
       "time": "10:00 AM",
       "venue": "Little Opry Theatre ( Branson, MO)",
       "desc": "Heartwarming gospel musical comedy following the Sanders family at a church sing in the 1940s",
-      "price": "$37–$45",
-      "ticketNote": "Tickets from ~$37–$45",
+      "price": "$37\u2013$45",
+      "ticketNote": "Tickets from ~$37\u2013$45",
       "sources": "getbransontickets.com, bransonmoconcerts.com (verified Wednesday, December 16, 2026)",
       "sortMinutes": 600,
       "bucket": "matinee",
       "chip": "comedy",
-      "icon": "😂",
+      "icon": "\ud83d\ude02",
       "for": "comedy",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6501061,
+      "lng": -93.2917365,
+      "venueAddress": "W 76 Country Blvd Branson"
     },
     {
       "name": "A Celtic Christmas",
@@ -28,9 +31,11 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎶",
+      "icon": "\ud83c\udfb6",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64044,
+      "lng": -93.26808
     },
     {
       "name": "Christmas In The Heartland",
@@ -38,15 +43,17 @@
       "venue": "Americana Theatre",
       "venueAddress": "2905 W 76 Country Blvd",
       "desc": "Heartfelt Christmas musical highlighting family, faith, and holiday traditions",
-      "price": "$85–$95",
-      "ticketNote": "Tickets from ~$85–$95",
+      "price": "$85\u2013$95",
+      "ticketNote": "Tickets from ~$85\u2013$95",
       "sources": "americanarenas.com, bransonmoconcerts.com (verified Wednesday, December 16, 2026)",
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "family",
-      "icon": "👨‍👩‍👧",
+      "icon": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
       "for": "family",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6386381,
+      "lng": -93.2735125
     },
     {
       "name": "The Lion, The Witch And The Wardrobe",
@@ -60,9 +67,11 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "magic",
-      "icon": "🪄",
+      "icon": "\ud83e\ude84",
       "for": "magic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6501061,
+      "lng": -93.2917365
     },
     {
       "name": "Miracle of Christmas",
@@ -70,15 +79,17 @@
       "venue": "Sight & Sound Theatres",
       "venueAddress": "1001 Shepherd Of The Hills Expressway",
       "desc": "Biblically-based spectacular retelling the Christmas story with live animals, massive sets, and immersive effects",
-      "price": "$59–$80",
-      "ticketNote": "Tickets from ~$59–$80",
+      "price": "$59\u2013$80",
+      "ticketNote": "Tickets from ~$59\u2013$80",
       "sources": "discoverbranson.com, nightout.com, bransonshows.com (verified Wednesday, December 16, 2026)",
       "sortMinutes": 930,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6654,
+      "lng": -93.26219
     },
     {
       "name": "David Phelps",
@@ -86,15 +97,17 @@
       "venue": "The Mansion Theatre",
       "venueAddress": "189 Expressway Ln",
       "desc": "Powerful gospel and inspirational performance by the acclaimed vocalist known for his range and holiday favorites",
-      "price": "$66–$80",
-      "ticketNote": "Tickets from ~$66–$80",
+      "price": "$66\u2013$80",
+      "ticketNote": "Tickets from ~$66\u2013$80",
       "sources": "bransonmoconcerts.com, americanarenas.com (verified Wednesday, December 16, 2026)",
       "sortMinutes": 1140,
       "bucket": "evening",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6654137,
+      "lng": -93.2540625
     },
     {
       "name": "Clay Cooper's Country Express Show",
@@ -102,15 +115,17 @@
       "venue": "Clay Cooper Theatre",
       "venueAddress": "3216 W. Highway 76",
       "desc": "High-energy country music revue featuring hits, comedy, and family-friendly entertainment",
-      "price": "$44–$55",
-      "ticketNote": "Tickets from ~$44–$55",
+      "price": "$44\u2013$55",
+      "ticketNote": "Tickets from ~$44\u2013$55",
       "sources": "getbransontickets.com, bransonmoconcerts.com, americanarenas.com (verified Wednesday, December 16, 2026)",
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.63733,
+      "lng": -93.27964
     },
     {
       "name": "Miracle of Christmas",
@@ -118,15 +133,17 @@
       "venue": "Sight & Sound Theatres",
       "venueAddress": "1001 Shepherd Of The Hills Expressway",
       "desc": "Biblically-based spectacular retelling the Christmas story with live animals, massive sets, and immersive effects",
-      "price": "$59–$80",
-      "ticketNote": "Tickets from ~$59–$80",
+      "price": "$59\u2013$80",
+      "ticketNote": "Tickets from ~$59\u2013$80",
       "sources": "discoverbranson.com, nightout.com, bransonshows.com (verified Wednesday, December 16, 2026)",
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6654,
+      "lng": -93.26219
     },
     {
       "name": "Shanghai Circus",
@@ -134,15 +151,17 @@
       "venue": "Mickey Gilley Grand Shanghai Theatre",
       "venueAddress": "3455 W 76 Country Blvd",
       "desc": "Acrobatic spectacle with daring feats, colorful costumes, and impressive Chinese circus arts",
-      "price": "$45–$55",
-      "ticketNote": "Tickets from ~$45–$55",
+      "price": "$45\u2013$55",
+      "ticketNote": "Tickets from ~$45\u2013$55",
       "sources": "discoverbranson.com, americanarenas.com (verified Wednesday, December 16, 2026)",
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "thrill",
-      "icon": "🤸",
+      "icon": "\ud83e\udd38",
       "for": "thrill",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64161,
+      "lng": -93.28505
     },
     {
       "name": "Branson's Christmas Wonderland",
@@ -156,9 +175,11 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64044,
+      "lng": -93.26808
     },
     {
       "name": "Rick Thomas",
@@ -166,24 +187,26 @@
       "venue": "Americana Theatre",
       "venueAddress": "2905 W 76 Country Blvd",
       "desc": "Grand-scale illusionist magic show featuring theatrical tricks, sleight of hand, and audience amazement",
-      "price": "$80–$100",
-      "ticketNote": "Tickets from ~$80–$100",
+      "price": "$80\u2013$100",
+      "ticketNote": "Tickets from ~$80\u2013$100",
       "sources": "nightout.com, americanarenas.com, bransonshows.com (verified Wednesday, December 16, 2026)",
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "magic",
-      "icon": "🪄",
+      "icon": "\ud83e\ude84",
       "for": "magic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6386381,
+      "lng": -93.2735125
     }
   ],
   "freeEvents": [],
   "magazineBuilt": "2026-12-16",
-  "last_verified": "2026-12-16T05:28:27-06:00",
+  "last_verified": "2026-12-16T14:00:19-06:00",
   "status": "fresh",
   "scoutDate": "2026-12-16",
   "scoutFile": "2026-12-16.md",
   "source": "scout",
   "listHash": "107ba4a3dce9",
-  "generated_at": "2026-12-16T05:28:27-06:00"
+  "generated_at": "2026-12-16T14:00:19-06:00"
 }
