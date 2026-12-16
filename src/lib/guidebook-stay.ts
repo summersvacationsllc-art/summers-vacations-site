@@ -1,17 +1,18 @@
 /**
  * Server-only: find ONE guest's stay dates for the guidebook page.
  *
- * Data source: Guesty Open API reservations (existing GUESTY_CLIENT_ID/SECRET),
+ * Data source: Guesty Open API GET /v1/reservations-v3/search (existing GUESTY_CLIENT_ID/SECRET),
  * because the daily guest sync (guest-today.json) only covers today's in-house
  * guests, while guidebook links go out at booking and 3 days before arrival.
  *
  * Returns only {checkin, checkout} for a single unambiguous match. Never returns
  * names, phones, emails or other reservations.
  */
-import { guestyGet } from "@/lib/guesty";
+import { guestyGet, guestySend } from "@/lib/guesty";
 import { guidebooks, getGuidebook } from "@/data/guidebooks";
 import { PROPERTIES } from "@/lib/site";
 import { todayCT } from "@/lib/live-report-json";
+import { limitGuestyReads, loadGuestProfiles, searchReservations, type ParsedReservation } from "@/lib/reservations-v3";
 
 type Res = {
   slug: string | null;
@@ -53,13 +54,6 @@ export function slugForListing(id: string, title: string, nickname: string): str
   return guidebooks[s] ? s : null;
 }
 
-function ctDate(iso: unknown): string | null {
-  if (typeof iso !== "string") return null;
-  const t = Date.parse(iso);
-  if (!Number.isFinite(t)) return null;
-  return todayCT(new Date(t));
-}
-
 function addDays(ymd: string, n: number): string {
   const [y, m, d] = ymd.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
@@ -99,47 +93,64 @@ function loadReservations(): Promise<Res[]> {
   return loading;
 }
 
+async function guestByPath(path: string): Promise<unknown> {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt > 0) await limitGuestyReads();
+    const res = await guestySend("GET", path);
+    if (res.status === 429) {
+      await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
+      continue;
+    }
+    if (res.status < 200 || res.status >= 300) return null;
+    return res.body;
+  }
+  return null;
+}
+
+function stayRows(r: ParsedReservation, slugs: Map<string, string | null>, first: string, phoneLast4: string[]): Res[] {
+  const conf = [r.confirmationCode, r.reservationId].filter((c): c is string => !!c).map((c) => c.trim().toLowerCase());
+  const segments = r.stays.length
+    ? r.stays
+    : [{ listingId: r.listingId, checkIn: r.checkIn, checkOut: r.checkOut }];
+  const rows: Res[] = [];
+  for (const stay of segments) {
+    const ci = ISO.test(stay.checkIn) ? stay.checkIn : r.checkIn;
+    const co = ISO.test(stay.checkOut) ? stay.checkOut : r.checkOut;
+    if (!ISO.test(ci) || !ISO.test(co) || co <= ci) continue;
+    rows.push({
+      slug: slugs.get(stay.listingId) ?? null,
+      checkin: ci,
+      checkout: co,
+      conf,
+      phoneLast4,
+      first,
+    });
+  }
+  return rows;
+}
+
 async function fetchReservations(): Promise<Res[]> {
   const slugs = await listingSlugs();
   const today = todayCT();
-  const filters = JSON.stringify([
-    { field: "checkOut", operator: "$gte", value: `${addDays(today, -2)}T00:00:00.000Z` },
-    { field: "checkIn", operator: "$lte", value: `${addDays(today, 550)}T00:00:00.000Z` },
-  ]);
-  const fields = [
-    "listingId", "status", "confirmationCode", "checkIn", "checkOut",
-    "checkInDateLocalized", "checkOutDateLocalized",
-    "guest.firstName", "guest.fullName", "guest.phone", "guest.phones",
-  ].join(" ");
+  const parsed = await searchReservations((path) => guestyGet(path), {
+    checkOutGte: addDays(today, -2),
+    checkInLte: addDays(today, 550),
+    sort: "checkIn",
+    limit: 100,
+    maxPages: 10,
+  }, limitGuestyReads);
+  const live = parsed.filter((r) => !DEAD.has(r.status.toLowerCase()));
+  const guests = await loadGuestProfiles(
+    live.flatMap((r) => (r.guestId ? [r.guestId] : [])),
+    guestByPath,
+  );
   const rows: Res[] = [];
-  let skip = 0;
-  for (let page = 0; page < 10; page++) {
-    const json = await guestyGet(
-      `/v1/reservations?limit=100&skip=${skip}&sort=checkIn&fields=${encodeURIComponent(fields)}&filters=${encodeURIComponent(filters)}`,
-    );
-    const results = (json.results as Record<string, unknown>[]) || [];
-    for (const r of results) {
-      const status = String(r.status ?? "").toLowerCase();
-      if (DEAD.has(status)) continue;
-      const ci = ISO.test(String(r.checkInDateLocalized ?? "")) ? String(r.checkInDateLocalized) : ctDate(r.checkIn);
-      const co = ISO.test(String(r.checkOutDateLocalized ?? "")) ? String(r.checkOutDateLocalized) : ctDate(r.checkOut);
-      if (!ci || !co || co <= ci) continue;
-      const g = (r.guest as Record<string, unknown>) || {};
-      const phones = [g.phone, ...(Array.isArray(g.phones) ? g.phones : [])]
-        .map((p) => last4(typeof p === "object" && p ? (p as Record<string, unknown>).number ?? (p as Record<string, unknown>).phone : p))
-        .filter((x): x is string => !!x);
-      const lid = String(r.listingId ?? "");
-      rows.push({
-        slug: slugs.get(lid) ?? null,
-        checkin: ci,
-        checkout: co,
-        conf: [r.confirmationCode, r._id].filter(Boolean).map((c) => String(c).trim().toLowerCase()),
-        phoneLast4: [...new Set(phones)],
-        first: firstToken(g.firstName || g.fullName),
-      });
-    }
-    skip += 100;
-    if (results.length < 100 || skip >= Number(json.count ?? 0)) break;
+  for (const r of live) {
+    const guest = r.guestId ? guests.get(r.guestId) : undefined;
+    const phones = (guest?.phones ?? [])
+      .map((p) => last4(p))
+      .filter((x): x is string => !!x);
+    rows.push(...stayRows(r, slugs, firstToken(guest?.firstName || guest?.fullName), [...new Set(phones)]));
   }
   cache = { at: Date.now(), rows };
   // Diagnostics without guest data: counts per property only.
