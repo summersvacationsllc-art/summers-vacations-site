@@ -263,7 +263,9 @@ export default function Home() {
                 minutes from your door.
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <div className="mt-8 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
+                {/* Book Your Stay + travel insurance button stacked as one column */}
+                <div className="flex flex-col items-stretch sm:items-center gap-3">
                 <a
                   href={BOOK_URL}
                   target="_blank"
@@ -273,6 +275,8 @@ export default function Home() {
                   Book Your Stay
                   <ArrowRight size={18} strokeWidth={2.5} />
                 </a>
+                <TravelProtectionCallout variant="dark" />
+                </div>
                 <a
                   href="#stays"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold text-white border-2 border-white/40 hover:bg-white/10 transition-colors no-underline backdrop-blur-sm"
@@ -280,7 +284,6 @@ export default function Home() {
                   See Our Homes
                 </a>
               </div>
-              <TravelProtectionCallout variant="dark" className="mt-5" />
 
               <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-sky-100/80">
                 {[
@@ -441,7 +444,7 @@ export default function Home() {
             })}
           </div>
 
-          <div className="text-center mt-12">
+          <div className="mt-12 flex flex-col items-center">
             <a
               href={BOOK_URL}
               target="_blank"
@@ -451,11 +454,11 @@ export default function Home() {
               Book Your Stay
               <ArrowRight size={18} strokeWidth={2.5} />
             </a>
+            <TravelProtectionCallout variant="home" className="mt-3" />
             <p className="mt-3 text-sm text-slate-500">
               Direct booking · Best rates · Instant peace of mind
             </p>
           </div>
-          <TravelProtectionCallout variant="home" className="mt-10" />
         </div>
       </section>
 
@@ -911,8 +914,8 @@ export default function Home() {
             Book Your Stay
             <ArrowRight size={18} strokeWidth={2.5} />
           </a>
+          <TravelProtectionCallout variant="home" className="mt-3" />
         </div>
-        <TravelProtectionCallout variant="home" className="mt-5" />
       </section>
 
       {/* ═══════════ REVIEWS ═══════════ */}

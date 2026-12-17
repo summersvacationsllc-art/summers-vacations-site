@@ -117,9 +117,6 @@ export default function PropertyPage() {
                   <MapPin size={16} /> {data.location || "Branson West, MO"}
                 </div>
               </div>
-              {!comingSoon && (
-                <TravelProtectionCallout variant="property" className="mt-7" />
-              )}
               {comingSoon ? (
               <div className="flex flex-wrap gap-3 mt-8">
                 <a
@@ -131,7 +128,9 @@ export default function PropertyPage() {
                 </a>
               </div>
               ) : (
-              <div className="flex flex-wrap gap-3 mt-3">
+              <div className="flex flex-col sm:flex-row sm:items-start gap-3 mt-8">
+                {/* Book Your Stay + travel insurance button stacked as one column */}
+                <div className="flex flex-col items-center gap-3">
                 <a
                   href={bookHref}
                   target="_blank"
@@ -142,6 +141,8 @@ export default function PropertyPage() {
                   Book Your Stay
                   <ArrowRight size={16} strokeWidth={2.5} />
                 </a>
+                <TravelProtectionCallout variant="property" />
+                </div>
                 {data.hasGuidebook !== false && (
                 <a
                   href={`/guidebook/${slug === "whistle-stop" ? "the-whistle-stop" : slug}?name=Guest`}
