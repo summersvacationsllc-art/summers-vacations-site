@@ -7,15 +7,17 @@
       "venue": "King's Castle Theatre",
       "venueAddress": "2701 W 76 Country Blvd",
       "desc": "A festive musical holiday stage production with singers, dancers, classic seasonal tunes, elaborate costumes, and high-kicking chorus line",
-      "price": "$45–$85",
-      "ticketNote": "Tickets from ~$45–$85",
+      "price": "$45\u2013$85",
+      "ticketNote": "Tickets from ~$45\u2013$85",
       "sources": "bransonmoconcerts.com, concerts50.com, americanarenas.com, bransonshowticketsdirect.com (verified Thursday, December 17, 2026)",
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64044,
+      "lng": -93.26808
     },
     {
       "name": "Miracle of Christmas",
@@ -23,15 +25,17 @@
       "venue": "Sight & Sound Theatres",
       "venueAddress": "1001 Shepherd Of The Hills Expressway",
       "desc": "Spectacular live retelling of the Christmas story with lush scenery, detailed costumes, live animals, and sensory holiday experiences",
-      "price": "$114–$134",
-      "ticketNote": "Tickets from ~$114–$134",
+      "price": "$114\u2013$134",
+      "ticketNote": "Tickets from ~$114\u2013$134",
       "sources": "americanarenas.com, nightout.com, sight-sound.com (verified Thursday, December 17, 2026)",
       "sortMinutes": 930,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6654,
+      "lng": -93.26219
     },
     {
       "name": "Aaron Wayne",
@@ -45,9 +49,11 @@
       "sortMinutes": 1020,
       "bucket": "late_afternoon",
       "chip": "comedy",
-      "icon": "😂",
+      "icon": "\ud83d\ude02",
       "for": "comedy",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6386381,
+      "lng": -93.2735125
     },
     {
       "name": "Miracle of Christmas",
@@ -55,15 +61,17 @@
       "venue": "Sight & Sound Theatres",
       "venueAddress": "1001 Shepherd Of The Hills Expressway",
       "desc": "Spectacular live retelling of the Christmas story with lush scenery, detailed costumes, live animals, and sensory holiday experiences",
-      "price": "$114–$134",
-      "ticketNote": "Tickets from ~$114–$134",
+      "price": "$114\u2013$134",
+      "ticketNote": "Tickets from ~$114\u2013$134",
       "sources": "americanarenas.com, nightout.com, sight-sound.com (verified Thursday, December 17, 2026)",
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6654,
+      "lng": -93.26219
     },
     {
       "name": "The Haygoods",
@@ -71,15 +79,17 @@
       "venue": "Clay Cooper Theatre",
       "venueAddress": "3216 W 76 Country Blvd",
       "desc": "High-energy family music and entertainment from the talented sibling group, featuring holiday favorites and dynamic performances",
-      "price": "$61–$101",
-      "ticketNote": "Tickets from ~$61–$101",
+      "price": "$61\u2013$101",
+      "ticketNote": "Tickets from ~$61\u2013$101",
       "sources": "bransonmoconcerts.com, americanarenas.com, concertfix.com, ticketsmarter.com (verified Thursday, December 17, 2026)",
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "family",
-      "icon": "👨‍👩‍👧",
+      "icon": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
       "for": "family",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.63733,
+      "lng": -93.27964
     },
     {
       "name": "Branson's Christmas Wonderland",
@@ -87,15 +97,17 @@
       "venue": "King's Castle Theatre",
       "venueAddress": "2701 W 76 Country Blvd",
       "desc": "A festive musical holiday stage production with singers, dancers, classic seasonal tunes, elaborate costumes, and high-kicking chorus line",
-      "price": "$46–$85",
-      "ticketNote": "Tickets from ~$46–$85",
+      "price": "$46\u2013$85",
+      "ticketNote": "Tickets from ~$46\u2013$85",
       "sources": "bransonmoconcerts.com, concerts50.com, americanarenas.com, bransonshowticketsdirect.com (verified Thursday, December 17, 2026)",
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64044,
+      "lng": -93.26808
     },
     {
       "name": "Legends in Concert",
@@ -103,15 +115,17 @@
       "venue": "Pepsi Legends Theater",
       "venueAddress": "2201 Roark Valley Rd",
       "desc": "World's greatest live tribute show featuring top impersonators of icons like Johnny Cash, Kenny Chesney, Elvis, and The Blues Brothers in a Christmas edition",
-      "price": "$47–$65",
-      "ticketNote": "Tickets from ~$47–$65",
+      "price": "$47\u2013$65",
+      "ticketNote": "Tickets from ~$47\u2013$65",
       "sources": "nightout.com, bransonshows.com, bransontourismcenter.com (verified Thursday, December 17, 2026)",
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64151,
+      "lng": -93.24753
     },
     {
       "name": "Baldknobbers Vintage Show",
@@ -126,18 +140,20 @@
       "sortMinutes": null,
       "bucket": "anytime",
       "chip": "comedy",
-      "icon": "😂",
+      "icon": "\ud83d\ude02",
       "for": "comedy",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64046,
+      "lng": -93.28431
     }
   ],
   "freeEvents": [],
   "magazineBuilt": "2026-12-17",
-  "last_verified": "2026-12-17T05:09:54-06:00",
+  "last_verified": "2026-12-17T10:50:28-06:00",
   "status": "fresh",
   "scoutDate": "2026-12-17",
   "scoutFile": "2026-12-17.md",
   "source": "scout",
   "listHash": "c35796cf86ea",
-  "generated_at": "2026-12-17T05:09:54-06:00"
+  "generated_at": "2026-12-17T10:50:28-06:00"
 }
