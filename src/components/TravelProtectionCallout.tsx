@@ -98,12 +98,12 @@ export default function TravelProtectionCallout({
 
   if (!TRAVEL_PROTECTION_ENABLED) return null;
 
-  const isDark = variant === "property" || variant === "dark";
   const centered = variant === "home" || variant === "dark";
 
-  const buttonClass = !isDark
-    ? "inline-flex items-center gap-1.5 rounded-full border border-[#0c4a6e]/25 bg-white px-4 py-2 text-[13px] font-semibold text-[#0c4a6e] hover:border-[#0c4a6e]/50 hover:bg-sky-50 transition-colors"
-    : "inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-transparent px-4 py-2 text-[13px] font-semibold text-white/95 hover:bg-white/10 hover:border-white/70 transition-colors";
+  // Fresh emerald accent (Tailwind emerald-500 #10b981) with near-black slate text
+  // (#0f172a, 7.04:1) for WCAG AA. Smaller than the yellow "Book Your Stay" button.
+  const buttonClass =
+    "inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-2 text-[13px] font-bold text-[#0f172a] shadow-sm ring-1 ring-emerald-600/40 hover:bg-emerald-400 transition-colors";
 
   const modal =
     open && typeof document !== "undefined"
@@ -232,7 +232,7 @@ export default function TravelProtectionCallout({
         aria-expanded={open}
         className={`${buttonClass} cursor-pointer`}
       >
-        <ShieldCheck size={15} strokeWidth={2} aria-hidden className={!isDark ? "text-teal-600" : "text-sky-200"} />
+        <ShieldCheck size={15} strokeWidth={2.2} aria-hidden />
         Why should I choose travel insurance?
       </button>
       {modal}
