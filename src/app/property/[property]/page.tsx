@@ -117,6 +117,9 @@ export default function PropertyPage() {
                   <MapPin size={16} /> {data.location || "Branson West, MO"}
                 </div>
               </div>
+              {!comingSoon && (
+                <TravelProtectionCallout variant="property" className="mt-7" />
+              )}
               {comingSoon ? (
               <div className="flex flex-wrap gap-3 mt-8">
                 <a
@@ -128,7 +131,7 @@ export default function PropertyPage() {
                 </a>
               </div>
               ) : (
-              <div className="flex flex-wrap gap-3 mt-8">
+              <div className="flex flex-wrap gap-3 mt-3">
                 <a
                   href={bookHref}
                   target="_blank"
@@ -148,9 +151,6 @@ export default function PropertyPage() {
                 </a>
                 )}
               </div>
-              )}
-              {!comingSoon && (
-                <TravelProtectionCallout variant="property" className="mt-6 max-w-xl" />
               )}
               {comingSoon && (
                 <>

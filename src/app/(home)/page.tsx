@@ -280,6 +280,7 @@ export default function Home() {
                   See Our Homes
                 </a>
               </div>
+              <TravelProtectionCallout variant="dark" className="mt-5" />
 
               <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-sky-100/80">
                 {[
@@ -509,6 +510,7 @@ export default function Home() {
                 Reserve Your Dates
                 <ArrowRight size={16} />
               </a>
+              <TravelProtectionCallout variant="light-left" className="mt-4" />
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
@@ -910,6 +912,7 @@ export default function Home() {
             <ArrowRight size={18} strokeWidth={2.5} />
           </a>
         </div>
+        <TravelProtectionCallout variant="home" className="mt-5" />
       </section>
 
       {/* ═══════════ REVIEWS ═══════════ */}
@@ -959,6 +962,7 @@ export default function Home() {
               Book Your Stay
               <ArrowRight size={20} strokeWidth={2.5} />
             </a>
+            <TravelProtectionCallout variant="dark" className="mt-5" />
             <p className="mt-4 text-sm text-sky-200 [text-shadow:0_1px_3px_rgb(0_0_0/0.6)]">
               Questions? Call or text{" "}
               <a href={PHONE_HREF} className="font-bold text-white underline">
