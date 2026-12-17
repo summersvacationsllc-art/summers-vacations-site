@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "conditions": {
     "tableRock": {
-      "level": "909.03 ft (USACE 12:00 CT)"
+      "level": "909.05 ft (USACE)"
     },
     "taneycomo": {
-      "generation": "~22 cfs at 12:00 CT (USACE live). Overnight ~22; afternoon peak ~22. Call SWPA 866-494-1993 before you wad.",
+      "generation": "~300 cfs (scout) \u2014 verify via SWPA 866-494-1993",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
   },
-  "biteOfDay": "Quality brown trout and stocked rainbows respond to natural presentations in seams and current breaks during lighter flows. Recent reports note consistent catches when anglers match the generation schedule and fish clean drifts. On Table Rock, bass remain on points and offshore structure as surface temps stay in the upper 40s to low 50s.",
+  "biteOfDay": "Quality browns and rainbows respond well to natural presentations in seams during lighter flows. Recent seasonal reports note consistent catches when anglers time the water and use clean drifts. On Table Rock, bass hold on points and offshore brush in the upper-40s to low-50s surface temps.",
   "species": [
     {
       "name": "Bass",
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: Fish the early low-flow window on Taneycomo (pre-6 AM) with a 1/16 oz micro jig in brown, olive, black or sculpin, drifted slowly along seams or under an indicator with a zebra midge. Switch to heavier rigs and longer drifts once generation starts. Always confirm the current schedule at",
-  "source": "usace-always-on",
-  "last_verified": "2026-12-16T14:00:18-06:00"
+  "tip": "Insider tip: Target the early low-flow window on Taneycomo with a 1/16-oz micro jig in brown, olive, black or sculpin colors, drifted slowly along seams or suspended under an indicator with a small midge. Move to heavier rigs once generation increases. Confirm current schedule at 866-494-1993 before",
+  "source": "scout",
+  "last_verified": "2026-12-17T05:50:24-06:00"
 }
