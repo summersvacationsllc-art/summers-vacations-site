@@ -251,7 +251,7 @@ export default function Home() {
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.08] tracking-tight">
                 Your family&apos;s best
                 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-300 to-teal-300">
+                <span className="text-white">
                   Branson adventure
                 </span>{" "}
                 starts here
