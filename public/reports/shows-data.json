@@ -7,15 +7,17 @@
       "venue": "King's Castle Theatre",
       "venueAddress": "2701 W 76 Country Blvd",
       "desc": "A festive musical holiday stage production with singers, dancers, classic seasonal tunes, elaborate costumes, and high-kicking chorus line",
-      "price": "$45–$65",
-      "ticketNote": "Tickets from ~$45–$65",
+      "price": "$45\u2013$65",
+      "ticketNote": "Tickets from ~$45\u2013$65",
       "sources": "bransonmoconcerts.com, getbransontickets.com, concerts50.com (verified Friday, December 18, 2026)",
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64044,
+      "lng": -93.26808
     },
     {
       "name": "Clay Cooper's Country Express Show",
@@ -23,15 +25,17 @@
       "venue": "Clay Cooper Theatre",
       "venueAddress": "3216 W. Highway 76",
       "desc": "High-energy country music performance featuring talented musicians and vocalists delivering classic and contemporary hits",
-      "price": "$45–$65",
-      "ticketNote": "Tickets from ~$45–$65",
+      "price": "$45\u2013$65",
+      "ticketNote": "Tickets from ~$45\u2013$65",
       "sources": "getbransontickets.com, americanarenas.com, bransonmoconcerts.com (verified Friday, December 18, 2026)",
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.63733,
+      "lng": -93.27964
     },
     {
       "name": "Rick Thomas",
@@ -45,9 +49,11 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "magic",
-      "icon": "🪄",
+      "icon": "\ud83e\ude84",
       "for": "magic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6386381,
+      "lng": -93.2735125
     },
     {
       "name": "Shanghai Circus",
@@ -55,15 +61,17 @@
       "venue": "Mickey Gilley Grand Shanghai Theatre",
       "venueAddress": "3455 W 76 Country Blvd",
       "desc": "Spectacular Chinese acrobatics, contortion, juggling, dance, comedy, magic, and high-flying aerial feats with colorful costumes and scenery",
-      "price": "$45–$65",
-      "ticketNote": "Tickets from ~$45–$65",
+      "price": "$45\u2013$65",
+      "ticketNote": "Tickets from ~$45\u2013$65",
       "sources": "americanarenas.com, bransonshows.com/calendar (verified Friday, December 18, 2026)",
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "thrill",
-      "icon": "🤸",
+      "icon": "\ud83e\udd38",
       "for": "thrill",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64161,
+      "lng": -93.28505
     },
     {
       "name": "Legends in Concert: A Merry Country Christmas",
@@ -77,9 +85,11 @@
       "sortMinutes": 900,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64151,
+      "lng": -93.24753
     },
     {
       "name": "Miracle of Christmas - Live On Stage",
@@ -93,9 +103,11 @@
       "sortMinutes": 930,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6654,
+      "lng": -93.26219
     },
     {
       "name": "Shanghai Circus",
@@ -103,15 +115,17 @@
       "venue": "Mickey Gilley Grand Shanghai Theatre",
       "venueAddress": "3455 W 76 Country Blvd",
       "desc": "Spectacular Chinese acrobatics, contortion, juggling, dance, comedy, magic, and high-flying aerial feats with colorful costumes and scenery",
-      "price": "$45–$65",
-      "ticketNote": "Tickets from ~$45–$65",
+      "price": "$45\u2013$65",
+      "ticketNote": "Tickets from ~$45\u2013$65",
       "sources": "americanarenas.com (verified Friday, December 18, 2026)",
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "thrill",
-      "icon": "🤸",
+      "icon": "\ud83e\udd38",
       "for": "thrill",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64161,
+      "lng": -93.28505
     },
     {
       "name": "The Lion, The Witch And The Wardrobe",
@@ -125,9 +139,11 @@
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "magic",
-      "icon": "🪄",
+      "icon": "\ud83e\ude84",
       "for": "magic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6501061,
+      "lng": -93.2917365
     },
     {
       "name": "Anthems of Rock",
@@ -135,15 +151,17 @@
       "venue": "King's Castle Theatre",
       "venueAddress": "2701 W 76 Country Blvd",
       "desc": "High-energy live band performing a journey through classic rock radio hits with familiar anthems delivered with power and excitement",
-      "price": "$40–$85",
-      "ticketNote": "Tickets from ~$40–$85",
+      "price": "$40\u2013$85",
+      "ticketNote": "Tickets from ~$40\u2013$85",
       "sources": "getbransontickets.com, bransonmoconcerts.com, nightout.com (verified Friday, December 18, 2026)",
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64044,
+      "lng": -93.26808
     },
     {
       "name": "SIX (Christmas Show)",
@@ -157,18 +175,20 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64151,
+      "lng": -93.24753
     }
   ],
   "freeEvents": [],
   "magazineBuilt": "2026-12-18",
-  "last_verified": "2026-12-18T06:08:17-06:00",
+  "last_verified": "2026-12-18T10:27:39-06:00",
   "status": "fresh",
   "scoutDate": "2026-12-18",
   "scoutFile": "2026-12-18.md",
   "source": "scout",
   "listHash": "e7e3e58cd550",
-  "generated_at": "2026-12-18T06:08:17-06:00"
+  "generated_at": "2026-12-18T10:27:39-06:00"
 }
