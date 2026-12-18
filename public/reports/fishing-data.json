@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "conditions": {
     "tableRock": {
-      "level": "909.03 ft (USACE 10:00 CT)"
+      "level": "909.01 ft (USACE)"
     },
     "taneycomo": {
-      "generation": "~3,245 cfs at 10:00 CT (USACE live). Overnight ~20; afternoon peak ~3,245. Call SWPA 866-494-1993 before you wad.",
+      "generation": "~300 cfs (scout) \u2014 verify via SWPA 866-494-1993",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
   },
-  "biteOfDay": "Quality browns and rainbows respond well to natural presentations in seams during lighter flows. Recent seasonal reports note consistent catches when anglers time the water and use clean drifts. On Table Rock, bass hold on points and offshore brush in the upper-40s to low-50s surface temps.",
+  "biteOfDay": "Quality rainbows and browns respond to natural presentations in seams during lighter flows. Recent reports show consistent catches when anglers time the water and use clean drifts. On Table Rock, bass hold on points and offshore brush as surface temps remain in the upper 40s to low 50s.",
   "species": [
     {
       "name": "Bass",
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: Target the early low-flow window on Taneycomo with a 1/16-oz micro jig in brown, olive, black or sculpin colors, drifted slowly along seams or suspended under an indicator with a small midge. Move to heavier rigs once generation increases. Confirm current schedule at 866-494-1993 before",
-  "source": "usace-always-on",
-  "last_verified": "2026-12-17T10:50:28-06:00"
+  "tip": "Insider tip: Fish the early low-flow window on Taneycomo with a 1/16-oz micro jig in brown, olive, black or sculpin colors, drifted slowly along seams or suspended under an indicator with a small midge or zebra. Switch to heavier rigs once generation increases. Always confirm the current schedule at",
+  "source": "scout",
+  "last_verified": "2026-12-18T06:08:20-06:00"
 }
