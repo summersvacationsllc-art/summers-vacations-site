@@ -1,19 +1,19 @@
 {
-  "ok": true,
-  "generated_at": "2026-12-18T17:43:11+00:00",
-  "checkedAt": "2026-12-18T11:43:11-06:00",
+  "ok": false,
+  "generated_at": "2026-12-18T20:05:16+00:00",
+  "checkedAt": "2026-12-18T14:05:16-06:00",
   "todayCT": "2026-12-18",
-  "lastSyncAt": "2026-12-18T17:43:09+00:00",
+  "lastSyncAt": "2026-12-18T20:04:45+00:00",
   "syncDataDate": "2026-12-18",
   "liveDataDate": "2026-12-18",
   "liveSource": "github",
   "expectedInHouse": [
-    "Klein's condo 2026-12-18 \u2192 2026-12-21",
-    "Penthouse 2026-12-18 \u2192 2026-12-20",
-    "Rustic Ozark 2026-12-18 \u2192 2026-12-20",
-    "Silver Dollar Hideaway 2026-12-18 \u2192 2026-12-20",
-    "WhistleStop 2026-12-18 \u2192 2026-12-20",
-    "Woodland Retreat 2026-12-17 \u2192 2026-12-20"
+    "Klein's condo 2026-12-18 → 2026-12-21",
+    "Penthouse 2026-12-18 → 2026-12-20",
+    "Rustic Ozark 2026-12-18 → 2026-12-20",
+    "Silver Dollar Hideaway 2026-12-18 → 2026-12-20",
+    "WhistleStop 2026-12-18 → 2026-12-20",
+    "Woodland Retreat 2026-12-17 → 2026-12-20"
   ],
   "kioskUnits": {
     "the-penthouse": "Penthouse",
@@ -26,7 +26,10 @@
     "silver-dollar-suite": null,
     "the-whistle-stop": "WhistleStop"
   },
-  "errors": [],
+  "errors": [
+    "live /api/guest-today does not match sync data after 600s: live date=2026-12-18 generated_at=2026-12-18T17:43:09+00:00 in_house=[(\"Klein's condo\", '2026-12-18', '2026-12-21'), ('Penthouse', '2026-12-18', '2026-12-20'), ('Rustic Ozark', '2026-12-18', '2026-12-20'), ('Silver Dollar Hideaway', '2026-12-18', '2026-12-20'), ('WhistleStop', '2026-12-18', '2026-12-20'), ('Woodland Retreat', '2026-12-17', '2026-12-20')]; expected date=2026-12-18 generated_at=2026-12-18T20:04:45+00:00 in_house=[(\"Klein's condo\", '2026-12-18', '2026-12-21'), ('Penthouse', '2026-12-18', '2026-12-20'), ('Rustic Ozark', '2026-12-18', '2026-12-20'), ('Silver Dollar Hideaway', '2026-12-18', '2026-12-20'), ('WhistleStop', '2026-12-18', '2026-12-20'), ('Woodland Retreat', '2026-12-17', '2026-12-20')]",
+    "monitor rebuild from str-manager-one failed"
+  ],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/50352411308 late=0 rebuild=success"
+  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/50377918088 late=0 rebuild=failure"
 }
