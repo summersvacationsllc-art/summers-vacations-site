@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "conditions": {
     "tableRock": {
-      "level": "908.99 ft (USACE 10:00 CT)"
+      "level": "909.01 ft (USACE)"
     },
     "taneycomo": {
-      "generation": "~2,317 cfs at 10:00 CT (USACE live). Overnight ~20; afternoon peak ~2,317. Call SWPA 866-494-1993 before you wad.",
+      "generation": "~6057 cfs (scout) \u2014 verify via SWPA 866-494-1993",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
   },
-  "biteOfDay": "Quality rainbows and browns respond to natural presentations in seams during lighter flows. Recent reports show consistent catches when anglers time the water and use clean drifts. On Table Rock, bass hold on points and offshore brush as surface temps remain in the upper 40s to low 50s.",
+  "biteOfDay": "Quality rainbows and browns are responding to natural presentations during lighter flows, with fish stacking in current seams and behind structure when generation increases. Recent patterns from local sources show consistent catches when anglers match the water movement. On Table Rock, spotted bass and walleye continue to feed on points and offshore brush in the upper-40s to low-50s surface temper",
   "species": [
     {
       "name": "Bass",
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: Fish the early low-flow window on Taneycomo with a 1/16-oz micro jig in brown, olive, black or sculpin colors, drifted slowly along seams or suspended under an indicator with a small midge or zebra. Switch to heavier rigs once generation increases. Always confirm the current schedule at",
-  "source": "usace-always-on",
-  "last_verified": "2026-12-18T10:27:39-06:00"
+  "tip": "Insider tip: Target early low-flow windows on Taneycomo with a 1/16-oz micro jig in brown, olive, black or sculpin colors drifted slowly along seams or suspended under an indicator with a small midge or zebra. Add weight and switch to heavier rigs once generation ramps. Always call 866-494-1993 to c",
+  "source": "scout",
+  "last_verified": "2026-12-19T06:41:17-06:00"
 }
