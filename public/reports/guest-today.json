@@ -1,60 +1,23 @@
 {
-  "date": "2026-12-18",
-  "generated_at": "2026-12-18T23:27:54+00:00",
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T15:33:52+00:00",
   "headline": {
-    "check_ins": 5,
-    "check_outs": 2,
+    "check_ins": 1,
+    "check_outs": 0,
     "turnovers": 0,
     "same_day_turnovers": 0,
-    "in_house_units": 6,
+    "in_house_units": 7,
     "units_total": 7
   },
   "check_ins": [
     {
-      "property": "Klein's condo",
-      "guests": 9,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Penthouse",
-      "guests": 4,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Rustic Ozark",
-      "guests": 3,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Silver Dollar Hideaway",
-      "guests": 3,
-      "platform": "website",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "WhistleStop",
-      "guests": 5,
+      "property": "Indian Point",
+      "guests": 11,
       "platform": "airbnb2",
       "time": "4:00 PM"
     }
   ],
-  "check_outs": [
-    {
-      "property": "Penthouse",
-      "guests": 2,
-      "platform": "airbnb2",
-      "time": "10:00 AM"
-    },
-    {
-      "property": "Silver Dollar Hideaway",
-      "guests": 3,
-      "platform": "airbnb2",
-      "time": "10:00 AM"
-    }
-  ],
+  "check_outs": [],
   "turnovers": [],
   "in_house": [
     {
@@ -103,6 +66,14 @@
       "platform": "airbnb2",
       "check_in": "2026-12-18",
       "check_out": "2026-12-20",
+      "nights": 2
+    },
+    {
+      "property": "Indian Point",
+      "guests": 11,
+      "platform": "airbnb2",
+      "check_in": "2026-12-19",
+      "check_out": "2026-12-21",
       "nights": 2
     }
   ],
