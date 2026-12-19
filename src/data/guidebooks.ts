@@ -249,6 +249,9 @@ export const STAIRWELL_DOORS_CLOSED =
 export const UPSTAIRS_DOWNSTAIRS_DOOR =
   "Please keep the door between upstairs and downstairs closed. On hot, humid days the AC takes a long time to cool the house back down if it's left open.";
 
+/** Bath-towel sentence for Silver Dollar Adventure Escape. Edit this when the towel count is confirmed. */
+export const ADVENTURE_ESCAPE_TOWEL_LOCATION = "Bath towels are provided for your stay.";
+
 /**
  * Roku guest-mode card for every unit except Branson Family Haven.
  * Haven keeps its own wording in the guidebook page.
