@@ -85,6 +85,17 @@ const Fraunces = localFont({
   ],
 });
 
+// Google Search Console verification (HTML-tag method).
+// Paste the token Search Console gives you (the content="..." value only, not the
+// whole <meta> tag) into GOOGLE_SITE_VERIFICATION in the Vercel project env vars,
+// or hardcode it as the fallback string below. While it is empty, no
+// google-site-verification meta tag is emitted.
+const GOOGLE_SITE_VERIFICATION = (
+  process.env.GOOGLE_SITE_VERIFICATION ||
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  "" // <-- or put the token here, e.g. "abc123..."
+).trim();
+
 const GA_MEASUREMENT_ID = "G-LGZ67283DT";
 const GA_INLINE_SCRIPT = [
   "window.dataLayer = window.dataLayer || [];",
@@ -107,6 +118,10 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  // Emits <meta name="google-site-verification" ...> only when a token is set.
+  ...(GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({
