@@ -4,7 +4,7 @@ export const BOOK_URL = "https://notchcondos.guestybookings.com/";
 export const PHONE = "314-565-0589";
 export const PHONE_HREF = "tel:3145650589";
 export const EMAIL = "summersvacationsllc@gmail.com";
-export const FACEBOOK = "https://www.facebook.com/summersvacations/";
+export const FACEBOOK = "https://www.facebook.com/summersvacationsllc";
 
 export type PropertyCard = {
   name: string;
