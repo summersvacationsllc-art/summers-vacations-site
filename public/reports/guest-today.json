@@ -1,33 +1,74 @@
 {
-  "date": "2026-12-19",
-  "generated_at": "2026-12-19T22:51:59+00:00",
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T15:46:37+00:00",
   "headline": {
-    "check_ins": 1,
-    "check_outs": 0,
+    "check_ins": 4,
+    "check_outs": 5,
     "turnovers": 0,
     "same_day_turnovers": 0,
-    "in_house_units": 7,
+    "in_house_units": 6,
     "units_total": 7
   },
   "check_ins": [
     {
-      "property": "Indian Point",
-      "guests": 11,
+      "property": "Penthouse",
+      "guests": 4,
+      "platform": "airbnb2",
+      "time": "4:00 PM"
+    },
+    {
+      "property": "Rustic Ozark",
+      "guests": 3,
+      "platform": "airbnb2",
+      "time": "4:00 PM"
+    },
+    {
+      "property": "Silver Dollar Hideaway",
+      "guests": 5,
+      "platform": "airbnb2",
+      "time": "4:00 PM"
+    },
+    {
+      "property": "Woodland Retreat",
+      "guests": 4,
       "platform": "airbnb2",
       "time": "4:00 PM"
     }
   ],
-  "check_outs": [],
-  "turnovers": [],
-  "in_house": [
+  "check_outs": [
     {
       "property": "Woodland Retreat",
       "guests": 3,
       "platform": "website",
-      "check_in": "2026-12-17",
-      "check_out": "2026-12-20",
-      "nights": 3
+      "time": "10:00 AM"
     },
+    {
+      "property": "Penthouse",
+      "guests": 4,
+      "platform": "airbnb2",
+      "time": "10:00 AM"
+    },
+    {
+      "property": "Rustic Ozark",
+      "guests": 3,
+      "platform": "airbnb2",
+      "time": "10:00 AM"
+    },
+    {
+      "property": "Silver Dollar Hideaway",
+      "guests": 3,
+      "platform": "website",
+      "time": "10:00 AM"
+    },
+    {
+      "property": "WhistleStop",
+      "guests": 5,
+      "platform": "airbnb2",
+      "time": "10:00 AM"
+    }
+  ],
+  "turnovers": [],
+  "in_house": [
     {
       "property": "Klein's condo",
       "guests": 9,
@@ -37,44 +78,44 @@
       "nights": 3
     },
     {
-      "property": "Penthouse",
-      "guests": 4,
-      "platform": "airbnb2",
-      "check_in": "2026-12-18",
-      "check_out": "2026-12-20",
-      "nights": 2
-    },
-    {
-      "property": "Rustic Ozark",
-      "guests": 3,
-      "platform": "airbnb2",
-      "check_in": "2026-12-18",
-      "check_out": "2026-12-20",
-      "nights": 2
-    },
-    {
-      "property": "Silver Dollar Hideaway",
-      "guests": 3,
-      "platform": "website",
-      "check_in": "2026-12-18",
-      "check_out": "2026-12-20",
-      "nights": 2
-    },
-    {
-      "property": "WhistleStop",
-      "guests": 5,
-      "platform": "airbnb2",
-      "check_in": "2026-12-18",
-      "check_out": "2026-12-20",
-      "nights": 2
-    },
-    {
       "property": "Indian Point",
       "guests": 11,
       "platform": "airbnb2",
       "check_in": "2026-12-19",
       "check_out": "2026-12-21",
       "nights": 2
+    },
+    {
+      "property": "Penthouse",
+      "guests": 4,
+      "platform": "airbnb2",
+      "check_in": "2026-12-20",
+      "check_out": "2026-12-24",
+      "nights": 4
+    },
+    {
+      "property": "Rustic Ozark",
+      "guests": 3,
+      "platform": "airbnb2",
+      "check_in": "2026-12-20",
+      "check_out": "2026-12-23",
+      "nights": 3
+    },
+    {
+      "property": "Silver Dollar Hideaway",
+      "guests": 5,
+      "platform": "airbnb2",
+      "check_in": "2026-12-20",
+      "check_out": "2026-12-25",
+      "nights": 5
+    },
+    {
+      "property": "Woodland Retreat",
+      "guests": 4,
+      "platform": "airbnb2",
+      "check_in": "2026-12-20",
+      "check_out": "2026-12-23",
+      "nights": 3
     }
   ],
   "sync_notes": {
