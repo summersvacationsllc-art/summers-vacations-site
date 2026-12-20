@@ -1,36 +1,24 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
-  "hed": "Saturday full board",
-  "deck": "Branson is in full holiday mode today with a strong lineup of Christmas-themed productions, family variety shows, magic, and circus performances. Multiple shows run at popular venues along 76 Country Boulevard and Shepherd of the Hills Expressway.",
+  "hed": "Sunday in Branson: Holiday shows, lights on the Landing, and a relaxed Ozark weekend pace",
+  "deck": "Sunday, December 20 brings mild mid-50s December weather with plenty of sunshine — the perfect low-key day for first-time visitors to enjoy Branson's Ozark Mountain Christmas shows, festive lights, and lake views without summer crowds or heat.",
   "pick": {
-    "title": "The Haygoods",
-    "when": "7:30 PM",
-    "where": "Clay Cooper Theatre",
-    "why": "Easy multi-age pick.",
-    "url": "",
-    "source": "desk"
+    "title": "Branson Landing Christmas Lights & Fountain Show",
+    "when": "All day, best at dusk",
+    "where": "Branson Landing boardwalk",
+    "why": "Thousands of sparkling lights, the famous animated fountain synced to holiday music, festive shops, and waterfront views. Completely free and walkable from parking.",
+    "url": "https://www.bransonlanding.com/",
+    "source": "night-editor"
   },
   "buckets": [
     {
       "id": "matinee",
       "label": "Matinee",
       "blurb": "Before 4 PM",
-      "count": 5,
+      "count": 3,
       "shows": [
-        {
-          "name": "Miracle of Christmas",
-          "time": "11:30 AM",
-          "venue": "Sight & Sound Theatres",
-          "type": null,
-          "url": "",
-          "chip": "music",
-          "icon": "🎭",
-          "ticketOk": false,
-          "desc": "Biblically accurate nativity story brought to life with massive sets, live animals, and immersive staging",
-          "price": "$136–$182"
-        },
         {
           "name": "Branson's Christmas Wonderland",
           "time": "2:00 PM",
@@ -40,64 +28,32 @@
           "chip": "music",
           "icon": "🎭",
           "ticketOk": false,
-          "desc": "Festive musical production with singers, dancers, classic seasonal tunes, elaborate costumes, and high-kicking chorus line",
-          "price": "$49–$120"
+          "desc": "A festive musical holiday stage production with singers, dancers, classic seasonal tunes, elaborate costumes, and high-kicking chorus line",
+          "price": "$50–$85"
         },
         {
-          "name": "Christmas In The Heartland",
+          "name": "Hamners' Unbelievable Variety",
           "time": "2:00 PM",
-          "venue": "Americana Theatre",
+          "venue": "Hamner's Variety Theater",
           "type": null,
           "url": "",
-          "chip": "music",
-          "icon": "🎭",
+          "chip": "magic",
+          "icon": "🪄",
           "ticketOk": false,
-          "desc": "Classical music-focused holiday performance featuring traditional festive arrangements in a formal setting",
-          "price": "$85–$197"
+          "desc": "High-energy variety show featuring incredible acts, comedy, and family-friendly entertainment",
+          "price": "$89"
         },
         {
-          "name": "Lisa Daggs \"Christmas From My Heart\"",
-          "time": "2:00 PM",
-          "venue": "",
+          "name": "Legends in Concert: A Merry Country Christmas",
+          "time": "3:00 PM",
+          "venue": "Pepsi Legends Theater",
           "type": null,
           "url": "",
-          "chip": "music",
-          "icon": "🎭",
+          "chip": "classic",
+          "icon": "🎸",
           "ticketOk": false,
-          "desc": "Branson Meadows Event Center",
-          "price": ""
-        },
-        {
-          "name": "Shanghai Circus",
-          "time": "2:00 PM",
-          "venue": "Mickey Gilley Grand Shanghai Theatre",
-          "type": null,
-          "url": "",
-          "chip": "thrill",
-          "icon": "🤸",
-          "ticketOk": false,
-          "desc": "Acrobatic circus performance featuring amazing feats and holiday elements",
-          "price": "$86–$96"
-        }
-      ]
-    },
-    {
-      "id": "late_afternoon",
-      "label": "Late afternoon",
-      "blurb": "4–7 PM",
-      "count": 1,
-      "shows": [
-        {
-          "name": "Aaron Wayne",
-          "time": "5:00 PM",
-          "venue": "Americana Theatre",
-          "type": null,
-          "url": "",
-          "chip": "comedy",
-          "icon": "😂",
-          "ticketOk": false,
-          "desc": "Comedy hypnosis show delivering laughs and audience participation",
-          "price": "$42–$86"
+          "desc": "Tribute show featuring country legends like Kenny Chesney, Johnny Cash, Elvis, and The Blues Brothers with holiday classics and toe-tapping tunes",
+          "price": "$47–$65"
         }
       ]
     },
@@ -105,22 +61,10 @@
       "id": "evening",
       "label": "Evening",
       "blurb": "7 PM and after",
-      "count": 7,
+      "count": 3,
       "shows": [
         {
-          "name": "Miracle of Christmas",
-          "time": "7:30 PM",
-          "venue": "Sight & Sound Theatres",
-          "type": null,
-          "url": "",
-          "chip": "music",
-          "icon": "🎭",
-          "ticketOk": false,
-          "desc": "Epic-scale retelling of the Christmas story with live animals and grand theatrical production",
-          "price": "$104–$176"
-        },
-        {
-          "name": "Shanghai Circus",
+          "name": "Shanghai Circus / Amazing Acrobats of Shanghai",
           "time": "7:30 PM",
           "venue": "Mickey Gilley Grand Shanghai Theatre",
           "type": null,
@@ -128,20 +72,8 @@
           "chip": "thrill",
           "icon": "🤸",
           "ticketOk": false,
-          "desc": "Evening acrobatic and circus performance with impressive stunts",
-          "price": "$86–$96"
-        },
-        {
-          "name": "The Haygoods",
-          "time": "7:30 PM",
-          "venue": "Clay Cooper Theatre",
-          "type": null,
-          "url": "",
-          "chip": "family",
-          "icon": "👨‍👩‍👧",
-          "ticketOk": false,
-          "desc": "Talented family band delivers high-energy Christmas music, instrumentals, vocals, dancing, and spectacular production effects",
-          "price": "$92–$138"
+          "desc": "Spectacular acrobatic performances and circus acts from talented international performers",
+          "price": "$45–$55"
         },
         {
           "name": "Branson's Christmas Wonderland",
@@ -152,23 +84,11 @@
           "chip": "music",
           "icon": "🎭",
           "ticketOk": false,
-          "desc": "Evening holiday spectacular filled with song, dance, and festive cheer",
-          "price": "$49–$120"
+          "desc": "A festive musical holiday stage production with singers, dancers, classic seasonal tunes, elaborate costumes, and high-kicking chorus line",
+          "price": "$50–$85"
         },
         {
-          "name": "Hamners' Unbelievable Variety",
-          "time": "8:00 PM",
-          "venue": "Hamner's Variety Theater",
-          "type": null,
-          "url": "",
-          "chip": "magic",
-          "icon": "🪄",
-          "ticketOk": false,
-          "desc": "Fast-paced variety show featuring comedy, music, and surprising acts",
-          "price": "$89"
-        },
-        {
-          "name": "Legends in Concert",
+          "name": "Legends in Concert: A Merry Country Christmas",
           "time": "8:00 PM",
           "venue": "Pepsi Legends Theater",
           "type": null,
@@ -176,20 +96,8 @@
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "Tribute show featuring live performances impersonating music legends",
-          "price": ""
-        },
-        {
-          "name": "Rick Thomas",
-          "time": "8:00 PM",
-          "venue": "Americana Theatre",
-          "type": null,
-          "url": "",
-          "chip": "magic",
-          "icon": "🪄",
-          "ticketOk": false,
-          "desc": "World-class illusionist presents large-scale magic with theatrical flair and animal illusions",
-          "price": "$93–$152"
+          "desc": "Tribute show featuring country legends like Kenny Chesney, Johnny Cash, Elvis, and The Blues Brothers with holiday classics and toe-tapping tunes",
+          "price": "$47–$65"
         }
       ]
     }
@@ -198,45 +106,51 @@
     {
       "id": "music",
       "label": "Music",
-      "count": 6
-    },
-    {
-      "id": "thrill",
-      "label": "Thrill",
       "count": 2
-    },
-    {
-      "id": "comedy",
-      "label": "Comedy",
-      "count": 1
-    },
-    {
-      "id": "family",
-      "label": "Family",
-      "count": 1
     },
     {
       "id": "magic",
       "label": "Magic",
-      "count": 2
+      "count": 1
     },
     {
       "id": "classic",
       "label": "Classic",
+      "count": 2
+    },
+    {
+      "id": "thrill",
+      "label": "Thrill",
       "count": 1
     }
   ],
-  "indoor": [],
+  "indoor": [
+    {
+      "name": "Miracle of Christmas at Sight & Sound",
+      "detail": "Biblically accurate nativity with massive sets, live animals, and immersive staging.",
+      "url": "https://sight-sound.com"
+    },
+    {
+      "name": "Branson's Christmas Wonderland",
+      "detail": "High-energy musical with singers, dancers, classic carols, and elaborate holiday production.",
+      "url": "https://bransonmoconcerts.com"
+    },
+    {
+      "name": "Hughes Brothers Christmas",
+      "detail": "Family favorite with tight harmonies, choreography, and holiday favorites.",
+      "url": "https://hughesentertainmentinc.com"
+    }
+  ],
   "free": [],
   "tomorrow": "Boards reshuffle overnight — open this tab tomorrow for a fresh pick and times.",
   "editor": {
     "stamp": "Tonight in Branson desk",
-    "checked": "2026-12-19",
-    "note": "Times and seats change — confirm at the box office before you drive. Sources: scout 2026-12-19.md, shows-data board. Scout prose on file."
+    "checked": "2026-12-20",
+    "note": "Times and seats change — confirm at the box office before you drive. Sources: night editor, scout 2026-12-20.md, shows-data board. Scout prose on file."
   },
   "counts": {
-    "shows": 13,
+    "shows": 6,
     "withTickets": 0
   },
-  "generated_at": "2026-12-19T09:33:50-06:00"
+  "generated_at": "2026-12-20T06:08:32-06:00"
 }
