@@ -73,8 +73,8 @@ const ruf = dir("/property-photos/rustic-ozark-retreat/fall");
 const wd = dir("/property-photos/woodland-retreat");
 const wdf = dir("/property-photos/woodland-retreat/fall");
 const dc = dir("/property-photos/double-condo");
-const sc = dir("/property-photos/scotts-unit");
-const sa = dir("/property-photos/scotts-unit/airbnb");
+const sc = dir("/property-photos/silver-dollar-hideaway");
+const sa = dir("/property-photos/silver-dollar-hideaway/airbnb");
 const hv = dir("/property-photos/branson-family-haven");
 const ha = dir("/property-photos/branson-family-haven/airbnb");
 const ne = dir("/property-photos/notch-estates");
@@ -399,7 +399,6 @@ const HAVEN_GALLERY: Photo[] = [
   ]),
   ...group("Deck & Amenities", [
     ha("08-deck-seating.jpg", "Wicker seating on the deck"),
-    ha("05-hot-tub.jpg", "Hot tub"),
     ha("44-pool.jpg", "Community pool"),
     hv("boat-trailer-parking.jpg", "Boat and trailer parking"),
   ]),
@@ -971,14 +970,14 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
     location: "Branson, MO",
     guestyId: "6993c5d31547001e711bc7ed",
     emoji: "🏡",
-    desc: "A standalone 5-bedroom house with private yard, full kitchen, in-unit washer/dryer, gas BBQ grill, fire pit, and access to community pools and hot tub. The ultimate family gathering place.",
+    desc: "A standalone 5-bedroom house with private yard, full kitchen, in-unit washer/dryer, gas BBQ grill, fire pit, and access to community pools. The ultimate family gathering place.",
     highlights: [
       "Standalone house",
       "Private yard",
       "In-unit washer & dryer",
       "Gas BBQ grill",
       "Fire pit",
-      "2 pools + hot tub",
+      "2 community pools",
       "Boat parking",
     ],
     amenities: [
@@ -991,7 +990,6 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
       "Gas BBQ grill",
       "Fire pit",
       "2 community pools",
-      "Hot tub",
       "Playground",
       "Boat & trailer parking",
       "Games",
@@ -1023,7 +1021,7 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
         },
         {
           title: "Community",
-          items: ["2 community pools + hot tub", "Playground", "Boat & trailer parking"],
+          items: ["2 community pools", "Playground", "Boat & trailer parking"],
         },
       ],
     },

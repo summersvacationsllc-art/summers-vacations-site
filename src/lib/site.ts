@@ -57,6 +57,7 @@ export type ChannelLinks = {
  */
 export const PROPERTY_PAGE_SLUGS: Record<string, string> = {
   "silver-dollar-city-adventure-escape": "silver-dollar-adventure-escape",
+  "remodeled-condo": "silver-dollar-hideaway",
 };
 
 /** Public property-page path for an internal property key. */
@@ -162,7 +163,7 @@ export const PROPERTIES: PropertyCard[] = [
     beds: "2BR",
     area: "Branson West",
     slug: "remodeled-condo",
-    photo: "/property-photos/scotts-unit/aaa-living.jpg",
+    photo: "/property-photos/silver-dollar-hideaway/aaa-living.jpg",
     blurb: "Fresh remodel, first-floor access — no stairs into the unit. About a mile from Silver Dollar City; 15–20 minutes from the shows.",
     badge: "✨ New",
     bookUrl: "https://notchcondos.guestybookings.com/properties/6abe3566a78519004a84f031",
@@ -260,10 +261,10 @@ export const GALLERY_PHOTOS: { src: string; alt: string; pos?: string; fit?: "co
   { src: "/property-photos/branson-family-haven/114C6EBF-D9C1-4E79-8777-DDB797DD6931_1_105_c.jpeg", alt: "Bright family living space" },
   { src: "/property-photos/branson-family-haven/DJI_0197.jpeg", alt: "Family Haven from above" },
   { src: "/property-photos/branson-family-haven/IMG_9172.jpeg", alt: "Haven living room" },
-  // Scott's unit / No-Stairs Condo
-  { src: "/property-photos/scotts-unit/aaa-living.jpg", alt: "Silver Dollar Hideaway open living room" },
-  { src: "/property-photos/scotts-unit/aaa-kitchen.jpg", alt: "Remodeled kitchen with island" },
-  { src: "/property-photos/scotts-unit/aaa-living-deck.jpg", alt: "Living room looking out to the deck" },
+  // Silver Dollar Hideaway
+  { src: "/property-photos/silver-dollar-hideaway/aaa-living.jpg", alt: "Silver Dollar Hideaway open living room" },
+  { src: "/property-photos/silver-dollar-hideaway/aaa-kitchen.jpg", alt: "Remodeled kitchen with island" },
+  { src: "/property-photos/silver-dollar-hideaway/aaa-living-deck.jpg", alt: "Living room looking out to the deck" },
   // Klein's condo / Silver Dollar Adventure Escape
   { src: "/property-photos/silver-dollar-city-adventure-escape/04-gaming-zone-foosball.jpg", alt: "Gaming Zone with foosball" },
   { src: "/property-photos/silver-dollar-city-adventure-escape/01-bunk-game-room-cover.jpg", alt: "Bunk room meets game room, the kids' favorite hangout" },

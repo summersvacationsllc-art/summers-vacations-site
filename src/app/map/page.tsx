@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Branson Map | Live Cams, Shows & Lake | My Branson Vacation",
   description:
     "Interactive Branson map — live lake cams, marinas, Silver Dollar City, and theater tickets. Tap a pin for the name, venue, and a direct link.",
+  alternates: { canonical: "/map" },
 };
 
 export default function MapPage() {

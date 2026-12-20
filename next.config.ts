@@ -25,13 +25,23 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/property/remodeled-condo",
+        destination: "/property/silver-dollar-hideaway",
+        permanent: true,
+      },
+      {
         source: "/property/scotts-unit",
-        destination: "/property/remodeled-condo",
+        destination: "/property/silver-dollar-hideaway",
         permanent: true,
       },
       {
         source: "/property/no-stairs-condo",
-        destination: "/property/remodeled-condo",
+        destination: "/property/silver-dollar-hideaway",
+        permanent: true,
+      },
+      {
+        source: "/property-photos/scotts-unit/:path*",
+        destination: "/property-photos/silver-dollar-hideaway/:path*",
         permanent: true,
       },
       {

@@ -14,13 +14,19 @@ export const ROBOTS_DISALLOW = [
   "/scan",
   "/reports",
   "/reports/",
-  "/owners",
   "/kiosk.html",
   "/guidebook-test/",
 ] as const;
 
 /** Public marketing pages besides the homepage and the property listings. */
-const MARKETING_PATHS = ["/branson", "/map", "/fall-guide"] as const;
+const MARKETING_PATHS = [
+  "/branson-west-vacation-rentals",
+  "/branson-vacation-home-sleeps-16",
+  "/branson",
+  "/map",
+  "/fall-guide",
+  "/owners",
+] as const;
 
 export function publicPagePaths(): string[] {
   return ["/", ...PROPERTIES.map((property) => propertyPath(property.slug)), ...MARKETING_PATHS];

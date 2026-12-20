@@ -31,6 +31,24 @@ export default function Footer() {
               Facebook
             </a>
             <Link
+              href="/branson-west-vacation-rentals"
+              className="hover:text-amber-300 transition-colors no-underline"
+            >
+              Branson West Condos
+            </Link>
+            <Link
+              href="/branson-vacation-home-sleeps-16"
+              className="hover:text-amber-300 transition-colors no-underline"
+            >
+              Indian Point House
+            </Link>
+            <Link
+              href="/owners"
+              className="hover:text-amber-300 transition-colors no-underline"
+            >
+              List Your Property
+            </Link>
+            <Link
               href="/reports"
               className="hover:text-amber-300 transition-colors no-underline"
             >

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Branson Fall Guide 2026 | Summers Vacations",
   description:
     "Pumpkins, corn mazes, farmers markets, fall festivals and the best leaf-peeping drives around Branson, MO — October & November 2026.",
+  alternates: { canonical: "/fall-guide" },
   openGraph: {
     title: "Branson Fall Guide 2026 | Summers Vacations",
     description: "Pumpkins, corn mazes, festivals and fall color around Branson, MO.",

@@ -134,7 +134,7 @@ export default function Home() {
             Partner with us!
           </span>
           <a
-            href="/owners.html"
+            href="/owners"
             className="shrink-0 inline-flex items-center px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-extrabold tracking-wide uppercase no-underline text-white bg-[#d4a574] hover:bg-[#c99666] shadow-md"
           >
             List Your Property
@@ -157,6 +157,7 @@ export default function Home() {
           <nav className="hidden lg:flex items-center gap-1">
             {[
               { label: "Stays", href: "#stays" },
+              { label: "Branson West", href: "/branson-west-vacation-rentals" },
               { label: "Why Us", href: "#why-us" },
               { label: "Adventures", href: "#adventures" },
               { label: "Map", href: "/map" },
@@ -198,13 +199,14 @@ export default function Home() {
           <div className="lg:hidden bg-white border-t border-sky-100 px-4 py-4 space-y-1 shadow-lg">
             {[
               { label: "Stays", href: "#stays" },
+              { label: "Branson West", href: "/branson-west-vacation-rentals" },
               { label: "Why Us", href: "#why-us" },
               { label: "Adventures", href: "#adventures" },
               { label: "Map", href: "/map" },
               { label: "Photos", href: "#photos" },
               { label: "Reviews", href: "#reviews" },
               { label: "Contact", href: "#contact" },
-              { label: "List Your Property", href: "/owners.html" },
+              { label: "List Your Property", href: "/owners" },
             ].map((item) => (
               <a
                 key={item.href}
@@ -364,6 +366,21 @@ export default function Home() {
               {listings.length === 1 ? "home" : "homes"} — real photos of our
               real places. Pick the fit, we handle the rest.
             </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm font-semibold">
+              <Link
+                href="/branson-west-vacation-rentals"
+                className="text-[#0c4a6e] hover:text-[#0ea5e9] underline underline-offset-4"
+              >
+                Branson West / Notch Estates condos
+              </Link>
+              <span className="text-slate-300" aria-hidden="true">·</span>
+              <Link
+                href="/branson-vacation-home-sleeps-16"
+                className="text-[#0c4a6e] hover:text-[#0ea5e9] underline underline-offset-4"
+              >
+                Indian Point house (sleeps 16)
+              </Link>
+            </div>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1123,6 +1140,12 @@ export default function Home() {
               >
                 Email
               </a>
+              <Link href="/branson-west-vacation-rentals" className="hover:text-amber-300 no-underline">
+                Branson West Condos
+              </Link>
+              <Link href="/branson-vacation-home-sleeps-16" className="hover:text-amber-300 no-underline">
+                Indian Point House
+              </Link>
               <Link href="/reports" className="hover:text-amber-300 no-underline">
                 Daily Reports
               </Link>
@@ -1135,7 +1158,7 @@ export default function Home() {
                 Book Your Stay
               </a>
               <a
-                href="/owners.html"
+                href="/owners"
                 className="hover:text-amber-300 no-underline"
               >
                 Would you like to list your property with us?
