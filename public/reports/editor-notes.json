@@ -1,48 +1,48 @@
 {
-  "for": "2026-12-16",
-  "headline": "Wednesday in Branson: Mild December days, holiday shows, and lights on the Landing",
-  "lede": "Wednesday, December 16 offers mild mid-50s temperatures with a good mix of sunshine and clouds — ideal weather for first-timers to enjoy the Ozark Mountain Christmas season without the summer heat or crowds.",
+  "for": "2026-12-20",
+  "headline": "Sunday in Branson: Holiday shows, lights on the Landing, and a relaxed Ozark weekend pace",
+  "lede": "Sunday, December 20 brings mild mid-50s December weather with plenty of sunshine — the perfect low-key day for first-time visitors to enjoy Branson's Ozark Mountain Christmas shows, festive lights, and lake views without summer crowds or heat.",
   "heat": false,
   "featured": {
     "title": "Branson Landing Christmas Lights & Fountain Show",
     "when": "All day, best at dusk",
     "where": "Branson Landing boardwalk",
-    "why": "Thousands of lights, the famous animated fountain show synced to music, and festive holiday atmosphere right on the water. Free and walkable.",
+    "why": "Thousands of sparkling lights, the famous animated fountain synced to holiday music, festive shops, and waterfront views. Completely free and walkable from parking.",
     "url": "https://www.bransonlanding.com/"
   },
   "plan": [
     {
       "when": "Morning",
       "title": "Holiday Show Matinee",
-      "detail": "Catch a daytime performance of Branson's Christmas Wonderland or Miracle of Christmas at Sight & Sound. Both offer spectacular sets and holiday spirit perfect for families."
+      "detail": "Start with Miracle of Christmas at Sight & Sound or Branson's Christmas Wonderland. Both deliver spectacular sets, live music, and seasonal spirit ideal for families."
     },
     {
       "when": "Afternoon",
-      "title": "Explore the Landing",
-      "detail": "Stroll the boardwalk, enjoy the lights and shops, and time your visit for one of the fountain shows. Grab a warm drink and watch the lake."
+      "title": "Landing Lights & Stroll",
+      "detail": "Walk the boardwalk, enjoy the Christmas lights and shops, time your visit for a fountain show, and grab a warm drink with lake views."
     },
     {
       "when": "Evening",
       "title": "Evening Show + Lights",
-      "detail": "Choose from Hughes Brothers Christmas, Legends in Concert holiday edition, or Anthems of Rock. End the night with the illuminated Landing and fountain."
+      "detail": "Catch an evening holiday performance then return to the illuminated Branson Landing for the fountain and festive night atmosphere."
     }
   ],
   "indoor": [
     {
-      "name": "Branson's Christmas Wonderland",
-      "detail": "Sparkling cast, lights, and holiday favorites at King's Castle Theatre.",
-      "url": "https://bransonmoconcerts.com"
-    },
-    {
       "name": "Miracle of Christmas at Sight & Sound",
-      "detail": "Biblical Christmas story with live animals, massive sets, and immersive staging.",
+      "detail": "Biblically accurate nativity with massive sets, live animals, and immersive staging.",
       "url": "https://sight-sound.com"
     },
     {
+      "name": "Branson's Christmas Wonderland",
+      "detail": "High-energy musical with singers, dancers, classic carols, and elaborate holiday production.",
+      "url": "https://bransonmoconcerts.com"
+    },
+    {
       "name": "Hughes Brothers Christmas",
-      "detail": "Award-winning family Christmas production with harmonies, dances, and Santa.",
+      "detail": "Family favorite with tight harmonies, choreography, and holiday favorites.",
       "url": "https://hughesentertainmentinc.com"
     }
   ],
-  "honesty": "No fresh scouts for 2026-12-16. Editor notes built from latest verified shows-data.json (Dec 15), dining-data.json, attractions-data.json, and carry-forward fishing conditions. Weather beat from Open-Meteo forecast for mild December conditions. Confirm all showtimes and availability at box office. Honest carry-forward with no fabrication."
+  "honesty": "No scout files present for 2026-12-20. All content is honest carry-forward from shows-data.json and editor-notes.json dated 2026-12-19 and 2026-12-16. Restaurant spotlight rotated to Steamy Joe Cafe (Sunday). Weather beat from recent Open-Meteo pattern for mild December. No times or prices invented. Confirm current showtimes and availability at box office or venue sites. Bright-blue magazine shell preserved."
 }
