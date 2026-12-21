@@ -1,26 +1,38 @@
 {
-  "date": "2026-12-15",
-  "generated_at": "2026-12-15T14:56:25+00:00",
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T08:21:12-06:00",
   "headline": {
-    "check_ins": 1,
-    "check_outs": 1,
+    "check_ins": 2,
+    "check_outs": 2,
     "turnovers": 0,
     "same_day_turnovers": 0,
-    "in_house_units": 2,
+    "in_house_units": 6,
     "units_total": 7
   },
   "check_ins": [
     {
-      "property": "Woodland Retreat",
-      "guests": 4,
+      "property": "Klein's condo",
+      "guests": 10,
+      "platform": "airbnb2",
+      "time": "4:00 PM"
+    },
+    {
+      "property": "WhistleStop",
+      "guests": 6,
       "platform": "airbnb2",
       "time": "4:00 PM"
     }
   ],
   "check_outs": [
     {
-      "property": "Woodland Retreat",
-      "guests": 4,
+      "property": "Klein's condo",
+      "guests": 9,
+      "platform": "airbnb2",
+      "time": "10:00 AM"
+    },
+    {
+      "property": "Indian Point",
+      "guests": 11,
       "platform": "airbnb2",
       "time": "10:00 AM"
     }
@@ -31,17 +43,49 @@
       "property": "Penthouse",
       "guests": 4,
       "platform": "airbnb2",
-      "check_in": "2026-12-11",
-      "check_out": "2026-12-16",
+      "check_in": "2026-12-20",
+      "check_out": "2026-12-24",
+      "nights": 4
+    },
+    {
+      "property": "Rustic Ozark",
+      "guests": 3,
+      "platform": "airbnb2",
+      "check_in": "2026-12-20",
+      "check_out": "2026-12-23",
+      "nights": 3
+    },
+    {
+      "property": "Silver Dollar Hideaway",
+      "guests": 5,
+      "platform": "airbnb2",
+      "check_in": "2026-12-20",
+      "check_out": "2026-12-25",
       "nights": 5
     },
     {
       "property": "Woodland Retreat",
       "guests": 4,
       "platform": "airbnb2",
-      "check_in": "2026-12-15",
-      "check_out": "2026-12-17",
-      "nights": 2
+      "check_in": "2026-12-20",
+      "check_out": "2026-12-23",
+      "nights": 3
+    },
+    {
+      "property": "Klein's condo",
+      "guests": 10,
+      "platform": "airbnb2",
+      "check_in": "2026-12-21",
+      "check_out": "2026-12-24",
+      "nights": 3
+    },
+    {
+      "property": "WhistleStop",
+      "guests": 6,
+      "platform": "airbnb2",
+      "check_in": "2026-12-21",
+      "check_out": "2026-12-22",
+      "nights": 1
     }
   ],
   "sync_notes": {

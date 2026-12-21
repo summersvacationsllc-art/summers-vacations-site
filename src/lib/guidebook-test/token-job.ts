@@ -18,6 +18,7 @@
  * on this preview. The go-live URL is not this test route.
  */
 import { randomBytes, timingSafeEqual } from "node:crypto";
+import { limitGuestyReads, searchReservations } from "../reservations-v3";
 import { TEST_UNITS } from "./units";
 
 export const GUIDEBOOK_TOKEN_FIELD_NAME = "Guidebook link token";
@@ -154,48 +155,40 @@ function fieldValue(raw: unknown, fieldId: string): string | null {
   return null;
 }
 
-function ymd(value: unknown): string {
-  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : "";
-}
-
 async function listMintRows(client: GuestyMintClient, listingId: string, fieldId: string, today: string): Promise<MintRow[]> {
-  const filters = JSON.stringify([
-    { field: "checkOut", operator: "$gte", value: `${addDays(today, -1)}T00:00:00.000Z` },
-    { field: "checkIn", operator: "$lte", value: `${addDays(today, 400)}T00:00:00.000Z` },
-  ]);
-  const fields = encodeURIComponent("listingId status checkOutDateLocalized customFields");
-  const rows: MintRow[] = [];
-  let skip = 0;
-  for (let page = 0; page < 8; page++) {
-    const res = await client.get(
-      `/v1/reservations?limit=100&skip=${skip}&fields=${fields}&filters=${encodeURIComponent(filters)}`,
-    );
+  const parsed = await searchReservations(async (path) => {
+    const res = await client.get(path);
     if (res.status < 200 || res.status >= 300 || !res.body) {
       throw Object.assign(new Error("reservation list failed"), { status: res.status });
     }
-    const results = (res.body.results as Record<string, unknown>[]) || [];
-    for (const r of results) {
-      const id = String(r._id ?? "");
-      const lid = String(r.listingId ?? "");
-      if (lid !== listingId || !/^[0-9a-f]{24}$/i.test(id)) continue;
-      let value: string | null;
-      if (Array.isArray(r.customFields)) {
-        value = fieldValue(r.customFields, fieldId);
-      } else {
-        const extra = await client.get(`/v1/reservations-v3/${id}/custom-fields`);
-        // A failed read must not be treated as blank, or a later write could replace a token.
-        value = extra.status >= 200 && extra.status < 300 ? fieldValue(extra.body?.customFields, fieldId) : "unreadable";
-      }
-      rows.push({
-        id,
-        listingId: lid,
-        status: String(r.status ?? ""),
-        checkOut: ymd(r.checkOutDateLocalized),
-        fieldValue: value,
-      });
+    return res.body;
+  }, {
+    checkOutGte: addDays(today, -1),
+    checkInLte: addDays(today, 400),
+    limit: 100,
+    maxPages: 8,
+  }, limitGuestyReads);
+  const rows: MintRow[] = [];
+  for (const r of parsed) {
+    const stay = r.stays.find((segment) => segment.listingId === listingId);
+    if (!stay || !/^[0-9a-f]{24}$/i.test(r.reservationId)) continue;
+    let value: string | null;
+    if (r.customFields) {
+      value = fieldValue(r.customFields, fieldId);
+    } else {
+      await limitGuestyReads();
+      const extra = await client.get(`/v1/reservations-v3/${r.reservationId}/custom-fields`);
+      // A failed read must not be treated as blank, or a later write could replace a token.
+      value = extra.status >= 200 && extra.status < 300 ? fieldValue(extra.body?.customFields, fieldId) : "unreadable";
     }
-    skip += 100;
-    if (results.length < 100 || skip >= Number(res.body.count ?? 0)) break;
+    const checkOut = /^\d{4}-\d{2}-\d{2}$/.test(r.checkOut) ? r.checkOut : stay.checkOut;
+    rows.push({
+      id: r.reservationId,
+      listingId: stay.listingId,
+      status: r.status,
+      checkOut,
+      fieldValue: value,
+    });
   }
   return rows;
 }

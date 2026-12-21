@@ -71,7 +71,7 @@ const SNOW_WEEK_STAYS: SnowWeekStay[] = [
   {
     name: "Silver Dollar Hideaway",
     dates: "Open Dec 13–14 & 16–17",
-    href: "/property/remodeled-condo",
+    href: "/property/silver-dollar-hideaway",
   },
   {
     name: "The Penthouse",

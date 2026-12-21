@@ -42,15 +42,17 @@ const today = new Intl.DateTimeFormat("en-CA", {
   day: "2-digit",
 }).format(new Date());
 
-const filters = JSON.stringify([
-  { field: "listingId", operator: "$eq", value: LISTING },
-  { field: "checkOut", operator: "$gte", value: `${addDays(today, -1)}T00:00:00.000Z` },
-  { field: "checkIn", operator: "$lte", value: `${addDays(today, 120)}T00:00:00.000Z` },
-]);
+const query = [
+  "limit=25",
+  "skip=0",
+  `filter[listingId]=${encodeURIComponent(LISTING)}`,
+  `filter[checkOut][gte]=${addDays(today, -1)}`,
+  `filter[checkIn][lte]=${addDays(today, 120)}`,
+].join("&");
 
 const access = await token();
 const listRes = await fetch(
-  `${BASE}/v1/reservations?limit=25&fields=${encodeURIComponent("listingId status checkOutDateLocalized")}&filters=${encodeURIComponent(filters)}`,
+  `${BASE}/v1/reservations-v3/search?${query}`,
   { headers: { Authorization: `Bearer ${access}`, accept: "application/json" } },
 );
 if (!listRes.ok) {
@@ -59,14 +61,23 @@ if (!listRes.ok) {
 }
 const list = await listRes.json();
 const dead = new Set(["canceled", "cancelled", "declined", "expired", "inquiry", "closed"]);
-const rows = (list.results || []).filter((r) => r && r.listingId === LISTING && !dead.has(String(r.status || "").toLowerCase()));
+
+function listingIdOf(row) {
+  const stays = Array.isArray(row?.stay) ? row.stay : [];
+  for (const stay of stays) {
+    if (stay && stay.listingId === LISTING) return stay.listingId;
+  }
+  return "";
+}
+
+const rows = (list.results || []).filter((r) => r && listingIdOf(r) === LISTING && !dead.has(String(r.status || "").toLowerCase()));
 
 let withGuest = 0;
 let noContent = 0;
 let errors = 0;
 const statuses = [];
 for (const row of rows.slice(0, 8)) {
-  const id = String(row._id || "");
+  const id = String(row.reservationId || "");
   if (!/^[0-9a-f]{24}$/i.test(id)) continue;
   const res = await fetch(`${BASE}/v1/guest-code?reservationId=${encodeURIComponent(id)}`, {
     headers: { Authorization: `Bearer ${access}`, accept: "application/json" },

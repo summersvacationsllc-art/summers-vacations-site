@@ -4,10 +4,13 @@ import { useState, useEffect, useRef } from "react";
 import { normalizeStayDate, stayMode, doorWindow, stayDateLabel, isIsoDate, type StayDate, type DoorState } from "@/lib/stay-window";
 import dynamic from "next/dynamic";
 import { getGuidebook, SEASONS, UPSTAIRS_DOWNSTAIRS_DOOR, SUITE_FRONT_DOOR, STAIRWELL_DOORS_CLOSED, ROKU_GUEST_MODE_OTHER, ADVENTURE_ESCAPE_TOWEL_LOCATION, type PropertyGuidebook, type SeasonalTheme } from "@/data/guidebooks";
+import { publishedTowelLocation, towelLocationCardHtml } from "@/data/towel-location";
 import { STREAMING_HELP_HTML, STREAMING_HELP_SUBTITLE, STREAMING_HELP_TITLE } from "@/data/streaming";
 import type { WeatherPayload } from "@/lib/weather";
 import FishingMagazine from "@/components/FishingMagazine";
 import ShowsMagazine from "@/components/ShowsMagazine";
+import GuidebookGate, { type StayInfo } from "@/components/GuidebookGate";
+import { isGateSlug } from "@/lib/guidebook-gate-core";
 
 const GuideMap = dynamic(() => import("@/app/map/GuideMap"), { ssr: false });
 
@@ -68,6 +71,9 @@ function homeHighlights(theme: SeasonalTheme, showsData: any, attractionsData: a
   return chips.slice(0, 4);
 }
 
+const GATE_KEY = (slug: string) => `svs_gb_gate_v1:${slug}`;
+const GATE_TTL_MS = 60 * 86400_000; // remember a submit or skip on this device for 60 days
+
 export default function GuidebookPage({ params, searchParams: spPromise }: {
   params: Promise<{ property: string }>;
   searchParams: Promise<{ code?: string; name?: string; conf?: string; confirmation?: string; checkin?: string; checkout?: string; checkintime?: string; listing?: string; from?: string; unit?: string }>;
@@ -75,7 +81,11 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
   const [prop, setProp] = useState<PropertyGuidebook | null>(null);
   const [tab, setTab] = useState('home');
   const [mode, setMode] = useState<'guest'|'branson'>('branson');
-  const [guestCode, setGuestCode] = useState('');
+  // Pilot units (Rustic, Woodland): the unit-specific stay info (stay card, door code, address, Wi-Fi,
+  // house manual) stays locked until the visitor submits the inline form. All public Branson content is open.
+  const [gateState, setGateState] = useState<'checking' | 'form' | 'collapsed' | 'thanks' | 'unlocked'>('checking');
+  const [stay, setStay] = useState<StayInfo | null>(null);
+  const [fromAirbnb, setFromAirbnb] = useState(false);
   const [guestName, setGuestName] = useState('');
   const [checkin, setCheckin] = useState<StayDate | null>(null);
   const [checkout, setCheckout] = useState<StayDate | null>(null);
@@ -101,7 +111,8 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
       if (!gb) return;
       setProp(gb);
       // Door codes are never read from the URL (links sent earlier may still carry ?code=).
-      if (sp.name) setGuestName(sp.name);
+      if (sp.name && !isGateSlug(gb.slug)) setGuestName(sp.name);
+      if (sp.from === 'airbnb') setFromAirbnb(true);
       // Dates: raw YYYY-MM-DD (original), Guesty text ("Oct 20th, 2026"), or junk kept verbatim.
       const ci = normalizeStayDate(sp.checkin);
       const co = normalizeStayDate(sp.checkout);
@@ -161,6 +172,41 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
     })();
   }, [params, spPromise]);
 
+  const gatedUnit = !!prop && isGateSlug(prop.slug) && !fromKiosk;
+  const applyStay = (st: StayInfo) => {
+    setStay(st);
+    setGuestName(st.firstName);
+    const lci: StayDate = { value: st.ci, source: 'lookup' };
+    const lco: StayDate = { value: st.co, source: 'lookup' };
+    setCheckin(lci);
+    setCheckout(lco);
+    setMode(stayMode(lci, lco, Date.now()));
+    setGateState('unlocked');
+  };
+  useEffect(() => {
+    if (!prop || !isGateSlug(prop.slug) || fromKiosk) return;
+    const slug = prop.slug;
+    (async () => {
+      let how = '';
+      try {
+        const v = JSON.parse(localStorage.getItem(GATE_KEY(slug)) || 'null');
+        if (v && typeof v.at === 'number' && Date.now() - v.at < GATE_TTL_MS) how = String(v.how || '');
+      } catch { /* private mode: ask again */ }
+      if (how === 'skipped') { setGateState('collapsed'); return; }
+      if (how === 'submitted') {
+        try {
+          const r = await fetch('/api/guidebook-gate/stay', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug }), cache: 'no-store' });
+          const d = r.ok ? await r.json() : null;
+          if (d?.stay) { applyStay(d.stay as StayInfo); return; }
+        } catch { /* fall through */ }
+        setGateState('thanks');
+        return;
+      }
+      setGateState('form');
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prop, fromKiosk]);
+
   // Handle browser back button for tab navigation
   useEffect(() => {
     const handler = (e: PopStateEvent) => {
@@ -194,7 +240,9 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
   // ── Time-gated door code (all properties) ──────
   const win = doorWindow(checkin, checkout, checkinTime, today.getTime());
   const doorState: DoorState = win.state;
-  let doorDisplay = guestCode || prop.checkIn.doorCode;
+  const locked = gatedUnit && gateState !== 'unlocked';
+  // Door code only ever comes from the verified stay (server, inside the stay window); never from the URL or storage.
+  let doorDisplay = (gatedUnit && stay?.state === 'ready' && stay.code) ? stay.code : prop.checkIn.doorCode;
   let checkinLabel = '';
   let doorNote = '';
   if (doorState === 'before') {
@@ -288,6 +336,11 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
     </div>
   );
 
+  const towel = publishedTowelLocation(prop.id);
+  const towelCard = towel
+    ? guideItem("#dbeafe", "🛁", "Towel location", "Where to find towels", towelLocationCardHtml(towel))
+    : null;
+
   const btn = (href: string, label: string, style: string) => (
     <a href={href} target="_blank" rel="noopener" className={`text-[11px] font-semibold px-3 py-1.5 rounded-md no-underline inline-block ${style}`}>{label}</a>
   );
@@ -302,6 +355,81 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
     } catch { /* browser */ }
     const unit = prop?.slug || '';
     window.location.href = unit ? `/kiosk.html?unit=${encodeURIComponent(unit)}` : '/kiosk.html';
+  };
+
+  const showCard = gatedUnit && gateState !== 'checking' && (mode === 'guest' || !checkout);
+  const rememberGate = (how: 'submitted' | 'skipped') => {
+    try { localStorage.setItem(GATE_KEY(prop.slug), JSON.stringify({ at: Date.now(), how })); } catch { /* ignore */ }
+  };
+  const lnk = 'underline text-sky-800 bg-transparent border-0 cursor-pointer p-0 text-[12.5px]';
+  const renderStayCard = () => {
+    if (gateState === 'form') {
+      const lciOk = checkin && checkin.source !== 'raw' && isIsoDate(checkin.value);
+      const lcoOk = checkout && checkout.source !== 'raw' && isIsoDate(checkout.value);
+      return (
+        <GuidebookGate
+          slug={prop.slug}
+          checkin={lciOk && lcoOk ? checkin!.value : ''}
+          checkout={lciOk && lcoOk ? checkout!.value : ''}
+          airbnbHint={fromAirbnb}
+          onSkip={() => { rememberGate('skipped'); setGateState('collapsed'); }}
+          onSubmitted={(st) => { rememberGate('submitted'); if (st) applyStay(st); else setGateState('thanks'); window.scrollTo?.(0, 0); }}
+        />
+      );
+    }
+    if (gateState === 'collapsed') {
+      return (
+        <div className="mx-3.5 mt-[-10px] relative z-10 rounded-xl bg-white border border-sky-200 shadow-md px-3.5 py-2.5 flex items-center gap-2">
+          <span className="text-lg">🔑</span>
+          <span className="text-[12.5px] text-slate-700 flex-1">Your door code and stay details are in your booking messages.</span>
+          <button type="button" className={lnk} onClick={() => setGateState('form')}>Unlock here</button>
+        </div>
+      );
+    }
+    if (gateState === 'thanks') {
+      return (
+        <div className="mx-3.5 mt-[-10px] relative z-10 rounded-2xl bg-white border border-sky-200 shadow-lg p-4">
+          <div className="text-[15px] font-extrabold text-sky-950">Thanks! We&apos;ve got your details.</div>
+          <p className="text-[13px] text-slate-700 mt-1.5 mb-2 leading-snug">
+            We couldn&apos;t match this page to your booking yet, so your door code and check-in details are in your booking messages. The rest of this guidebook is yours to keep.
+          </p>
+          <button type="button" className={lnk} onClick={() => setGateState('form')}>Enter different details</button>
+        </div>
+      );
+    }
+    if (gateState === 'unlocked' && stay) {
+      const label = stayDateLabel({ value: stay.ci, source: 'lookup' }, 0) + ' → ' + stayDateLabel({ value: stay.co, source: 'lookup' }, 0);
+      const channel = stay.airbnb ? 'Your door code is also in your Airbnb messages.' : 'Also sent in your booking messages before check-in.';
+      let big = '';
+      let small = '';
+      if (stay.state === 'ready' && stay.code) { big = stay.code; if (doorState === 'early') small = 'Not active until ' + win.ciTime; }
+      else if (stay.state === 'before') small = 'Your code will appear here on check-in day';
+      else if (stay.state === 'after') small = 'Stay ended';
+      else small = stay.airbnb ? 'Your door code is in your Airbnb messages.' : prop.checkIn.doorCode;
+      return (
+        <section aria-label="Your stay" className="mx-3.5 mt-[-10px] relative z-10 rounded-2xl bg-white border border-sky-200 shadow-lg p-4">
+          <p className="text-[13.5px] text-slate-800 mt-0 mb-3 leading-snug">
+            <strong>Welcome, {stay.firstName}!</strong>{' '}Your stay info is below. Save this guidebook to your home screen. It updates every morning with what&apos;s happening in Branson, and it&apos;s yours to keep long after checkout.
+          </p>
+          <div className="rounded-xl px-3.5 py-3 mb-3" style={doorBg}>
+            <div className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: '#1e3a5f' }}>Your Door Code</div>
+            {big ? (
+              <div className="font-extrabold tracking-[4px] text-3xl" style={{ color: '#0b2540' }} data-testid="door-code">{big}</div>
+            ) : (
+              <div className="text-[15px] font-bold mt-0.5" style={{ color: '#1e3a5f' }} data-testid="door-code-note">{small}</div>
+            )}
+            {big && small && <div className="text-[11px] mt-0.5 font-semibold" style={{ color: '#92400e' }}>⏳ {small}</div>}
+            {stay.state !== 'after' && (big || stay.state === 'before') && <div className="text-[11.5px] mt-1" style={{ color: '#1e3a5f' }}>{channel}</div>}
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-[12.5px]">
+            <div className="bg-sky-50 rounded-lg px-3 py-2"><div className="text-[10.5px] uppercase tracking-wide text-sky-700 font-semibold">Your dates</div><div className="font-bold text-sky-950">{label}</div></div>
+            <div className="bg-sky-50 rounded-lg px-3 py-2"><div className="text-[10.5px] uppercase tracking-wide text-sky-700 font-semibold">Times</div><div className="font-bold text-sky-950">In {prop.checkIn.time} · Out 10:00 AM</div></div>
+          </div>
+          <p className="text-[12px] text-slate-600 mt-3 mb-0">Address, Wi‑Fi, parking and your house manual are unlocked below and in the Guide tab.</p>
+        </section>
+      );
+    }
+    return null;
   };
 
   return (
@@ -357,7 +485,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                   </h1>
                   <div className="text-[13px] mt-0.5" style={{ color: '#ffffff' }}>{prop.name} • Check-in at {prop.checkIn.time}</div>
                 </div>
-                {(isKlein || isSuite) ? (
+                {gatedUnit ? null : (isKlein || isSuite) ? (
                 <div className="mx-3.5 mt-[-10px] relative z-10 rounded-xl px-3.5 py-3 shadow-lg bg-white border border-sky-100">
                   <div className="text-[12px] font-semibold uppercase tracking-wider text-sky-900">Check-in</div>
                   <div className="text-[13px] font-bold text-sky-900 mt-1">Self check-in. Instructions were emailed before arrival.</div>
@@ -394,8 +522,10 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
               </div>
             )}
 
+            {showCard && renderStayCard()}
+
             {/* Address — stay only (unit street, not city mode) */}
-            {mode === 'guest' && (
+            {mode === 'guest' && !locked && (
             <a href={`https://maps.google.com/?q=${encodeURIComponent(prop.address)}`} target="_blank" rel="noopener"
               className="block mx-3.5 mt-2 bg-white rounded-lg px-3.5 py-2.5 border border-sky-100 no-underline text-inherit">
               <div className="flex items-center gap-2">
@@ -449,7 +579,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
               </div>
             </div>
 
-            {mode === 'guest' && (
+            {mode === 'guest' && !locked && (
             <>
             <div className="mx-3.5 mt-1.5 bg-white rounded-lg px-3 py-2.5 text-center border border-sky-100">
               <div className="text-[10px] uppercase tracking-wide text-sky-900 font-semibold">WiFi {hasWifiCreds ? wifiNote : ''}</div>
@@ -546,7 +676,22 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
         )}
 
         {/* ═══ GUIDE ═══ */}
-        {tab === 'guide' && (
+        {tab === 'guide' && locked && (
+          <div className="px-3.5 pt-6">
+            <div className="bg-white rounded-2xl border border-sky-200 p-4 shadow-sm">
+              <div className="text-[15px] font-extrabold text-sky-950">🔒 Your house manual unlocks with your stay info</div>
+              <p className="text-[13px] text-slate-700 mt-2 mb-3 leading-snug">
+                Check-in and check-out steps, address and parking, Wi-Fi and house notes for {prop.name} appear here once you enter your name and phone number on the Home tab. Everything else in this guidebook is open to you.
+              </p>
+              <button type="button"
+                onClick={() => { setTab('home'); if (gateState === 'collapsed') setGateState('form'); contentRef.current?.scrollTo(0, 0); }}
+                className="w-full rounded-xl bg-sky-700 text-white font-bold text-[15px] py-3 cursor-pointer border-0">
+                Go to Home to unlock
+              </button>
+            </div>
+          </div>
+        )}
+        {tab === 'guide' && !locked && (
           <>
             {mode === 'guest' ? (
               <>
@@ -569,6 +714,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                     '<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;">'+
                     '<strong style="color:#b91c1c;">⏰ Check-out by 10:00 AM</strong><br>'+
                     '<span style="color:#dc2626;font-size:12px;">Late checkout is rarely possible if guests are arriving that day. Please plan ahead.</span></div><br>'+
+                    '🛁 <strong>Towels on bathroom floor</strong> — Place used towels on the hallway bathroom shower floor.<br><br>'+
                     'Questions about checkout? Message us right here in your booking conversation.<br><br>'+
                     '<div style="text-align:center;margin-top:10px;font-size:12px;color:#0369a1;">Thank you for staying with us!<br>— Brian &amp; Chantel</div>',
                     true)}
@@ -599,7 +745,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                     '<strong style="color:#b91c1c;">⏰ Check-out by 10:00 AM</strong><br />'+
                     '<span style="color:#dc2626;font-size:12px;">Late checkout is rarely possible if guests are arriving that day. Please plan ahead!</span></div>'+
                     '<strong>Before you leave:</strong><br /><br />'+
-                    '🍽️ <strong>Load and start the dishwasher</strong><br /><br />'+
+                    '🍽️ <strong>Please leave used dishes in the sink</strong><br /><br />'+
                     '🗑️ <strong>Please take your trash to the on-site dumpster.</strong><br /><br />'+
                     '🌡️ <strong>Set the thermostat</strong> to 60°F for heat or 75°F for A/C<br /><br />'+
                     '💡 <strong>Turn off the lights</strong>, lock up, and close the doors behind you<br /><br />'+
@@ -615,7 +761,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                     '<strong style="color:#b91c1c;">⏰ Check-out by 10:00 AM</strong><br />'+
                     '<span style="color:#dc2626;font-size:12px;">Late checkout is rarely possible if guests are arriving that day. Please plan ahead!</span></div>'+
                     '<strong>Before you leave:</strong><br /><br />'+
-                    '🍽️ <strong>Load and start the dishwasher</strong><br /><br />'+
+                    '🍽️ <strong>Please leave used dishes in the sink</strong><br /><br />'+
                     '🗑️ <strong>Please take your trash to the on-site dumpster.</strong><br /><br />'+
                     '🌡️ <strong>Set the thermostat</strong> to 60°F for heat or 75°F for A/C<br /><br />'+
                     '💡 <strong>Turn off the lights</strong>, lock up, and close the doors behind you<br /><br />'+
@@ -634,9 +780,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                     (isHaven
                       ? '🛁 <strong>Towels in downstairs bathroom</strong> — Place used towels on the downstairs front bathroom shower floor.<br /><br />'
                       : '🛁 <strong>Towels on bathroom floor</strong> — Place used towels on the hallway bathroom shower floor.<br /><br />')+
-                    (isHaven
-                      ? '🍽️ <strong>Start the dishwasher</strong> — Put any remaining dishes in the dishwasher and start a cycle.<br /><br />'
-                      : '🍽️ <strong>Wash and dry dishes</strong> — Please hand wash any remaining dishes and leave them to dry. Our staff will put them away.<br /><br />')+
+                    '🍽️ <strong>Please leave used dishes in the sink</strong><br /><br />'+
                     '💡 <strong>Turn everything off</strong> — Stove, heater, lights, and all electronics.<br /><br />'+
                     '🪑 <strong>Move furniture back</strong> — Return any furniture or items you moved to their original locations.<br /><br />'+
                     '🔒 <strong>Lock all doors &amp; windows</strong> — Check every door and window before you leave.<br /><br />'+
@@ -701,16 +845,20 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                   {!isWhistle && guideItem('#d1fae5','☕',isSDC ? 'Morning Coffee' : 'Coffee Bar',prop.appliances.coffeeMaker.type,(isSDC ? (prop.appliances.coffeeMaker.instructions || '').replace(/&/g,'&amp;') : prop.appliances.coffeeMaker.instructions) + (prop.appliances.coffeeMaker.youtube ? ' ⏯️ <a href="' + prop.appliances.coffeeMaker.youtube + '" target="_blank" style="color:#166534;">Video guide</a>' : ''))}
                   {isSDC && guideItem('#e0f2fe','🧺','Washer & Dryer','In the unit', (prop.appliances.washer.instructions || 'Washer and dryer are in the unit.') + (prop.appliances.washer.youtube ? '<br><br>⏯️ <a href="' + prop.appliances.washer.youtube + '" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the washer and dryer</a>' : ''))}
                   {isKlein && guideItem('#dbeafe','🛁','Towel location','Where to find towels', ADVENTURE_ESCAPE_TOWEL_LOCATION)}
+                  {isSuite && towelCard}
                   {isSDC && guideItem('#fef9c3','📡','Microwave','Kitchen', '⏯️ <a href="https://youtu.be/9LSLin-DBU4" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the microwave</a>')}
                   {isSDC && guideItem('#fce7f3','🍳','Glass-Top Range','Kitchen', '⏯️ <a href="https://youtu.be/kvYy4XFpz0s" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the glass-top range</a>')}
-                  {isSDC && guideItem('#dbeafe','🧼','Dishwasher','Kitchen', 'Please load and start the dishwasher before checkout.<br><br>' + '⏯️ <a href="https://youtu.be/dVR1ssnmWco" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the dishwasher</a>')}
+                  {isSDC && guideItem('#dbeafe','🧼','Dishwasher','Kitchen', 'Please leave used dishes in the sink.<br><br>' + '⏯️ <a href="https://youtu.be/dVR1ssnmWco" target="_blank" rel="noopener" style="color:#166534;">Watch: How to use the dishwasher</a>')}
                   {!isHaven && !isKlein && !isSuite && !isWhistle && guideItem('#e0f2fe','🧺','Washer & Dryer','In-unit laundry, iron & cleaning','<strong>📍 Location:</strong> Washer and separate dryer located in the hallway by the front door.<br><br><strong>🧼 Detergent:</strong> A starter supply of detergent pods is provided. For more washes, you&apos;ll need to pick up additional pods at the store.<br><br><strong>🧹 Cleaning Supplies:</strong> Broom located next to the washer/dryer. Iron, ironing board, and vacuum cleaner are in the bedroom closets.')}
+                  {!isHaven && !isKlein && !isSuite && !isWhistle && towelCard}
+                  {isWhistle && guideItem('#e0f2fe','🧺','Washer & Dryer','In the unit', prop.appliances.washer.instructions || 'Washer and dryer are in the unit.')}
+                  {isWhistle && towelCard}
                   {(isPenthouse) && guideItem('#fce7f3','🌸','Aroma 360','Essential oil diffuser','Aroma 360 diffuser pre-loaded. Plug in and enjoy. ⏯️ <a href="https://www.youtube.com/watch?v=Th_8nI2pdjM" target="_blank" style="color:#166534;">Demo</a>')}
                   {(isPenthouse || isRustic) && guideItem('#d1fae5','💧','Water Filter','Drinking water filtration system','Water filter system for clean drinking water. ⏯️ <a href="https://www.youtube.com/watch?v=awyb9DSggcg" target="_blank" style="color:#166534;">Demo</a>')}
                   {(isPenthouse || isRustic || isDouble) && guideItem('#fee2e2','🔥','Fireplace & Ambiance','Electric fireplace & candles','Electric fireplace with remote. Flame without heat in summer.')}
                   {prop.houseRulesIntro
                     ? guideItem('#fef3c7','📋','House Rules','Community guidelines & policies',[...prop.houseRulesIntro, ...prop.houseRules].map(s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')).join('<br><br>'))
-                    : isHaven ? guideItem('#fef3c7','📋','House Rules','Community guidelines & policies','<strong>🏘️ Our Neighborhood:</strong> This home is in a residential neighborhood on Indian Point. Please be respectful of the neighbors and keep things peaceful. Quiet hours are 10 PM – 8 AM.<br><br><strong>🔨 Breakages:</strong> Accidents happen! Please let us know immediately if something breaks. Minor issues are usually no charge. Larger issues (like a TV screen) we&apos;ll agree on cost before you leave.<br><br><strong>🚭 Smoking Policy:</strong> No smoking tobacco, marijuana, or vaping inside the house or on the decks. Smoking tobacco (no marijuana) and vaping are permitted outside, away from the house (for example, in the driveway).<br><br><strong>📜 All Rules:</strong><br>• Use only plastic utensils on cookware (prevents scratching)<br>• No smoking or vaping inside the house or on the decks — outside away from the house only (e.g. the driveway)<br>• No pets<br>• No events, parties, or loud music<br>• No open flame or candles<br>• Discard all cooking oil in trash, not down drains<br>• Please take your trash to the on-site dumpster.<br>• Quiet hours: 10 PM – 8 AM<br>• No unregistered guests<br>• No food or drink in bedrooms<br>• No rearranging furniture<br>• Please wash your dishes<br>• No illegal substances on premises<br>• All towels stay in the house — do not take to pool') : guideItem('#fef3c7','📋','House Rules','Community guidelines & policies','<strong>🏘️ Our Community:</strong> We are located in a private community, and although this is a vacation destination, it&apos;s home to many people. Please respect their privacy and the right to a peaceful existence. Noise kept to a minimum between 10 PM and 8 AM.<br><br><strong>🔨 Breakages:</strong> Accidents happen! Please let us know immediately if something breaks. Minor issues are usually no charge. Larger issues (like a TV screen) we&apos;ll agree on cost before you leave.<br><br><strong>🚭 Smoking Policy:</strong> No smoking tobacco, marijuana, or vaping inside the buildings/units, on decks (front or rear), walkways, pool areas, or playgrounds. Smoking tobacco (no marijuana) and vaping are permitted in the parking lot and street only.<br><br><strong>📜 All Rules:</strong><br>• Use only plastic utensils on cookware (prevents scratching)<br>• No smoking or vaping inside or on the deck — parking lot only (per HOA rules)<br>• No pets<br>• No events, parties, or loud music<br>• No open flame or candles<br>• Discard all cooking oil in trash, not down drains<br>• Please take your trash to the on-site dumpster.<br>• Quiet hours: 10 PM – 8 AM<br>• No unregistered guests<br>• No food or drink in bedrooms<br>• No rearranging furniture<br>• Please wash your dishes<br>• No illegal substances on premises<br>• All towels stay in the condo — do not take to pool')}
+                    : isHaven ? guideItem('#fef3c7','📋','House Rules','Community guidelines & policies','<strong>🏘️ Our Neighborhood:</strong> This home is in a residential neighborhood on Indian Point. Please be respectful of the neighbors and keep things peaceful. Quiet hours are 10 PM – 8 AM.<br><br><strong>🔨 Breakages:</strong> Accidents happen! Please let us know immediately if something breaks. Minor issues are usually no charge. Larger issues (like a TV screen) we&apos;ll agree on cost before you leave.<br><br><strong>🚭 Smoking Policy:</strong> No smoking tobacco, marijuana, or vaping inside the house or on the decks. Smoking tobacco (no marijuana) and vaping are permitted outside, away from the house (for example, in the driveway).<br><br><strong>📜 All Rules:</strong><br>• Use only plastic utensils on cookware (prevents scratching)<br>• No smoking or vaping inside the house or on the decks — outside away from the house only (e.g. the driveway)<br>• No pets<br>• No events, parties, or loud music<br>• No open flame or candles<br>• Discard all cooking oil in trash, not down drains<br>• Please take your trash to the on-site dumpster.<br>• Quiet hours: 10 PM – 8 AM<br>• No unregistered guests<br>• No food or drink in bedrooms<br>• No rearranging furniture<br>• Please leave used dishes in the sink<br>• No illegal substances on premises<br>• All towels stay in the house — do not take to pool') : guideItem('#fef3c7','📋','House Rules','Community guidelines & policies','<strong>🏘️ Our Community:</strong> We are located in a private community, and although this is a vacation destination, it&apos;s home to many people. Please respect their privacy and the right to a peaceful existence. Noise kept to a minimum between 10 PM and 8 AM.<br><br><strong>🔨 Breakages:</strong> Accidents happen! Please let us know immediately if something breaks. Minor issues are usually no charge. Larger issues (like a TV screen) we&apos;ll agree on cost before you leave.<br><br><strong>🚭 Smoking Policy:</strong> No smoking tobacco, marijuana, or vaping inside the buildings/units, on decks (front or rear), walkways, pool areas, or playgrounds. Smoking tobacco (no marijuana) and vaping are permitted in the parking lot and street only.<br><br><strong>📜 All Rules:</strong><br>• Use only plastic utensils on cookware (prevents scratching)<br>• No smoking or vaping inside or on the deck — parking lot only (per HOA rules)<br>• No pets<br>• No events, parties, or loud music<br>• No open flame or candles<br>• Discard all cooking oil in trash, not down drains<br>• Please take your trash to the on-site dumpster.<br>• Quiet hours: 10 PM – 8 AM<br>• No unregistered guests<br>• No food or drink in bedrooms<br>• No rearranging furniture<br>• Please leave used dishes in the sink<br>• No illegal substances on premises<br>• All towels stay in the condo — do not take to pool')}
                   {(isHaven || isKlein || isSuite || isWhistle) ? guideItem('#ede9fe','🏠','Amenities','Home features',prop.amenities.join(' • ')) : guideItem('#ede9fe','🏊','Amenities','Pool, grill, lake, deck','Pool 8AM–10PM • Charcoal grills by pool • Private lake trail • Playground on-site')}
                   {isSDC && guideItem('#e0f2fe','🚗','Outside & Parking','Patio, deck, and parking',
                     'Covered front patio, plus a deck with outdoor dining and Adirondack chairs.<br /><br />Charcoal grill outside only. Bring your own charcoal.<br /><br />'+prop.checkIn.parking)}
@@ -735,7 +883,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                   {isNotch && !isKlein && !isWhistle && guideItem('#e0f2fe','🪙','Coin Laundry','Shared facility near main pool','Coin-operated washers and dryers are located near the main pool. Machines accept quarters. A starter supply of detergent pods is provided in your unit. Additional detergent is available for purchase at the laundry facility. <strong>Hours:</strong> Available during pool hours (8 AM – 10 PM). ⏯️ <a href="https://www.youtube.com/watch?v=IlJQi1S0NRI" target="_blank" style="color:#166534;">Video walkthrough</a>')}
                   {isHaven && guideItem('#e0f2fe','🧺','Washer & Dryer','LG WashTower (WKE100HVA/01)','<strong>📍 What it is:</strong> An LG WashTower (model WKE100HVA/01), a stacked washer and dryer in one unit with one control panel in the center. It&apos;s in the house — no quarters needed.<br><br><strong>🧼 Detergent:</strong> A starter supply of detergent is provided. For multiple loads, you may need to pick up more at the store.<br><br><strong>💡 How to use:</strong> 1. Load the washer (if using a detergent pod, put it in the drum before the clothes; otherwise add HE detergent to the dispenser drawer) 2. Close the door 3. Press Power 4. Select the Normal cycle 5. Press Start/Pause. The door locks and a melody plays when the cycle is done.<br><br>' + (prop.appliances.washer.youtube ? '⏯️ <a href="' + prop.appliances.washer.youtube + '" target="_blank" rel="noopener">Watch: How to use the LG WashTower</a>' : ''))}
                   {isHaven && guideItem('#fce7f3','🍳','Whirlpool Range','Electric range — WFE515S0JS','<strong>🏷️ Model:</strong> Whirlpool WFE515S0JS electric range.<br><br><strong>🔥 How to use:</strong> The Whirlpool electric range has a smooth glass cooktop. Turn the knob to the desired heat level. The surface will glow red when hot.<br><br><strong>⚠️ Important:</strong> Use only plastic utensils on cookware to prevent scratching the glass surface. Let the cooktop cool completely before cleaning.<br><br><strong>🧹 Cleaning:</strong> Use cooktop cleaner and a soft cloth — never abrasive scrubbers.')}
-                  {isHaven && guideItem('#dbeafe','🧼','Dishwasher','Whirlpool WDT730HAMZ1','<strong>🏷️ Model:</strong> Whirlpool WDT730HAMZ1 24-inch dishwasher. The controls are on the top edge of the door.<br><br><strong>📋 How to use:</strong> 1. Load dishes facing the center 2. Add detergent to the dispenser and close the lid 3. Select a cycle — Normal works for most loads, Heavy for pots and pans 4. Press Start/Resume, then push the door firmly closed within 4 seconds (if not, the Start light flashes and the cycle will not start). <strong>Options:</strong> Sani Rinse for extra sanitizing, High Temp for tough grease.<br><br><strong>💡 Tip:</strong> Please start the dishwasher before checkout with any remaining dishes.<br><br>⏯️ <a href="https://www.youtube.com/watch?v=oZQDeCHFOeo" target="_blank" rel="noopener">Watch: Whirlpool dishwasher overview</a>')}
+                  {isHaven && guideItem('#dbeafe','🧼','Dishwasher','Whirlpool WDT730HAMZ1','<strong>🏷️ Model:</strong> Whirlpool WDT730HAMZ1 24-inch dishwasher. The controls are on the top edge of the door.<br><br><strong>📋 How to use:</strong> 1. Load dishes facing the center 2. Add detergent to the dispenser and close the lid 3. Select a cycle — Normal works for most loads, Heavy for pots and pans 4. Press Start/Resume, then push the door firmly closed within 4 seconds (if not, the Start light flashes and the cycle will not start). <strong>Options:</strong> Sani Rinse for extra sanitizing, High Temp for tough grease.<br><br><strong>💡 Tip:</strong> Please leave used dishes in the sink.<br><br>⏯️ <a href="https://www.youtube.com/watch?v=oZQDeCHFOeo" target="_blank" rel="noopener">Watch: Whirlpool dishwasher overview</a>')}
                   {isHaven && guideItem('#fef9c3','📡','Microwave','Whirlpool WML55011HS — above the range','<strong>🏷️ Model:</strong> Whirlpool WML55011HS low-profile over-the-range microwave.<br><br><strong>📍 Location:</strong> Mounted above the Whirlpool range.<br><br><strong>📋 How to use:</strong> 1. Tap the door to open it (tap-to-open) 2. Place food inside 3. Close the door 4. Enter time with the number pad 5. Press Start. Use the Add 30 Seconds button for quick reheats.<br><br><strong>⚠️ No metal:</strong> Do not put metal, foil, or anything with metallic trim in the microwave.')}
                   {isHaven && guideItem('#fee2e2','🔥','Gas Grill','Master Forge 4-burner propane','<strong>🏷️ Grill:</strong> Master Forge 4-burner propane grill.<br><br><strong>📍 Location:</strong> Underneath the deck, next to the fence.<br><br><strong>🔥 Lighting:</strong> 1. Open the lid first, never light with the lid closed 2. Make sure all 4 knobs are OFF, then open the propane tank valve 3. Push in one knob and turn it to HIGH (the flame mark). Light one burner at a time 4. If it doesn&apos;t light within 5 seconds, turn that knob OFF, wait 5 minutes, and try again 5. If the igniter isn&apos;t working, put a lit match in the lighting rod and hold it next to the side of the burner, through the grates.<br><br><strong>🍔 Cooking:</strong> Never leave the grill unattended, even while it heats up. To avoid flare-ups, trim extra fat and cook fatty meats on LOW. Keep the grease tray and cup in place, and don&apos;t cover the grates with foil. If grease catches fire, turn the knobs OFF and close the tank valve. Never use water.<br><br><strong>⏹️ Turning off:</strong> Close the tank valve first, then turn all the knobs OFF. A small &quot;poof&quot; is normal.<br><br><strong>⚠️ Safety:</strong> If you smell gas, shut off the tank, put out any flames and open the lid; if you still smell it, step away and call the fire department. Keep kids and pets away from the grill. Let it cool completely before covering it.<br><br>Questions? Text Brian at 314-565-0589.<br><br>⏯️ <a href="https://www.youtube.com/watch?v=psMyuaFvhFU" target="_blank" rel="noopener">Watch: how to light a gas grill with a match</a>')}
                   {isHaven && guideItem('#fef3c7','💡','Dimmer Lights','Can lights downstairs','<strong>📍 Location:</strong> The can lights in the downstairs living area are on dimmer switches.<br><br><strong>📋 How to use:</strong> Look for the dimmer switches on the wall (they slide up and down instead of just clicking on/off). Slide up to brighten, down to dim, and all the way down to turn off. Perfect for movie nights or relaxing evenings!')}

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import ReviewsStrip from "@/components/ReviewsStrip";
 import ChristmasSnowWeekSection from "@/components/ChristmasSnowWeekSection";
+import TravelProtectionCallout from "@/components/TravelProtectionCallout";
 import {
   Phone,
   Mail,
@@ -133,7 +134,7 @@ export default function Home() {
             Partner with us!
           </span>
           <a
-            href="/owners.html"
+            href="/owners"
             className="shrink-0 inline-flex items-center px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-extrabold tracking-wide uppercase no-underline text-white bg-[#d4a574] hover:bg-[#c99666] shadow-md"
           >
             List Your Property
@@ -156,6 +157,7 @@ export default function Home() {
           <nav className="hidden lg:flex items-center gap-1">
             {[
               { label: "Stays", href: "#stays" },
+              { label: "Branson West", href: "/branson-west-vacation-rentals" },
               { label: "Why Us", href: "#why-us" },
               { label: "Adventures", href: "#adventures" },
               { label: "Map", href: "/map" },
@@ -197,13 +199,14 @@ export default function Home() {
           <div className="lg:hidden bg-white border-t border-sky-100 px-4 py-4 space-y-1 shadow-lg">
             {[
               { label: "Stays", href: "#stays" },
+              { label: "Branson West", href: "/branson-west-vacation-rentals" },
               { label: "Why Us", href: "#why-us" },
               { label: "Adventures", href: "#adventures" },
               { label: "Map", href: "/map" },
               { label: "Photos", href: "#photos" },
               { label: "Reviews", href: "#reviews" },
               { label: "Contact", href: "#contact" },
-              { label: "List Your Property", href: "/owners.html" },
+              { label: "List Your Property", href: "/owners" },
             ].map((item) => (
               <a
                 key={item.href}
@@ -250,7 +253,7 @@ export default function Home() {
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.08] tracking-tight">
                 Your family&apos;s best
                 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-300 to-teal-300">
+                <span className="text-white">
                   Branson adventure
                 </span>{" "}
                 starts here
@@ -262,7 +265,9 @@ export default function Home() {
                 minutes from your door.
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <div className="mt-8 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
+                {/* Book Your Stay + travel insurance button stacked as one column */}
+                <div className="flex flex-col items-stretch sm:items-center gap-3">
                 <a
                   href={BOOK_URL}
                   target="_blank"
@@ -272,6 +277,8 @@ export default function Home() {
                   Book Your Stay
                   <ArrowRight size={18} strokeWidth={2.5} />
                 </a>
+                <TravelProtectionCallout variant="dark" />
+                </div>
                 <a
                   href="#stays"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold text-white border-2 border-white/40 hover:bg-white/10 transition-colors no-underline backdrop-blur-sm"
@@ -359,6 +366,21 @@ export default function Home() {
               {listings.length === 1 ? "home" : "homes"} — real photos of our
               real places. Pick the fit, we handle the rest.
             </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm font-semibold">
+              <Link
+                href="/branson-west-vacation-rentals"
+                className="text-[#0c4a6e] hover:text-[#0ea5e9] underline underline-offset-4"
+              >
+                Branson West / Notch Estates condos
+              </Link>
+              <span className="text-slate-300" aria-hidden="true">·</span>
+              <Link
+                href="/branson-vacation-home-sleeps-16"
+                className="text-[#0c4a6e] hover:text-[#0ea5e9] underline underline-offset-4"
+              >
+                Indian Point house (sleeps 16)
+              </Link>
+            </div>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -439,7 +461,7 @@ export default function Home() {
             })}
           </div>
 
-          <div className="text-center mt-12">
+          <div className="mt-12 flex flex-col items-center">
             <a
               href={BOOK_URL}
               target="_blank"
@@ -449,6 +471,7 @@ export default function Home() {
               Book Your Stay
               <ArrowRight size={18} strokeWidth={2.5} />
             </a>
+            <TravelProtectionCallout variant="home" className="mt-3" />
             <p className="mt-3 text-sm text-slate-500">
               Direct booking · Best rates · Instant peace of mind
             </p>
@@ -507,6 +530,7 @@ export default function Home() {
                 Reserve Your Dates
                 <ArrowRight size={16} />
               </a>
+              <TravelProtectionCallout variant="light-left" className="mt-4" />
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
@@ -907,6 +931,7 @@ export default function Home() {
             Book Your Stay
             <ArrowRight size={18} strokeWidth={2.5} />
           </a>
+          <TravelProtectionCallout variant="home" className="mt-3" />
         </div>
       </section>
 
@@ -957,6 +982,7 @@ export default function Home() {
               Book Your Stay
               <ArrowRight size={20} strokeWidth={2.5} />
             </a>
+            <TravelProtectionCallout variant="dark" className="mt-5" />
             <p className="mt-4 text-sm text-sky-200 [text-shadow:0_1px_3px_rgb(0_0_0/0.6)]">
               Questions? Call or text{" "}
               <a href={PHONE_HREF} className="font-bold text-white underline">
@@ -1114,6 +1140,12 @@ export default function Home() {
               >
                 Email
               </a>
+              <Link href="/branson-west-vacation-rentals" className="hover:text-amber-300 no-underline">
+                Branson West Condos
+              </Link>
+              <Link href="/branson-vacation-home-sleeps-16" className="hover:text-amber-300 no-underline">
+                Indian Point House
+              </Link>
               <Link href="/reports" className="hover:text-amber-300 no-underline">
                 Daily Reports
               </Link>
@@ -1126,7 +1158,7 @@ export default function Home() {
                 Book Your Stay
               </a>
               <a
-                href="/owners.html"
+                href="/owners"
                 className="hover:text-amber-300 no-underline"
               >
                 Would you like to list your property with us?
