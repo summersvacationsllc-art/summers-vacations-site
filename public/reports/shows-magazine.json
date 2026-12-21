@@ -1,59 +1,35 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
-  "hed": "Sunday in Branson: Holiday shows, lights on the Landing, and a relaxed Ozark weekend pace",
-  "deck": "Sunday, December 20 brings mild mid-50s December weather with plenty of sunshine — the perfect low-key day for first-time visitors to enjoy Branson's Ozark Mountain Christmas shows, festive lights, and lake views without summer crowds or heat.",
+  "hed": "Monday on the Lake: Mild Skies and Steady Action",
+  "deck": "Monday, December 21 brings pleasant mid-50s highs, light winds, and reliable fishing across Table Rock and Taneycomo — the perfect low-key day for first-time visitors to enjoy Branson's shows, lake views, and relaxed Ozark pace without summer crowds.",
   "pick": {
-    "title": "Branson Landing Christmas Lights & Fountain Show",
-    "when": "All day, best at dusk",
-    "where": "Branson Landing boardwalk",
-    "why": "Thousands of sparkling lights, the famous animated fountain synced to holiday music, festive shops, and waterfront views. Completely free and walkable from parking.",
-    "url": "https://www.bransonlanding.com/",
-    "source": "night-editor"
+    "title": "Hamners' Unbelievable Variety",
+    "when": "8:00 PM",
+    "where": "Hamner's Variety Theater",
+    "why": "Illusion and live stage craft — a sure crowd-pleaser.",
+    "url": "",
+    "source": "desk"
   },
   "buckets": [
     {
       "id": "matinee",
       "label": "Matinee",
       "blurb": "Before 4 PM",
-      "count": 3,
+      "count": 1,
       "shows": [
         {
-          "name": "Branson's Christmas Wonderland",
+          "name": "Pierce Arrow Ozark Mountain Christmas Spectacular",
           "time": "2:00 PM",
-          "venue": "King's Castle Theatre",
+          "venue": "Reza Live Theatre",
           "type": null,
           "url": "",
-          "chip": "music",
-          "icon": "🎭",
+          "chip": "comedy",
+          "icon": "😂",
           "ticketOk": false,
-          "desc": "A festive musical holiday stage production with singers, dancers, classic seasonal tunes, elaborate costumes, and high-kicking chorus line",
-          "price": "$50–$85"
-        },
-        {
-          "name": "Hamners' Unbelievable Variety",
-          "time": "2:00 PM",
-          "venue": "Hamner's Variety Theater",
-          "type": null,
-          "url": "",
-          "chip": "magic",
-          "icon": "🪄",
-          "ticketOk": false,
-          "desc": "High-energy variety show featuring incredible acts, comedy, and family-friendly entertainment",
-          "price": "$89"
-        },
-        {
-          "name": "Legends in Concert: A Merry Country Christmas",
-          "time": "3:00 PM",
-          "venue": "Pepsi Legends Theater",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Tribute show featuring country legends like Kenny Chesney, Johnny Cash, Elvis, and The Blues Brothers with holiday classics and toe-tapping tunes",
-          "price": "$47–$65"
+          "desc": "High-energy country, comedy, and holiday classics from the award-winning vocal group and band in a festive spectacular",
+          "price": "$40–$50"
         }
       ]
     },
@@ -61,10 +37,10 @@
       "id": "evening",
       "label": "Evening",
       "blurb": "7 PM and after",
-      "count": 3,
+      "count": 6,
       "shows": [
         {
-          "name": "Shanghai Circus / Amazing Acrobats of Shanghai",
+          "name": "Amazing Acrobats of Shanghai Circus",
           "time": "7:30 PM",
           "venue": "Mickey Gilley Grand Shanghai Theatre",
           "type": null,
@@ -72,37 +48,103 @@
           "chip": "thrill",
           "icon": "🤸",
           "ticketOk": false,
-          "desc": "Spectacular acrobatic performances and circus acts from talented international performers",
-          "price": "$45–$55"
+          "desc": "Spectacular acrobatic feats, circus arts, and thrilling performances in a high-energy Chinese circus style",
+          "price": "$45–$65"
         },
         {
-          "name": "Branson's Christmas Wonderland",
+          "name": "A Celtic Christmas",
           "time": "8:00 PM",
           "venue": "King's Castle Theatre",
           "type": null,
           "url": "",
           "chip": "music",
-          "icon": "🎭",
+          "icon": "🎶",
           "ticketOk": false,
-          "desc": "A festive musical holiday stage production with singers, dancers, classic seasonal tunes, elaborate costumes, and high-kicking chorus line",
-          "price": "$50–$85"
+          "desc": "Uplifting Celtic music, dance, and holiday favorites in an energetic seasonal production",
+          "price": "$38–$60"
         },
         {
-          "name": "Legends in Concert: A Merry Country Christmas",
+          "name": "Hamners' Unbelievable Variety",
           "time": "8:00 PM",
-          "venue": "Pepsi Legends Theater",
+          "venue": "Hamner's Variety Theater",
+          "type": null,
+          "url": "",
+          "chip": "magic",
+          "icon": "🪄",
+          "ticketOk": false,
+          "desc": "Fast-paced variety show featuring magic, comedy, music, and incredible acts for all ages",
+          "price": "$45–$65"
+        },
+        {
+          "name": "Lisa Daggs Christmas From My Heart",
+          "time": "8:00 PM",
+          "venue": "",
+          "type": null,
+          "url": "",
+          "chip": "music",
+          "icon": "🎭",
+          "ticketOk": false,
+          "desc": "Branson Meadows Event Center (Branson, MO)",
+          "price": ""
+        },
+        {
+          "name": "SIX",
+          "time": "8:00 PM",
+          "venue": "Pepsi Legends Theater (Branson, MO)",
           "type": null,
           "url": "",
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "Tribute show featuring country legends like Kenny Chesney, Johnny Cash, Elvis, and The Blues Brothers with holiday classics and toe-tapping tunes",
-          "price": "$47–$65"
+          "desc": "Dynamic pop vocal group delivering hits from the 60s through today with powerhouse harmonies",
+          "price": "$41–$60"
+        },
+        {
+          "name": "The Sons of Britches",
+          "time": "8:00 PM",
+          "venue": "Little Opry Theatre (Branson, MO)",
+          "type": null,
+          "url": "",
+          "chip": "comedy",
+          "icon": "😂",
+          "ticketOk": false,
+          "desc": "Hilarious and heartwarming country comedy with original songs and family-friendly entertainment",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": "anytime",
+      "label": "Time TBA",
+      "blurb": "Confirm box office",
+      "count": 1,
+      "shows": [
+        {
+          "name": "Branson Comedy Bash",
+          "time": "Check times",
+          "venue": "Playhouse Theatre at Shepherd of the Hills",
+          "type": null,
+          "url": "",
+          "chip": "comedy",
+          "icon": "😂",
+          "ticketOk": false,
+          "desc": "Non-stop laughter with top comedians in a fun, family-friendly dinner show format",
+          "price": "$50"
         }
       ]
     }
   ],
   "chips": [
+    {
+      "id": "comedy",
+      "label": "Comedy",
+      "count": 3
+    },
+    {
+      "id": "thrill",
+      "label": "Thrill",
+      "count": 1
+    },
     {
       "id": "music",
       "label": "Music",
@@ -116,41 +158,36 @@
     {
       "id": "classic",
       "label": "Classic",
-      "count": 2
-    },
-    {
-      "id": "thrill",
-      "label": "Thrill",
       "count": 1
     }
   ],
   "indoor": [
     {
-      "name": "Miracle of Christmas at Sight & Sound",
-      "detail": "Biblically accurate nativity with massive sets, live animals, and immersive staging.",
-      "url": "https://sight-sound.com"
+      "name": "The Grand Jubilee",
+      "detail": "High-energy variety show with live music and comedy. Great for all ages.",
+      "url": "https://www.thegrandjubliee.com/"
     },
     {
-      "name": "Branson's Christmas Wonderland",
-      "detail": "High-energy musical with singers, dancers, classic carols, and elaborate holiday production.",
-      "url": "https://bransonmoconcerts.com"
+      "name": "Clay Cooper Theatre",
+      "detail": "Award-winning family entertainment with tight harmonies and comedy.",
+      "url": "https://claycoopertheatre.com/"
     },
     {
-      "name": "Hughes Brothers Christmas",
-      "detail": "Family favorite with tight harmonies, choreography, and holiday favorites.",
-      "url": "https://hughesentertainmentinc.com"
+      "name": "Dolly Parton's Stampede",
+      "detail": "Dinner theater with horses, music, and a four-course meal in a heated arena.",
+      "url": "https://www.dpstampede.com/"
     }
   ],
   "free": [],
   "tomorrow": "Boards reshuffle overnight — open this tab tomorrow for a fresh pick and times.",
   "editor": {
     "stamp": "Tonight in Branson desk",
-    "checked": "2026-12-20",
-    "note": "Times and seats change — confirm at the box office before you drive. Sources: night editor, scout 2026-12-20.md, shows-data board. Scout prose on file."
+    "checked": "2026-12-21",
+    "note": "Times and seats change — confirm at the box office before you drive. Sources: night editor, scout 2026-12-21.md, shows-data board. Scout prose on file."
   },
   "counts": {
-    "shows": 6,
+    "shows": 8,
     "withTickets": 0
   },
-  "generated_at": "2026-12-20T09:46:36-06:00"
+  "generated_at": "2026-12-21T05:08:48-06:00"
 }
