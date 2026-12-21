@@ -19,7 +19,7 @@
     ]
   },
   "tomorrow": "Tomorrow we print a new level, a new play, and whether the dam spun overnight. Open it before you drive. The water will have moved.",
-  "weekGraf": "Table Rock held near 909.03 ft all week, a hair under full pool (915). Ramps are still in. Shallow coves feel a falling pool first.",
+  "weekGraf": "Table Rock held near 909.02 ft all week, a hair under full pool (915). Live USACE reading 13:00 CT: 909.02 ft, 22 cfs through the dam. Ramps are still in. Shallow coves feel a falling pool first.",
   "week": [
     {
       "date": "2026-12-15",
@@ -43,7 +43,7 @@
       "date": "2026-12-18",
       "label": "Fri",
       "level": "909.01",
-      "fresh": true
+      "fresh": false
     },
     {
       "date": "2026-12-19",
@@ -55,20 +55,20 @@
       "date": "2026-12-20",
       "label": "Sun",
       "level": "909.01",
-      "fresh": true
+      "fresh": false
     },
     {
       "date": "2026-12-21",
       "label": "Mon",
-      "level": "909.03",
+      "level": "909.02",
       "fresh": true
     }
   ],
   "tableRock": {
     "hed": "Table Rock Lake",
-    "dek": "909.03 ft \u00b7 bass \u00b7 walleye \u00b7 crappie",
+    "dek": "909.02 ft \u00b7 live USACE",
     "now": {
-      "level": "909.03 ft",
+      "level": "909.02 ft (USACE 13:00 CT)",
       "temp": "Verify at the ramp \u2014 scout does not invent dawn temps",
       "clarity": "Clear near the dam; arms can stain. Verify locally."
     },
@@ -83,7 +83,7 @@
     "now": {
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F below the dam). Verify at the bank.",
       "clarity": "Very clear",
-      "generation": "~300 cfs on the last printed reading. Not a live hourly. Call SWPA 866-494-1993 before you wad."
+      "generation": "~22 cfs at 13:00 CT (USACE live). Call SWPA 866-494-1993 before you wad."
     },
     "working": [
       "Pink Power Worms",
