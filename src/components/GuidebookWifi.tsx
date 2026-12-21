@@ -41,25 +41,28 @@ function revealFromJson(data: unknown): WifiReveal {
  * Loads Wi-Fi from /api/guidebook-wifi using the link the guest already opened.
  * No form. The password is never part of this module.
  */
-export function useGuidebookWifi(slug: string | null, available: boolean): WifiReveal {
+export function useGuidebookWifi(slug: string | null, available: boolean, gateReady = false): WifiReveal {
   const search = useSyncExternalStore(subscribe, () => window.location.search, () => SERVER_SEARCH);
   const [remote, setRemote] = useState<{ key: string; wifi: WifiReveal } | null>(null);
-  const key = `${slug ?? ""}|${available ? 1 : 0}|${search}`;
+  const key = `${slug ?? ""}|${available ? 1 : 0}|${gateReady ? 1 : 0}|${search}`;
 
   useEffect(() => {
     if (!slug || !available || search === SERVER_SEARCH) return;
     const ids = linkIds(search);
-    if (!ids.ok) return;
+    if (!ids.ok && !gateReady) return;
     const q = new URLSearchParams({ property: slug });
     if (ids.conf) q.set("conf", ids.conf);
     if (ids.name) q.set("name", ids.name);
     if (ids.token) q.set("t", ids.token);
+    // The gate cookie is scoped to /api/guidebook-gate, so an unlocked pilot stay
+    // asks that path. A link that already carries conf, name, or t uses the open route.
+    const path = ids.ok ? `/api/guidebook-wifi?${q}` : `/api/guidebook-gate/wifi?${q}`;
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 8000);
     let cancel = false;
     (async () => {
       try {
-        const r = await fetch(`/api/guidebook-wifi?${q}`, { cache: "no-store", signal: ctl.signal });
+        const r = await fetch(path, { cache: "no-store", credentials: "same-origin", signal: ctl.signal });
         if (cancel) return;
         if (!r.ok) {
           setRemote({ key, wifi: { kind: "unverified" } });
@@ -77,11 +80,11 @@ export function useGuidebookWifi(slug: string | null, available: boolean): WifiR
       ctl.abort();
       clearTimeout(timer);
     };
-  }, [slug, available, search, key]);
+  }, [slug, available, gateReady, search, key]);
 
   if (!slug || search === SERVER_SEARCH) return { kind: "loading" };
   if (!available) return { kind: "none" };
-  if (!linkIds(search).ok) return { kind: "unverified" };
+  if (!linkIds(search).ok && !gateReady) return { kind: "unverified" };
   return remote?.key === key ? remote.wifi : { kind: "loading" };
 }
 

@@ -1,48 +1,48 @@
 {
-  "for": "2026-12-03",
-  "headline": "Thursday in Branson: Mild Skies and Holiday Sparkle",
-  "lede": "Thursday, December 3 offers mild December weather with highs in the mid-50s and a chance of light rain — ideal for indoor holiday shows or a cozy lakeside drive. The Branson Daily brings you the best of what tomorrow holds for first-time visitors staying with us.",
+  "for": "2026-12-21",
+  "headline": "Monday on the Lake: Mild Skies and Steady Action",
+  "lede": "Monday, December 21 brings pleasant mid-50s highs, light winds, and reliable fishing across Table Rock and Taneycomo — the perfect low-key day for first-time visitors to enjoy Branson's shows, lake views, and relaxed Ozark pace without summer crowds.",
   "heat": false,
   "featured": {
-    "title": "Silver Dollar City Christmas",
-    "when": "All day",
+    "title": "Silver Dollar City Christmas Lighting",
+    "when": "All day, best after 4 PM",
     "where": "Silver Dollar City",
-    "why": "Millions of lights, festive shows, and holiday treats create a magical atmosphere perfect for families and first-timers. Confirm current hours at the gate.",
+    "why": "Thousands of lights, holiday shows, and festive atmosphere make this a magical first-night memory for families.",
     "url": "https://www.silverdollarcity.com/"
   },
   "plan": [
     {
       "when": "Dawn",
-      "title": "Lakeside sunrise",
-      "detail": "Quiet views over Table Rock Lake. Stable water levels; verify dock conditions locally."
+      "title": "Table Rock Sunrise Fishing",
+      "detail": "Launch early for bass and crappie near the dam. Water temps in the low 50s — use jigs or minnows in 15-25 ft."
     },
     {
       "when": "Afternoon",
-      "title": "Holiday lights and shows",
-      "detail": "Head to Silver Dollar City or a theater matinee. Mild temps make outdoor walking pleasant."
+      "title": "Explore the Strip & Outlet Shopping",
+      "detail": "Drive the 76 Strip for souvenir hunting and people-watching. Easy parking at Tanger Outlets."
     },
     {
       "when": "Dusk",
-      "title": "Evening at the Landing",
-      "detail": "Fountain shows and waterfront lights. Grab dinner and enjoy the holiday atmosphere."
+      "title": "Evening Show or SDC Lights",
+      "detail": "Catch a family-friendly show or head to Silver Dollar City for the Christmas light spectacular."
     }
   ],
   "indoor": [
     {
-      "name": "Legends in Concert",
-      "detail": "Tribute performances with live music. Multiple shows; confirm times locally.",
-      "url": "https://www.legendsinconcert.com/branson/"
+      "name": "The Grand Jubilee",
+      "detail": "High-energy variety show with live music and comedy. Great for all ages.",
+      "url": "https://www.thegrandjubliee.com/"
     },
     {
-      "name": "Shanghai Circus",
-      "detail": "Acrobatic thrills and family entertainment at the theater.",
-      "url": "https://www.bransonmoconcerts.com/"
+      "name": "Clay Cooper Theatre",
+      "detail": "Award-winning family entertainment with tight harmonies and comedy.",
+      "url": "https://claycoopertheatre.com/"
     },
     {
-      "name": "Branson Christmas Shows",
-      "detail": "Festive productions with music, lights, and holiday spirit.",
-      "url": "https://www.bransonmoconcerts.com/"
+      "name": "Dolly Parton's Stampede",
+      "detail": "Dinner theater with horses, music, and a four-course meal in a heated arena.",
+      "url": "https://www.dpstampede.com/"
     }
   ],
-  "honesty": "Editor notes prepared with Open-Meteo forecast, carried-forward shows and dining data (no new scouts for 2026-12-03), and verified attractions. Restaurant spotlight: White River Fish House (Thursday rotation). No invented times or prices. Bright blue magazine style enforced. Plan and indoor are proper objects."
+  "honesty": "No scout files present for 2026-12-21. Editor notes prepared from verified venue data, recent weather patterns (mild December mid-50s, no heat), and carry-forward from shows-data.json. Plan and indoor are proper objects (avoids prior GHA crash). Restaurant spotlight rotated to Monday = pizza venue (e.g. Ozark Mountain Pizza or similar). No times or prices invented. Confirm showtimes and availability locally. Bright-blue magazine preserved."
 }

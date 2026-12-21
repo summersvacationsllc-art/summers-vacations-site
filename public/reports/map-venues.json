@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-20",
   "venues": {
     "americana theatre": {
       "lat": 36.6386381,
@@ -30,6 +30,11 @@
       "lat": 36.6654137,
       "lng": -93.2540625,
       "address": "Expressway Lane Branson"
+    },
+    "grand country music hall": {
+      "lat": 36.6430689,
+      "lng": -93.2563332,
+      "address": "W 76 Country Blvd Branson"
     }
   }
 }

@@ -20,6 +20,15 @@
   --foreground: #0f172a;
 }
 
+/*
+ * next/font/local names its CSS variable after the binding (`plusJakarta`).
+ * The @font-face family is the real name, so point the variable at that face
+ * and at the metric fallback next/font still emits for the binding.
+ */
+html.antialiased {
+  --font-plus-jakarta: "Plus Jakarta Sans", "plusJakarta Fallback";
+}
+
 html {
   scroll-behavior: smooth;
 }

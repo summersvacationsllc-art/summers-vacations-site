@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-21",
   "conditions": {
     "tableRock": {
-      "level": "908.66 ft (USACE 06:00 CT)"
+      "level": "909.03 ft (USACE)"
     },
     "taneycomo": {
-      "generation": "~158 cfs at 06:00 CT (USACE live). Overnight ~20; afternoon peak ~158. Call SWPA 866-494-1993 before you wad.",
+      "generation": "~20 cfs at 09:00 CT (USACE live). Overnight ~20; afternoon peak ~20. Call SWPA 866-494-1993 before you wad.",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
   },
-  "biteOfDay": "Trout on Taneycomo stay active in the clear cold water, especially during generation when forage moves through the system. Recent local reports describe solid catches of 20-30 fish per trip on good days, with rainbows and quality browns both showing. On Table Rock, bass have moved deeper as water cools, holding on points, gravel transitions, and offshore structure in 20-40 ft.",
+  "biteOfDay": "Quality rainbows and browns respond well to natural presentations during the long low-flow stretches, stacking in current seams and behind structure once the turbines fire late in the day. Recent local reports show consistent catches when anglers match the water movement with clean drifts. On Table Rock, spotted bass, walleye, and crappie continue to hold on points and offshore brush in the upper-",
   "species": [
     {
       "name": "Bass",
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: On the lighter early flows on Taneycomo, target current seams and breaks with 1/16- to 1/8-oz micro jigs in natural colors (brown, black, olive, sculpin) or a zebra midge under an indicator. When generation increases, switch to heavier rigs and longer drifts through the deeper seams. Ch",
-  "source": "usace-always-on",
-  "last_verified": "2026-12-03T06:48:57-06:00"
+  "tip": "Insider tip: Use the long low-flow window this morning and early afternoon on Taneycomo. Drift or wade seams and current breaks with a 1/16- to 1/8-oz micro jig in brown, olive, black or sculpin colors, or hang a small zebra midge or scud under an indicator. Add weight and switch to heavier rigs onc",
+  "source": "scout",
+  "last_verified": "2026-12-21T05:08:48-06:00"
 }

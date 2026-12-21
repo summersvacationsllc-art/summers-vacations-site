@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import ReviewsStrip from "@/components/ReviewsStrip";
+import ChristmasSnowWeekSection from "@/components/ChristmasSnowWeekSection";
+import TravelProtectionCallout from "@/components/TravelProtectionCallout";
 import {
   Phone,
   Mail,
@@ -132,7 +134,7 @@ export default function Home() {
             Partner with us!
           </span>
           <a
-            href="/owners.html"
+            href="/owners"
             className="shrink-0 inline-flex items-center px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-extrabold tracking-wide uppercase no-underline text-white bg-[#d4a574] hover:bg-[#c99666] shadow-md"
           >
             List Your Property
@@ -155,6 +157,7 @@ export default function Home() {
           <nav className="hidden lg:flex items-center gap-1">
             {[
               { label: "Stays", href: "#stays" },
+              { label: "Branson West", href: "/branson-west-vacation-rentals" },
               { label: "Why Us", href: "#why-us" },
               { label: "Adventures", href: "#adventures" },
               { label: "Map", href: "/map" },
@@ -196,13 +199,14 @@ export default function Home() {
           <div className="lg:hidden bg-white border-t border-sky-100 px-4 py-4 space-y-1 shadow-lg">
             {[
               { label: "Stays", href: "#stays" },
+              { label: "Branson West", href: "/branson-west-vacation-rentals" },
               { label: "Why Us", href: "#why-us" },
               { label: "Adventures", href: "#adventures" },
               { label: "Map", href: "/map" },
               { label: "Photos", href: "#photos" },
               { label: "Reviews", href: "#reviews" },
               { label: "Contact", href: "#contact" },
-              { label: "List Your Property", href: "/owners.html" },
+              { label: "List Your Property", href: "/owners" },
             ].map((item) => (
               <a
                 key={item.href}
@@ -249,7 +253,7 @@ export default function Home() {
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-[1.08] tracking-tight">
                 Your family&apos;s best
                 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-300 to-teal-300">
+                <span className="text-white">
                   Branson adventure
                 </span>{" "}
                 starts here
@@ -261,7 +265,9 @@ export default function Home() {
                 minutes from your door.
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <div className="mt-8 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
+                {/* Book Your Stay + travel insurance button stacked as one column */}
+                <div className="flex flex-col items-stretch sm:items-center gap-3">
                 <a
                   href={BOOK_URL}
                   target="_blank"
@@ -271,6 +277,8 @@ export default function Home() {
                   Book Your Stay
                   <ArrowRight size={18} strokeWidth={2.5} />
                 </a>
+                <TravelProtectionCallout variant="dark" />
+                </div>
                 <a
                   href="#stays"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-bold text-white border-2 border-white/40 hover:bg-white/10 transition-colors no-underline backdrop-blur-sm"
@@ -340,6 +348,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ═══════════ CHRISTMAS IN THE SNOW (temporary, Dec 13–18) ═══════════ */}
+      <ChristmasSnowWeekSection />
+
       {/* ═══════════ PROPERTIES ═══════════ */}
       <section id="stays" className="py-20 sm:py-28 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
@@ -355,6 +366,21 @@ export default function Home() {
               {listings.length === 1 ? "home" : "homes"} — real photos of our
               real places. Pick the fit, we handle the rest.
             </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm font-semibold">
+              <Link
+                href="/branson-west-vacation-rentals"
+                className="text-[#0c4a6e] hover:text-[#0ea5e9] underline underline-offset-4"
+              >
+                Branson West / Notch Estates condos
+              </Link>
+              <span className="text-slate-300" aria-hidden="true">·</span>
+              <Link
+                href="/branson-vacation-home-sleeps-16"
+                className="text-[#0c4a6e] hover:text-[#0ea5e9] underline underline-offset-4"
+              >
+                Indian Point house (sleeps 16)
+              </Link>
+            </div>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -435,7 +461,7 @@ export default function Home() {
             })}
           </div>
 
-          <div className="text-center mt-12">
+          <div className="mt-12 flex flex-col items-center">
             <a
               href={BOOK_URL}
               target="_blank"
@@ -445,6 +471,7 @@ export default function Home() {
               Book Your Stay
               <ArrowRight size={18} strokeWidth={2.5} />
             </a>
+            <TravelProtectionCallout variant="home" className="mt-3" />
             <p className="mt-3 text-sm text-slate-500">
               Direct booking · Best rates · Instant peace of mind
             </p>
@@ -503,6 +530,7 @@ export default function Home() {
                 Reserve Your Dates
                 <ArrowRight size={16} />
               </a>
+              <TravelProtectionCallout variant="light-left" className="mt-4" />
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
@@ -511,23 +539,42 @@ export default function Home() {
                 GALLERY_PHOTOS[1],
                 GALLERY_PHOTOS[2],
                 GALLERY_PHOTOS[3],
-              ].map((photo, i) => (
-                <div
-                  key={photo.src}
-                  className={`rounded-2xl overflow-hidden shadow-md ${
-                    i % 2 === 1 ? "mt-6 sm:mt-10" : ""
-                  }`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    className="w-full aspect-[4/5] object-cover hover:scale-105 transition-transform duration-700"
-                    style={photo.pos ? { objectPosition: photo.pos } : undefined}
-                    loading="lazy"
-                  />
-                </div>
-              ))}
+              ].map((photo, i) =>
+                photo.fit === "contain" ? (
+                  // Whole photo shown (never cropped): same 4:5 tile, photo
+                  // fitted and centered with its own rounded corners.
+                  <div
+                    key={photo.src}
+                    className={`aspect-[4/5] flex items-center justify-center ${
+                      i % 2 === 1 ? "mt-6 sm:mt-10" : ""
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="block max-w-full max-h-full w-auto h-auto rounded-2xl shadow-md hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    key={photo.src}
+                    className={`rounded-2xl overflow-hidden shadow-md ${
+                      i % 2 === 1 ? "mt-6 sm:mt-10" : ""
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="w-full aspect-[4/5] object-cover hover:scale-105 transition-transform duration-700"
+                      style={photo.pos ? { objectPosition: photo.pos } : undefined}
+                      loading="lazy"
+                    />
+                  </div>
+                )
+              )}
             </div>
           </div>
         </div>
@@ -848,7 +895,9 @@ export default function Home() {
           {GALLERY_PHOTOS.map((photo, i) => (
             <div
               key={`${photo.src}-${i}`}
-              className={`overflow-hidden bg-sky-100 ${
+              className={`overflow-hidden ${
+                photo.fit === "contain" ? "bg-sky-50" : "bg-sky-100"
+              } ${
                 i === 0 || i === 5
                   ? "md:col-span-1 aspect-square"
                   : "aspect-square"
@@ -859,8 +908,14 @@ export default function Home() {
                 src={photo.src}
                 alt={photo.alt}
                 loading="lazy"
-                className="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
-                style={photo.pos ? { objectPosition: photo.pos } : undefined}
+                className={`w-full h-full ${
+                  photo.fit === "contain" ? "object-contain" : "object-cover"
+                } hover:scale-110 transition-transform duration-700`}
+                style={
+                  photo.fit !== "contain" && photo.pos
+                    ? { objectPosition: photo.pos }
+                    : undefined
+                }
               />
             </div>
           ))}
@@ -876,6 +931,7 @@ export default function Home() {
             Book Your Stay
             <ArrowRight size={18} strokeWidth={2.5} />
           </a>
+          <TravelProtectionCallout variant="home" className="mt-3" />
         </div>
       </section>
 
@@ -903,8 +959,8 @@ export default function Home() {
           <div className="absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/property-photos/penthouse/aaa-fall-deck.jpg"
-              alt="Penthouse deck ready for vacation"
+              src="/property-photos/penthouse/aaa-xmas-deck.jpg"
+              alt="Penthouse deck decorated for Christmas"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0c4a6e]/70 via-[#0c4a6e]/45 to-teal-700/30" />
@@ -926,6 +982,7 @@ export default function Home() {
               Book Your Stay
               <ArrowRight size={20} strokeWidth={2.5} />
             </a>
+            <TravelProtectionCallout variant="dark" className="mt-5" />
             <p className="mt-4 text-sm text-sky-200 [text-shadow:0_1px_3px_rgb(0_0_0/0.6)]">
               Questions? Call or text{" "}
               <a href={PHONE_HREF} className="font-bold text-white underline">
@@ -1083,6 +1140,12 @@ export default function Home() {
               >
                 Email
               </a>
+              <Link href="/branson-west-vacation-rentals" className="hover:text-amber-300 no-underline">
+                Branson West Condos
+              </Link>
+              <Link href="/branson-vacation-home-sleeps-16" className="hover:text-amber-300 no-underline">
+                Indian Point House
+              </Link>
               <Link href="/reports" className="hover:text-amber-300 no-underline">
                 Daily Reports
               </Link>
@@ -1095,7 +1158,7 @@ export default function Home() {
                 Book Your Stay
               </a>
               <a
-                href="/owners.html"
+                href="/owners"
                 className="hover:text-amber-300 no-underline"
               >
                 Would you like to list your property with us?

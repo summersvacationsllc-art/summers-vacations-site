@@ -148,16 +148,23 @@ test("mint selects only blank upcoming Rustic reservations and writes one token 
 
   const puts: { path: string; body: Record<string, unknown> }[] = [];
   const stored = new Map<string, string>();
+  const stay = (listingId: string, checkOut: string) => ({
+    listingId,
+    guestsCount: 2,
+    numberOfGuests: { numberOfAdults: 2 },
+    checkInDateLocalized: "2026-11-18",
+    checkOutDateLocalized: checkOut,
+  });
   const listBody = () => ({
     status: 200,
     body: {
-      count: 3,
       results: [
-        { _id: "aaaaaaaaaaaaaaaaaaaaaaaa", listingId: rustic, status: "confirmed", checkOutDateLocalized: "2026-11-20", customFields: stored.has("aaaaaaaaaaaaaaaaaaaaaaaa") ? [{ fieldId, value: stored.get("aaaaaaaaaaaaaaaaaaaaaaaa") }] : [] },
-        { _id: "bbbbbbbbbbbbbbbbbbbbbbbb", listingId: rustic, status: "confirmed", checkOutDateLocalized: "2026-11-22", customFields: [{ fieldId, value: "keep" }] },
-        { _id: "ffffffffffffffffffffffff", listingId: rustic, status: "reserved", checkOutDateLocalized: "2026-11-22", customFields: [] },
-        { _id: "eeeeeeeeeeeeeeeeeeeeeeee", listingId: other, status: "confirmed", checkOutDateLocalized: "2026-11-22", customFields: [] },
+        { reservationId: "aaaaaaaaaaaaaaaaaaaaaaaa", status: "confirmed", checkInDateLocalized: "2026-11-18", checkOutDateLocalized: "2026-11-20", stay: [stay(rustic, "2026-11-20")], customFields: stored.has("aaaaaaaaaaaaaaaaaaaaaaaa") ? [{ fieldId, value: stored.get("aaaaaaaaaaaaaaaaaaaaaaaa") }] : [] },
+        { reservationId: "bbbbbbbbbbbbbbbbbbbbbbbb", confirmationCode: "GY-keep", status: "confirmed", checkInDateLocalized: "2026-11-18", checkOutDateLocalized: "2026-11-22", stay: [stay(rustic, "2026-11-22")], customFields: [{ fieldId, value: "keep" }] },
+        { reservationId: "ffffffffffffffffffffffff", status: "reserved", checkInDateLocalized: "2026-11-18", checkOutDateLocalized: "2026-11-22", stay: [stay(rustic, "2026-11-22")], customFields: [] },
+        { reservationId: "eeeeeeeeeeeeeeeeeeeeeeee", status: "confirmed", checkInDateLocalized: "2026-11-18", checkOutDateLocalized: "2026-11-22", stay: [stay(other, "2026-11-22")], customFields: [] },
       ],
+      pagination: { skip: 0, limit: 100, hasMore: false },
     },
   });
   const client: GuestyMintClient = {
