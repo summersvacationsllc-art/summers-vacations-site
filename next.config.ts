@@ -8,7 +8,23 @@ const nextConfig: NextConfig = {
     const doubleCondoBooking =
       "https://notchcondos.guestybookings.com/properties/68eeb561cce11f00119cac37" +
       "?utm_source=short_link&utm_medium=print&utm_campaign=double_condo";
+    // branson-condo.com is a legacy condo domain. After it is attached to this
+    // Vercel project, send every path to the vacation homepage.
+    // statusCode 301 (not permanent: true) so clients get HTTP 301, not 308.
+    // Host values are regexes; dots are escaped so they match literally.
+    const condoHostRedirects = [
+      "branson-condo\\.com",
+      "www\\.branson-condo\\.com",
+    ].flatMap((host) =>
+      ["/", "/:path*"].map((source) => ({
+        source,
+        has: [{ type: "host" as const, value: host }],
+        destination: "https://mybransonvacation.com/",
+        statusCode: 301 as const,
+      })),
+    );
     return [
+      ...condoHostRedirects,
       ...["/doublecondo", "/DoubleCondo", "/double-condo", "/book/double-condo"].map(
         (source) => ({ source, destination: doubleCondoBooking, permanent: false }),
       ),
