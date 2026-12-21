@@ -944,7 +944,9 @@ export const guidebooks: Record<string, PropertyGuidebook> = {
       coffeeMaker: { type: "" },
       hvac: { type: "" },
       tv: { type: "", streaming: [] },
-      washer: {},
+      washer: {
+        instructions: "Washer and dryer are in the unit.",
+      },
       dishwasher: "The condo has a full kitchen with a dishwasher.",
     },
 
