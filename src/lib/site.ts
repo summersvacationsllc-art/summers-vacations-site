@@ -235,7 +235,7 @@ export const GALLERY_PHOTOS: { src: string; alt: string; pos?: string; fit?: "co
   { src: "/property-photos/penthouse/aaa-xmas-coffee.jpg", alt: "Penthouse coffee bar decorated for Christmas", fit: "contain" },
   { src: "/property-photos/penthouse/aaa-xmas-living.jpg", alt: "Penthouse living room decorated for Christmas", fit: "contain" },
   // Rustic Ozark
-  { src: "/property-photos/rustic-ozark-retreat/aaa-fall-porch.jpg", alt: "Rustic porch dressed for fall" },
+  { src: "/property-photos/rustic-ozark-retreat/aaa-xmas-porch.jpg", alt: "Rustic Ozark Retreat front entry decorated for Christmas", fit: "contain" },
   { src: "/property-photos/rustic-ozark-retreat/aaa-fall-deck.jpg", alt: "Covered deck with fall garland" },
   { src: "/property-photos/rustic-ozark-retreat/aaa-xmas-living.jpg", alt: "Rustic Ozark Retreat living room decorated for Christmas", fit: "contain" },
   // Woodland
