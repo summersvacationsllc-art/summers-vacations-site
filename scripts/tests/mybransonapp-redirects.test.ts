@@ -163,6 +163,14 @@ async function waitForServer(port: number, child: ChildProcess): Promise<void> {
   throw new Error("Timed out waiting for next start");
 }
 
+function normalizeLocation(location: string | undefined): string | undefined {
+  if (!location) return location;
+  // Next.js emits a trailing slash when the destination is the site origin.
+  return location === "https://mybransonvacation.com/"
+    ? "https://mybransonvacation.com"
+    : location;
+}
+
 async function assertLiveRedirects(
   port: number,
   hosts: readonly string[],
@@ -173,7 +181,17 @@ async function assertLiveRedirects(
     for (const pathname of paths) {
       const result = await request(port, host, pathname);
       assert.equal(result.status, 301, `${host}${pathname} status`);
-      assert.equal(result.location, destination, `${host}${pathname} location`);
+      assert.equal(
+        normalizeLocation(result.location),
+        destination,
+        `${host}${pathname} location`,
+      );
+      assert.match(result.location ?? "", /^https:\/\/mybransonvacation\.com\/?/);
+      assert.equal(
+        (result.location ?? "").startsWith("http://"),
+        false,
+        `${host}${pathname} must not hop through http`,
+      );
     }
   }
 }
@@ -212,17 +230,25 @@ test(
       for (const host of SITE_HOSTS) {
         const home = await request(port, host, "/");
         assert.notEqual(home.status, 301, `${host}/ should not 301`);
-        assert.notEqual(home.location, APP_DESTINATION, `${host}/ location`);
-        assert.notEqual(home.location, CONDO_DESTINATION, `${host}/ location`);
+        assert.notEqual(
+          normalizeLocation(home.location),
+          APP_DESTINATION,
+          `${host}/ location`,
+        );
+        assert.notEqual(
+          normalizeLocation(home.location),
+          CONDO_DESTINATION,
+          `${host}/ location`,
+        );
 
         const map = await request(port, host, "/map");
         assert.notEqual(
-          map.location,
+          normalizeLocation(map.location),
           APP_DESTINATION,
           `${host}/map should stay on the vacation site`,
         );
         assert.notEqual(
-          map.location,
+          normalizeLocation(map.location),
           CONDO_DESTINATION,
           `${host}/map should stay on the vacation site`,
         );
