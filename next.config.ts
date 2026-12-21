@@ -8,7 +8,24 @@ const nextConfig: NextConfig = {
     const doubleCondoBooking =
       "https://notchcondos.guestybookings.com/properties/68eeb561cce11f00119cac37" +
       "?utm_source=short_link&utm_medium=print&utm_campaign=double_condo";
+    // Printed magnets still use mybransonapp.com. After that host is attached
+    // to this Vercel project, send every path to the Branson landing page.
+    // statusCode 301 (not permanent: true) so clients get HTTP 301, not 308.
+    // Host values are regexes; dots are escaped so they match literally.
+    const mybransonAppDestination = "https://mybransonvacation.com/branson";
+    const mybransonAppHostRedirects = [
+      "mybransonapp\\.com",
+      "www\\.mybransonapp\\.com",
+    ].flatMap((host) =>
+      ["/", "/:path*"].map((source) => ({
+        source,
+        has: [{ type: "host" as const, value: host }],
+        destination: mybransonAppDestination,
+        statusCode: 301 as const,
+      })),
+    );
     return [
+      ...mybransonAppHostRedirects,
       ...["/doublecondo", "/DoubleCondo", "/double-condo", "/book/double-condo"].map(
         (source) => ({ source, destination: doubleCondoBooking, permanent: false }),
       ),
