@@ -8,9 +8,15 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import nextConfig from "../../next.config";
 
-const DESTINATION = "https://mybransonvacation.com/branson";
+const APP_DESTINATION = "https://mybransonvacation.com/branson";
+const CONDO_DESTINATION = "https://mybransonvacation.com";
 const APP_HOSTS = ["mybransonapp.com", "www.mybransonapp.com"] as const;
 const APP_HOST_PATTERNS = ["mybransonapp\\.com", "www\\.mybransonapp\\.com"] as const;
+const CONDO_HOSTS = ["branson-condo.com", "www.branson-condo.com"] as const;
+const CONDO_HOST_PATTERNS = [
+  "branson-condo\\.com",
+  "www\\.branson-condo\\.com",
+] as const;
 const SITE_HOSTS = [
   "mybransonvacation.com",
   "www.mybransonvacation.com",
@@ -36,26 +42,44 @@ function hostValue(rule: RedirectRule): string | undefined {
   return rule.has?.find((item) => item.type === "host")?.value;
 }
 
-test("mybransonapp hosts permanently 301 every path to the https Branson page", async () => {
-  const redirects = await loadRedirects();
-  const hostRules = redirects.filter((rule) => hostValue(rule));
-
-  assert.equal(hostRules.length, APP_HOST_PATTERNS.length * 2);
-
-  for (const host of APP_HOST_PATTERNS) {
-    const rules = hostRules.filter((rule) => hostValue(rule) === host);
+function assertHostRules(
+  redirects: RedirectRule[],
+  hosts: readonly string[],
+  destination: string,
+) {
+  for (const host of hosts) {
+    const rules = redirects.filter((rule) => hostValue(rule) === host);
     assert.deepEqual(
       rules.map((rule) => rule.source).sort(),
       ["/", "/:path*"],
       host,
     );
     for (const rule of rules) {
-      assert.equal(rule.destination, DESTINATION, `${host} ${rule.source}`);
+      assert.equal(rule.destination, destination, `${host} ${rule.source}`);
       assert.equal(rule.statusCode, 301, `${host} ${rule.source}`);
       assert.equal(rule.permanent, undefined, `${host} ${rule.source}`);
       assert.match(rule.destination, /^https:\/\//);
     }
   }
+}
+
+test("mybransonapp hosts permanently 301 every path to the https Branson page", async () => {
+  const redirects = await loadRedirects();
+  assertHostRules(redirects, APP_HOST_PATTERNS, APP_DESTINATION);
+});
+
+test("branson-condo hosts permanently 301 every path to the https vacation home", async () => {
+  const redirects = await loadRedirects();
+  assertHostRules(redirects, CONDO_HOST_PATTERNS, CONDO_DESTINATION);
+});
+
+test("legacy host rules cover both print domains and no other hosts", async () => {
+  const redirects = await loadRedirects();
+  const hostRules = redirects.filter((rule) => hostValue(rule));
+  assert.equal(
+    hostRules.length,
+    (APP_HOST_PATTERNS.length + CONDO_HOST_PATTERNS.length) * 2,
+  );
 });
 
 test("primary vacation hosts and preview-style hosts have no host redirect rules", async () => {
@@ -139,8 +163,23 @@ async function waitForServer(port: number, child: ChildProcess): Promise<void> {
   throw new Error("Timed out waiting for next start");
 }
 
+async function assertLiveRedirects(
+  port: number,
+  hosts: readonly string[],
+  paths: readonly string[],
+  destination: string,
+) {
+  for (const host of hosts) {
+    for (const pathname of paths) {
+      const result = await request(port, host, pathname);
+      assert.equal(result.status, 301, `${host}${pathname} status`);
+      assert.equal(result.location, destination, `${host}${pathname} location`);
+    }
+  }
+}
+
 test(
-  "live server 301s mybransonapp hosts and leaves mybransonvacation.com alone",
+  "live server 301s legacy hosts and leaves mybransonvacation.com alone",
   { skip: !existsSync(path.join(ROOT, ".next", "BUILD_ID")) },
   async () => {
     const port = await freePort();
@@ -157,27 +196,34 @@ test(
     try {
       await waitForServer(port, child);
 
-      for (const host of APP_HOSTS) {
-        for (const pathname of ["/", "/branson", "/map", "/anything"]) {
-          const result = await request(port, host, pathname);
-          assert.equal(result.status, 301, `${host}${pathname} status`);
-          assert.equal(
-            result.location,
-            DESTINATION,
-            `${host}${pathname} location`,
-          );
-        }
-      }
+      await assertLiveRedirects(
+        port,
+        APP_HOSTS,
+        ["/", "/branson", "/map", "/anything"],
+        APP_DESTINATION,
+      );
+      await assertLiveRedirects(
+        port,
+        CONDO_HOSTS,
+        ["/", "/anything", "/condo/1"],
+        CONDO_DESTINATION,
+      );
 
       for (const host of SITE_HOSTS) {
         const home = await request(port, host, "/");
         assert.notEqual(home.status, 301, `${host}/ should not 301`);
-        assert.notEqual(home.location, DESTINATION, `${host}/ location`);
+        assert.notEqual(home.location, APP_DESTINATION, `${host}/ location`);
+        assert.notEqual(home.location, CONDO_DESTINATION, `${host}/ location`);
 
         const map = await request(port, host, "/map");
         assert.notEqual(
           map.location,
-          DESTINATION,
+          APP_DESTINATION,
+          `${host}/map should stay on the vacation site`,
+        );
+        assert.notEqual(
+          map.location,
+          CONDO_DESTINATION,
           `${host}/map should stay on the vacation site`,
         );
       }
