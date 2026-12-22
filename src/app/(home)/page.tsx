@@ -260,7 +260,7 @@ export default function Home() {
               </h1>
 
               <p className="mt-5 text-lg sm:text-xl text-sky-100/90 max-w-xl leading-relaxed">
-                Clean condos, a local host who actually cares, and everything
+                Clean condos, Branson property owners who actually care, and everything
                 Branson has to offer — lakes, coasters, shows, and memories —
                 minutes from your door.
               </p>
@@ -289,7 +289,7 @@ export default function Home() {
 
               <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-sky-100/80">
                 {[
-                  "Local family host",
+                  "Branson property owners",
                   "Spotless & stocked",
                   "Pools · Lake · Playground",
                   "Near Silver Dollar City",
@@ -313,7 +313,7 @@ export default function Home() {
               {
                 icon: Heart,
                 title: "We take care of you",
-                desc: "Real local host, real responses",
+                desc: "Real Branson property owners, real responses",
               },
               {
                 icon: Shield,
@@ -488,7 +488,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
               <span className="inline-block text-xs font-extrabold tracking-widest uppercase text-teal-600 mb-3">
-                Local host energy
+                Branson property owners
               </span>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0c4a6e] leading-tight">
                 Not a faceless rental.
@@ -865,12 +865,6 @@ export default function Home() {
               className="text-sm font-bold text-[#0c4a6e] hover:text-[#0ea5e9] no-underline"
             >
               📰 Daily Branson Report — fishing, shows & events →
-            </Link>
-            <Link
-              href="/fall-guide"
-              className="text-sm font-bold text-[#0c4a6e] hover:text-[#0ea5e9] no-underline"
-            >
-              🍂 Branson Fall Guide — pumpkins, mazes & fall color →
             </Link>
           </div>
         </div>

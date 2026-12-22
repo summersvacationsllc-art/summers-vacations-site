@@ -436,9 +436,6 @@ export default function BransonWestVacationRentalsPage() {
               <Link href="/map" className="text-[#0c4a6e] hover:text-[#0ea5e9]">
                 Interactive Map →
               </Link>
-              <Link href="/fall-guide" className="text-[#0c4a6e] hover:text-[#0ea5e9]">
-                Fall Guide →
-              </Link>
             </div>
           </div>
 
@@ -606,9 +603,6 @@ export default function BransonWestVacationRentalsPage() {
             </Link>
             <Link href="/map" className="px-4 py-2 rounded-full bg-sky-50 text-[#0c4a6e] hover:bg-sky-100 no-underline">
               Interactive Branson Map
-            </Link>
-            <Link href="/fall-guide" className="px-4 py-2 rounded-full bg-sky-50 text-[#0c4a6e] hover:bg-sky-100 no-underline">
-              Branson Fall Guide
             </Link>
             <a
               href="https://mybransonapp.com"

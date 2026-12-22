@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
       ...["/doublecondo", "/DoubleCondo", "/double-condo", "/book/double-condo"].map(
         (source) => ({ source, destination: doubleCondoBooking, permanent: false }),
       ),
+      // Outdated seasonal Fall Guide retired: permanent move (308) to the Branson West page.
+      {
+        source: "/fall-guide",
+        destination: "/branson-west-vacation-rentals",
+        permanent: true,
+      },
       // Short link for the Silver Dollar Suite direct booking page.
       ...["/suite", "/book/silver-dollar-suite"].map((source) => ({
         source,

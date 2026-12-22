@@ -42,12 +42,12 @@ test("sitemap paths are the public marketing pages only", () => {
   assert.equal(paths.includes("/property/scotts-unit"), false);
   assert.equal(paths.includes("/property/remodeled-condo"), false);
   assert.equal(paths.includes("/property/silver-dollar-hideaway"), true);
+  assert.equal(paths.includes("/fall-guide"), false);
   for (const page of [
     "/branson-west-vacation-rentals",
     "/branson-vacation-home-sleeps-16",
     "/branson",
     "/map",
-    "/fall-guide",
     "/owners",
   ]) {
     assert.equal(paths.includes(page), true, page);

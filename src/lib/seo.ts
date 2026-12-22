@@ -24,7 +24,6 @@ const MARKETING_PATHS = [
   "/branson-vacation-home-sleeps-16",
   "/branson",
   "/map",
-  "/fall-guide",
   "/owners",
 ] as const;
 
