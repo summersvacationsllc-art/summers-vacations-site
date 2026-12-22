@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "venues": {
     "americana theatre": {
       "lat": 36.6386381,
@@ -34,6 +34,11 @@
     "grand country music hall": {
       "lat": 36.6430689,
       "lng": -93.2563332,
+      "address": "W 76 Country Blvd Branson"
+    },
+    "dolly parton s stampede": {
+      "lat": 36.6428134,
+      "lng": -93.2465619,
       "address": "W 76 Country Blvd Branson"
     }
   }
