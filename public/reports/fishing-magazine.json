@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "kicker": "Hooked on Branson",
   "brand": "The daily read",
   "hed": "The Water Is Falling",
-  "deck": "Table Rock this morning: 909.03 ft. Taneycomo still eats on a pink worm if the generators give you a window.",
+  "deck": "Table Rock this morning: 909.01 ft. Taneycomo still eats on a pink worm if the generators give you a window.",
   "play": {
-    "title": "Vertical or go trout.",
-    "body": "A jigging spoon on Table Rock is a specialist's game in January. Taneycomo will treat a first-timer better."
+    "title": "Warm the hands, not the water.",
+    "body": "Fish the warmest part of the afternoon on the lake. Fish first light on the trout water. Different climates."
   },
   "season": {
     "name": "Winter trout",
@@ -19,14 +19,8 @@
     ]
   },
   "tomorrow": "Tomorrow we print a new level, a new play, and whether the dam spun overnight. Open it before you drive. The water will have moved.",
-  "weekGraf": "Table Rock held near 909.02 ft all week, a hair under full pool (915). Live USACE reading 13:00 CT: 909.02 ft, 22 cfs through the dam. Ramps are still in. Shallow coves feel a falling pool first.",
+  "weekGraf": "Table Rock held near 909.01 ft all week, a hair under full pool (915). Ramps are still in. Shallow coves feel a falling pool first.",
   "week": [
-    {
-      "date": "2026-12-15",
-      "label": "Tue",
-      "level": "909.07",
-      "fresh": true
-    },
     {
       "date": "2026-12-16",
       "label": "Wed",
@@ -43,7 +37,7 @@
       "date": "2026-12-18",
       "label": "Fri",
       "level": "909.01",
-      "fresh": false
+      "fresh": true
     },
     {
       "date": "2026-12-19",
@@ -55,26 +49,32 @@
       "date": "2026-12-20",
       "label": "Sun",
       "level": "909.01",
-      "fresh": false
+      "fresh": true
     },
     {
       "date": "2026-12-21",
       "label": "Mon",
-      "level": "909.02",
+      "level": "909.03",
+      "fresh": true
+    },
+    {
+      "date": "2026-12-22",
+      "label": "Tue",
+      "level": "909.01",
       "fresh": true
     }
   ],
   "tableRock": {
     "hed": "Table Rock Lake",
-    "dek": "909.02 ft \u00b7 live USACE",
+    "dek": "909.01 ft \u00b7 bass \u00b7 walleye \u00b7 crappie",
     "now": {
-      "level": "909.02 ft (USACE 13:00 CT)",
+      "level": "909.01 ft",
       "temp": "Verify at the ramp \u2014 scout does not invent dawn temps",
       "clarity": "Clear near the dam; arms can stain. Verify locally."
     },
     "body": [
-      "At just under 909 ft the lake continues its gradual winter drawdown, exposing additional shoreline and structure in the upper arms and coves. Boat ramps in shallower areas require extra caution. Clarity remains very good with surface water now in the upper 40s to low 50s.",
-      "Bass hold tightly to long points, gravel flats that drop into 20\u201340 ft, and offshore brush piles. Jigs, drop-shot rigs, and subtle live-bait presentations are producing as fish fatten ahead of deeper winter. Early mornings can still yield limited topwater or moving-bait action before the sun gets high. Walleye and crappie continue to relate to deeper brush and points in the 20\u201330 ft range."
+      "At just under 909 ft the lake continues its gradual winter drawdown, exposing additional shoreline in upper arms and coves. Boat ramps in shallower areas require extra caution. Clarity remains very good with surface water in the upper 40s to low 50s.",
+      "Bass hold tightly to long points, gravel flats dropping into 20\u201340 ft, and offshore brush piles. Jigs, drop-shot rigs and subtle live-bait presentations produce as fish fatten for deeper winter. Early mornings may still see limited topwater or moving-bait action before the sun climbs. Walleye and crappie continue relating to deeper brush and points in the 20\u201330 ft range."
     ]
   },
   "taneycomo": {
@@ -83,7 +83,7 @@
     "now": {
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F below the dam). Verify at the bank.",
       "clarity": "Very clear",
-      "generation": "~22 cfs at 13:00 CT (USACE live). Call SWPA 866-494-1993 before you wad."
+      "generation": "~300 cfs on the last printed reading. Not a live hourly. Call SWPA 866-494-1993 before you wad."
     },
     "working": [
       "Pink Power Worms",
@@ -94,13 +94,13 @@
       "PowerBait"
     ],
     "body": [
-      "This cold tailwater remains highly productive through the winter thanks to consistent releases from the bottom of Table Rock Dam and regular stocking. Generation is the primary tactic book: lighter flows open excellent wading opportunities and light-line drifting with indicators in seams and current breaks. Stronger generation calls for added weight, longer drifts, and working the edges of current behind docks, points, and structure.",
-      "From Table Rock Dam down to Fall Creek it is artificial lures and flies only \u2014 no soft plastics and no scented or natural baits. Rainbows between 12\u201320 inches must be released (slot limit). Save pink worms, PowerBait or other scented/natural options strictly for water below Fall Creek. Brown trout numbers remain strong with many quality fish. Call 866-494-1993 for the latest SWPA generation schedule before heading out, and always stay well outside the closed zone below the dam."
+      "This cold tailwater stays highly productive through winter thanks to consistent bottom releases from Table Rock and regular stocking. Generation is the primary tactic book: lighter flows open excellent wading and light-line drifting with indicators in seams and current breaks. Stronger generation calls for added weight, longer drifts and working edges of current behind docks, points and structure.",
+      "From Table Rock Dam down to Fall Creek it is artificial lures and flies only \u2014 no soft plastics and no scented or natural baits. Rainbows between 12\u201320 inches must be released (slot limit). Save pink worms, PowerBait or other scented/natural options strictly for water below Fall Creek. Brown trout numbers remain strong. Call 866-494-1993 for the latest SWPA generation schedule before heading out, and always stay well outside the closed zone below the dam."
     ]
   },
   "editor": {
     "stamp": "Hooked on Branson",
-    "checked": "2026-12-21",
+    "checked": "2026-12-22",
     "note": "Two-lake daily rebuilt from the morning fishing scout plus the prior week of files. We print a level only when the scout had one. Carry-forward mornings are labeled. No invented bite ratings. Call 866-494-1993 before wading Taneycomo."
   }
 }

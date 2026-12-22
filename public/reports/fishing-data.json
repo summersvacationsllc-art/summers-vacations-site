@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "conditions": {
     "tableRock": {
-      "level": "909.02 ft (USACE 13:00 CT)"
+      "level": "909.01 ft (USACE)"
     },
     "taneycomo": {
-      "generation": "~22 cfs at 13:00 CT (USACE live). Overnight ~20; afternoon peak ~22. Call SWPA 866-494-1993 before you wad.",
+      "generation": "~300 cfs (scout) \u2014 verify via SWPA 866-494-1993",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
   },
-  "biteOfDay": "Quality rainbows and browns respond well to natural presentations during the long low-flow stretches, stacking in current seams and behind structure once the turbines fire late in the day. Recent local reports show consistent catches when anglers match the water movement with clean drifts. On Table Rock, spotted bass, walleye, and crappie continue to hold on points and offshore brush in the upper-",
+  "biteOfDay": "Quality rainbows and browns on Taneycomo respond to natural micro presentations during low water, stacking in seams and behind structure when the current picks up. On Table Rock, spotted bass, walleye and crappie hold tight to deeper brush and points in the upper 40s to low 50s surface temperatures. Recent local reports show consistent catches when presentations match the conditions.",
   "species": [
     {
       "name": "Bass",
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: Use the long low-flow window this morning and early afternoon on Taneycomo. Drift or wade seams and current breaks with a 1/16- to 1/8-oz micro jig in brown, olive, black or sculpin colors, or hang a small zebra midge or scud under an indicator. Add weight and switch to heavier rigs onc",
-  "source": "usace-always-on",
-  "last_verified": "2026-12-21T13:54:40-06:00"
+  "tip": "Insider tip: Take advantage of the long low-flow window this morning on Taneycomo. Drift or wade seams and current breaks with a 1/16- to 1/8-oz micro jig in brown, olive, black or sculpin, or hang a small zebra midge or scud under an indicator. Switch to heavier rigs and weight once generation begi",
+  "source": "scout",
+  "last_verified": "2026-12-22T05:00:48-06:00"
 }
