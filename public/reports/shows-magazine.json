@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
-  "hed": "Tuesday on the Lake: Mild Skies Turn Stormy",
-  "deck": "Tuesday, December 22 brings mild mid-60s temperatures with increasing clouds and a strong chance of showers and thunderstorms by evening — the perfect day for first-time visitors to enjoy indoor shows, the Landing Farmers Market, and relaxed lake views before the cold front arrives.",
+  "hed": "Midweek on the 76",
+  "deck": "Branson keeps a strong holiday lineup on this last full day before Christmas Eve, with festive productions, a Celtic celebration, circus thrills, variety acts, and family-friendly comedy and biblical theater drawing crowds.",
   "pick": {
-    "title": "The Haygoods",
-    "when": "7:30 PM",
-    "where": "Clay Cooper Theatre",
-    "why": "Easy multi-age pick.",
+    "title": "Hamners' Unbelievable Variety",
+    "when": "8:00 PM",
+    "where": "Hamner's Variety Theater",
+    "why": "Illusion and live stage craft — a sure crowd-pleaser.",
     "url": "",
     "source": "desk"
   },
@@ -17,20 +17,8 @@
       "id": "matinee",
       "label": "Matinee",
       "blurb": "Before 4 PM",
-      "count": 4,
+      "count": 2,
       "shows": [
-        {
-          "name": "Branson's Christmas Wonderland",
-          "time": "10:00 AM",
-          "venue": "King's Castle Theatre",
-          "type": null,
-          "url": "",
-          "chip": "music",
-          "icon": "🎭",
-          "ticketOk": false,
-          "desc": "Large-scale holiday musical revue with singers, dancers, festive costumes, and classic Christmas songs in an elaborate production",
-          "price": ""
-        },
         {
           "name": "Miracle of Christmas",
           "time": "11:30 AM",
@@ -40,32 +28,20 @@
           "chip": "music",
           "icon": "🎭",
           "ticketOk": false,
-          "desc": "Biblically-based live stage production bringing the Christmas story to life with spectacular sets, live animals, and inspiring music",
-          "price": "$45–$65"
+          "desc": "Spectacular live retelling of the Nativity story with massive sets, live animals, and immersive holiday sensory elements",
+          "price": "$59–$79"
         },
         {
-          "name": "Branson's Christmas Wonderland",
+          "name": "A Celtic Christmas",
           "time": "2:00 PM",
           "venue": "King's Castle Theatre",
           "type": null,
           "url": "",
           "chip": "music",
-          "icon": "🎭",
+          "icon": "🎶",
           "ticketOk": false,
-          "desc": "Large-scale holiday musical revue with singers, dancers, festive costumes, and classic Christmas songs in an elaborate production",
-          "price": ""
-        },
-        {
-          "name": "SIX",
-          "time": "3:00 PM",
-          "venue": "Pepsi Legends Theater (Branson, MO)",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Modern pop musical reimagining the lives of Henry VIII's six wives through a high-energy concert-style performance",
-          "price": "$41"
+          "desc": "Joyful Celtic holiday music and dance featuring traditional Irish and Scottish songs in a festive atmosphere",
+          "price": "$38–$76"
         }
       ]
     },
@@ -76,16 +52,16 @@
       "count": 1,
       "shows": [
         {
-          "name": "An Old Trail Christmas Chuckwagon Show",
+          "name": "Branson Comedy Bash",
           "time": "5:00 PM",
-          "venue": "The Shepherd of the Hills",
+          "venue": "Playhouse Theatre at Shepherd of the Hills",
           "type": null,
           "url": "",
-          "chip": "dinner",
-          "icon": "🍽️",
+          "chip": "comedy",
+          "icon": "😂",
           "ticketOk": false,
-          "desc": "Authentic chuckwagon dinner with cowboy-style entertainment and a holiday twist on traditional trail food and music",
-          "price": ""
+          "desc": "Fast-paced dinner show blending stand-up comedy, sketch humor, magic, and musical bits with a meal included",
+          "price": "$50–$135"
         }
       ]
     },
@@ -93,31 +69,31 @@
       "id": "evening",
       "label": "Evening",
       "blurb": "7 PM and after",
-      "count": 3,
+      "count": 4,
       "shows": [
         {
-          "name": "The Haygoods",
+          "name": "Amazing Acrobats of Shanghai / Shanghai Circus",
           "time": "7:30 PM",
-          "venue": "Clay Cooper Theatre",
+          "venue": "Mickey Gilley Grand Shanghai Theatre",
           "type": null,
           "url": "",
-          "chip": "family",
-          "icon": "👨‍👩‍👧",
+          "chip": "thrill",
+          "icon": "🤸",
           "ticketOk": false,
-          "desc": "High-energy family band delivering a festive Christmas show full of tight harmonies, instrumentals, and holiday favorites",
-          "price": "$63–$100"
+          "desc": "High-energy Chinese acrobatics, balancing acts, and circus performances in a grand theatrical setting",
+          "price": "$45–$86"
         },
         {
-          "name": "WhoDunnit Hoedown / Branson's Whodunnit Hoedown Murder Mystery Dinner Show",
-          "time": "7:30 PM",
-          "venue": "The Shepherd of the Hills",
+          "name": "Branson's Christmas Wonderland",
+          "time": "8:00 PM",
+          "venue": "King's Castle Theatre",
           "type": null,
           "url": "",
-          "chip": "dinner",
-          "icon": "🍽️",
+          "chip": "music",
+          "icon": "🎭",
           "ticketOk": false,
-          "desc": "Interactive murder mystery dinner show with comedy, audience participation, and a festive \"Hoedown\" theme",
-          "price": ""
+          "desc": "Large-scale holiday revue with singers, dancers, elaborate costumes, festive scenery, and a high-kicking chorus line celebrating Christmas classics",
+          "price": "$50–$82"
         },
         {
           "name": "Hamners' Unbelievable Variety",
@@ -128,27 +104,19 @@
           "chip": "magic",
           "icon": "🪄",
           "ticketOk": false,
-          "desc": "Fast-paced variety show showcasing magic, comedy, juggling, and incredible acts in a fun, family-oriented format",
-          "price": "$45–$65"
-        }
-      ]
-    },
-    {
-      "id": "anytime",
-      "label": "Time TBA",
-      "blurb": "Confirm box office",
-      "count": 1,
-      "shows": [
+          "desc": "Fast-paced family variety show featuring comedy, illusions, juggling, and surprising acts",
+          "price": "$45–$89"
+        },
         {
-          "name": "Dolly Parton's Stampede",
-          "time": "Check times",
-          "venue": "Dolly Parton's Stampede",
+          "name": "The SIX Show",
+          "time": "8:00 PM",
+          "venue": "Pepsi Legends Theater (Branson, MO)",
           "type": null,
           "url": "",
-          "chip": "dinner",
-          "icon": "🍽️",
+          "chip": "classic",
+          "icon": "🎸",
           "ticketOk": false,
-          "desc": "Dinner theater experience featuring horse riding stunts, a holiday feast, and a special Christmas show with ice skating, magic, and a live Nativity",
+          "desc": "High-energy pop vocal group performing hits in a dynamic theatrical production",
           "price": ""
         }
       ]
@@ -161,53 +129,37 @@
       "count": 3
     },
     {
-      "id": "classic",
-      "label": "Classic",
+      "id": "comedy",
+      "label": "Comedy",
       "count": 1
     },
     {
-      "id": "dinner",
-      "label": "Dinner",
-      "count": 3
-    },
-    {
-      "id": "family",
-      "label": "Family",
+      "id": "thrill",
+      "label": "Thrill",
       "count": 1
     },
     {
       "id": "magic",
       "label": "Magic",
       "count": 1
-    }
-  ],
-  "indoor": [
-    {
-      "name": "Pierce Arrow Ozark Mountain Christmas Spectacular",
-      "detail": "High-energy country, comedy, and holiday classics. Matinee at 2:00 PM.",
-      "url": "https://www.piercearrow.com/"
     },
     {
-      "name": "A Celtic Christmas",
-      "detail": "Uplifting Celtic music, dance, and seasonal favorites. Evening show at 8:00 PM.",
-      "url": "https://www.bransoncelticchristmas.com/"
-    },
-    {
-      "name": "Amazing Acrobats of Shanghai",
-      "detail": "Thrilling circus arts and acrobatic feats in a festive atmosphere.",
-      "url": "https://www.bransonshows.com/"
+      "id": "classic",
+      "label": "Classic",
+      "count": 1
     }
   ],
+  "indoor": [],
   "free": [],
   "tomorrow": "Boards reshuffle overnight — open this tab tomorrow for a fresh pick and times.",
   "editor": {
     "stamp": "Tonight in Branson desk",
-    "checked": "2026-12-22",
-    "note": "Times and seats change — confirm at the box office before you drive. Sources: night editor, scout 2026-12-22.md, shows-data board. Scout prose on file."
+    "checked": "2026-12-23",
+    "note": "Times and seats change — confirm at the box office before you drive. Sources: scout 2026-12-23.md, shows-data board. Scout prose on file."
   },
   "counts": {
-    "shows": 9,
+    "shows": 7,
     "withTickets": 0
   },
-  "generated_at": "2026-12-22T11:38:42-06:00"
+  "generated_at": "2026-12-23T06:01:24-06:00"
 }
