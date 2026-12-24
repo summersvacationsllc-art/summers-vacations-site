@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "generated_at": "2026-12-24T17:24:27+00:00",
-  "checkedAt": "2026-12-24T11:24:27-06:00",
+  "generated_at": "2026-12-24T18:45:05+00:00",
+  "checkedAt": "2026-12-24T12:45:05-06:00",
   "todayCT": "2026-12-24",
-  "lastSyncAt": "2026-12-24T17:24:23+00:00",
+  "lastSyncAt": "2026-12-24T18:45:03+00:00",
   "syncDataDate": "2026-12-24",
   "liveDataDate": "2026-12-24",
   "liveSource": "github",
@@ -26,5 +26,5 @@
   },
   "errors": [],
   "notes": [],
-  "context": "guest-daily-sync run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/51633873008"
+  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/51646412811 late=0 rebuild=success"
 }
