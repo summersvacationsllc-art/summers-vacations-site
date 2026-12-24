@@ -1,48 +1,48 @@
 {
-  "for": "2026-12-22",
-  "headline": "Tuesday on the Lake: Mild Skies Turn Stormy",
-  "lede": "Tuesday, December 22 brings mild mid-60s temperatures with increasing clouds and a strong chance of showers and thunderstorms by evening — the perfect day for first-time visitors to enjoy indoor shows, the Landing Farmers Market, and relaxed lake views before the cold front arrives.",
+  "for": "2026-12-24",
+  "headline": "Thursday at the Lake: Cool Skies and Indoor Favorites",
+  "lede": "Thursday, December 24 brings cool mid-50s temperatures with mostly cloudy skies and a chance of light showers — the perfect day for first-time visitors to enjoy indoor holiday shows, relaxed dining, and cozy lake views as Christmas Eve unfolds.",
   "heat": false,
   "featured": {
-    "title": "Landing Farmers Market",
-    "when": "2:30–6:30 PM",
-    "where": "Branson Landing south lot by Bass Pro",
-    "why": "Fresh local produce, artisan goods, and holiday vibes — a low-key Tuesday tradition that first-timers love for souvenirs and snacks.",
-    "url": "https://www.bransonlanding.com/"
+    "title": "Christmas Eve Shows",
+    "when": "Matinee & Evening",
+    "where": "Multiple theaters across Branson",
+    "why": "Holiday-themed productions create magical memories for families on Christmas Eve. Indoor seating is ideal for the cool forecast.",
+    "url": "https://www.bransonshows.com/"
   },
   "plan": [
     {
       "when": "Dawn",
-      "title": "Table Rock Morning Bite",
-      "detail": "Early walleye and crappie near the dam in low-50s water. Jigs or minnows in 15-25 ft. Verify conditions locally."
+      "title": "Quiet Morning on Table Rock",
+      "detail": "Low boat traffic and cool water temperatures. Trout and walleye active near deeper structure. Verify conditions locally."
     },
     {
       "when": "Afternoon",
-      "title": "Farmers Market & Landing Stroll",
-      "detail": "Shop the Tuesday market then walk the promenade. Great people-watching and holiday lights as dusk falls."
+      "title": "Holiday Shopping & Dining",
+      "detail": "Explore the Landing or Tanger Outlets then warm up with a meal at a local favorite. Many venues offer special Christmas Eve hours."
     },
     {
       "when": "Dusk",
-      "title": "Indoor Show or Celtic Christmas",
-      "detail": "Head to a theater for a high-energy holiday production. Confirm exact showtimes at the box office."
+      "title": "Evening Show & Lights",
+      "detail": "Catch a Christmas-themed performance followed by festive lights at the Landing or Silver Dollar City area. Confirm exact showtimes at the box office."
     }
   ],
   "indoor": [
     {
-      "name": "Pierce Arrow Ozark Mountain Christmas Spectacular",
-      "detail": "High-energy country, comedy, and holiday classics. Matinee at 2:00 PM.",
+      "name": "Pierce Arrow Theater",
+      "detail": "Ozark Mountain Christmas Spectacular with high-energy country, comedy, and holiday classics. Multiple shows available.",
       "url": "https://www.piercearrow.com/"
     },
     {
       "name": "A Celtic Christmas",
-      "detail": "Uplifting Celtic music, dance, and seasonal favorites. Evening show at 8:00 PM.",
+      "detail": "Uplifting Celtic music, dance, and seasonal favorites. A Branson holiday tradition.",
       "url": "https://www.bransoncelticchristmas.com/"
     },
     {
-      "name": "Amazing Acrobats of Shanghai",
-      "detail": "Thrilling circus arts and acrobatic feats in a festive atmosphere.",
-      "url": "https://www.bransonshows.com/"
+      "name": "Sight & Sound Theatre",
+      "detail": "Special Christmas productions in the large-scale biblical theater experience.",
+      "url": "https://www.sight-sound.com/branson"
     }
   ],
-  "honesty": "No scout files present for 2026-12-22 (tomorrow scouts missing). Weather pulled from multiple verified forecasts (mid-60s high, evening showers possible). Featured is Tuesday-only Landing Farmers Market per strict rule. Restaurant spotlight rotated to Tuesday = Farmhouse Restaurant. All show data carried forward from shows-data.json dated 2026-12-21 with \"confirm box office\" note. Plan and indoor are proper objects. No invented times, prices, or guest names. Bright-blue theme enforced."
+  "honesty": "No scout files present for 2026-12-24 (tomorrow scouts missing). Weather pulled from verified forecast (mid-50s, cloudy, light precip chance). No heat. Featured is Christmas Eve appropriate (no Tuesday market). Restaurant spotlight for Thursday = White River. All show data and dining carried forward from existing JSONs with \"confirm box office\" and \"verify locally\" notes. Plan and indoor are proper objects (dicts). No invented times, prices, guest names, or ops data. Bright-blue theme enforced via CSS fragment. Honest carry-forward for all dynamic sections."
 }
