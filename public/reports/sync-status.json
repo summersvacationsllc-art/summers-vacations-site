@@ -1,17 +1,16 @@
 {
   "ok": true,
-  "generated_at": "2026-12-24T23:59:24+00:00",
-  "checkedAt": "2026-12-24T17:59:24-06:00",
-  "todayCT": "2026-12-24",
-  "lastSyncAt": "2026-12-24T23:59:22+00:00",
-  "syncDataDate": "2026-12-24",
-  "liveDataDate": "2026-12-24",
+  "generated_at": "2026-12-25T17:19:56+00:00",
+  "checkedAt": "2026-12-25T11:19:56-06:00",
+  "todayCT": "2026-12-25",
+  "lastSyncAt": "2026-12-25T17:19:52+00:00",
+  "syncDataDate": "2026-12-25",
+  "liveDataDate": "2026-12-25",
   "liveSource": "github",
   "expectedInHouse": [
     "Indian Point 2026-12-24 \u2192 2026-12-27",
     "Klein's condo 2026-12-24 \u2192 2026-12-26",
-    "Rustic Ozark 2026-12-23 \u2192 2026-12-27",
-    "Silver Dollar Hideaway 2026-12-20 \u2192 2026-12-25"
+    "Rustic Ozark 2026-12-23 \u2192 2026-12-27"
   ],
   "kioskUnits": {
     "the-penthouse": null,
@@ -19,12 +18,12 @@
     "double-condo": null,
     "branson-family-haven": "Indian Point",
     "woodland-retreat": null,
-    "scotts-unit": "Silver Dollar Hideaway",
+    "scotts-unit": null,
     "silver-dollar-adventure-escape": "Klein's condo",
     "silver-dollar-suite": null,
     "the-whistle-stop": null
   },
   "errors": [],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/51690276306 late=0 rebuild=success"
+  "context": "guest-daily-sync run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/51820874094"
 }
