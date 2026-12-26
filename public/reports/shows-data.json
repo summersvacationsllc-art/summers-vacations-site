@@ -7,15 +7,15 @@
       "venue": "Mickey Gilley Grand Shanghai Theatre",
       "venueAddress": "3455 W 76 Country Blvd",
       "desc": "Spectacular full-scale production featuring authentic Chinese acrobatics, dance, comedy, magic, aerial feats, and colorful costumes",
-      "price": "$45–$95",
-      "ticketNote": "Tickets from ~$45–$95",
+      "price": "$45\u2013$95",
+      "ticketNote": "Tickets from ~$45\u2013$95",
       "sources": "americanarenas.com, discoverbranson.com, bransonshows.com (verified Saturday, December 26, 2026)",
       "lat": 36.64161,
       "lng": -93.28505,
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "thrill",
-      "icon": "🤸",
+      "icon": "\ud83e\udd38",
       "for": "thrill",
       "ticketOk": false
     },
@@ -25,15 +25,17 @@
       "venue": "Reza Live Theatre",
       "venueAddress": "645 Historic Hwy 165",
       "desc": "Jaw-dropping large-scale magic and illusions combined with comedy, interactive moments, and high-production values suitable for all ages",
-      "price": "$40–$55",
-      "ticketNote": "Tickets from ~$40–$55",
+      "price": "$40\u2013$55",
+      "ticketNote": "Tickets from ~$40\u2013$55",
       "sources": "bransonshowtickets.com, getbransontickets.com (verified Saturday, December 26, 2026)",
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "magic",
-      "icon": "🪄",
+      "icon": "\ud83e\ude84",
       "for": "magic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.63218,
+      "lng": -93.28011
     },
     {
       "name": "Aaron Wayne",
@@ -47,9 +49,11 @@
       "sortMinutes": 1020,
       "bucket": "late_afternoon",
       "chip": "magic",
-      "icon": "🪄",
+      "icon": "\ud83e\ude84",
       "for": "magic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6386381,
+      "lng": -93.2735125
     },
     {
       "name": "The Haygoods Christmas Show",
@@ -57,15 +61,17 @@
       "venue": "Clay Cooper Theatre",
       "venueAddress": "3216 W 76 Country Blvd",
       "desc": "High-energy family performance by six siblings delivering tight harmonies, Christmas songs, multi-instrumental virtuosity, and dazzling production effects",
-      "price": "$45–$65",
-      "ticketNote": "Tickets from ~$45–$65",
+      "price": "$45\u2013$65",
+      "ticketNote": "Tickets from ~$45\u2013$65",
       "sources": "thehaygoods.com, discoverbranson.com (verified Saturday, December 26, 2026)",
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "family",
-      "icon": "👨‍👩‍👧",
+      "icon": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
       "for": "family",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.63733,
+      "lng": -93.27964
     },
     {
       "name": "Legends in Concert: A Merry Country Christmas",
@@ -73,15 +79,17 @@
       "venue": "Pepsi Legends Theater",
       "venueAddress": "2201 Roark Valley Rd",
       "desc": "Tribute artists performing country favorites and Christmas classics in an immersive holiday concert experience",
-      "price": "$40–$60",
-      "ticketNote": "Tickets from ~$40–$60",
+      "price": "$40\u2013$60",
+      "ticketNote": "Tickets from ~$40\u2013$60",
       "sources": "westgateevents.com (verified Saturday, December 26, 2026)",
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64151,
+      "lng": -93.24753
     },
     {
       "name": "Branson's Christmas Wonderland",
@@ -96,9 +104,11 @@
       "sortMinutes": null,
       "bucket": "anytime",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64044,
+      "lng": -93.26808
     },
     {
       "name": "Dolly Parton's Stampede",
@@ -113,18 +123,20 @@
       "sortMinutes": null,
       "bucket": "anytime",
       "chip": "dinner",
-      "icon": "🍽️",
+      "icon": "\ud83c\udf7d\ufe0f",
       "for": "dinner",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6428134,
+      "lng": -93.2465619
     }
   ],
   "freeEvents": [],
   "magazineBuilt": "2026-12-26",
-  "last_verified": "2026-12-26T05:52:43-06:00",
+  "last_verified": "2026-12-26T10:36:07-06:00",
   "status": "fresh",
   "scoutDate": "2026-12-26",
   "scoutFile": "2026-12-26.md",
   "source": "scout",
   "listHash": "f6c52a7bb333",
-  "generated_at": "2026-12-26T05:52:43-06:00"
+  "generated_at": "2026-12-26T10:36:07-06:00"
 }
