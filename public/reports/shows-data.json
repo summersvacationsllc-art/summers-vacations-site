@@ -13,9 +13,11 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64044,
+      "lng": -93.26808
     },
     {
       "name": "Hamners' Unbelievable Variety",
@@ -29,9 +31,11 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "magic",
-      "icon": "🪄",
+      "icon": "\ud83e\ude84",
       "for": "magic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6539477,
+      "lng": -93.2795662
     },
     {
       "name": "Legends In Concert",
@@ -45,9 +49,11 @@
       "sortMinutes": 900,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64151,
+      "lng": -93.24753
     },
     {
       "name": "Anne Wilson",
@@ -61,9 +67,11 @@
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6654137,
+      "lng": -93.2540625
     },
     {
       "name": "Clay Cooper's Country Express Show",
@@ -71,15 +79,17 @@
       "venue": "Clay Cooper Theatre",
       "venueAddress": "3216 W 76 Country Blvd",
       "desc": "High-energy country music performance with talented cast delivering hits and classics",
-      "price": "$45–$65",
-      "ticketNote": "Tickets from ~$45–$65",
+      "price": "$45\u2013$65",
+      "ticketNote": "Tickets from ~$45\u2013$65",
       "sources": "bransonmoconcerts.com, getbransontickets.com, concerts50.com, concertfix.com, americanarenas.com (verified Sunday, December 27, 2026)",
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.63733,
+      "lng": -93.27964
     },
     {
       "name": "Shanghai Circus / Amazing Acrobats of Shanghai",
@@ -87,15 +97,15 @@
       "venue": "Mickey Gilley Grand Shanghai Theatre",
       "venueAddress": "3455 W 76 Country Blvd",
       "desc": "Spectacular circus and acrobatic performance with thrilling acts and artistry",
-      "price": "$45–$65",
-      "ticketNote": "Tickets from ~$45–$65",
+      "price": "$45\u2013$65",
+      "ticketNote": "Tickets from ~$45\u2013$65",
       "sources": "discoverbranson.com, americanarenas.com, ticketron.com (verified Sunday, December 27, 2026)",
       "lat": 36.64161,
       "lng": -93.28505,
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "thrill",
-      "icon": "🤸",
+      "icon": "\ud83e\udd38",
       "for": "thrill",
       "ticketOk": false
     },
@@ -111,9 +121,11 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6386381,
+      "lng": -93.2735125
     },
     {
       "name": "Branson's Christmas Wonderland",
@@ -127,9 +139,11 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64044,
+      "lng": -93.26808
     },
     {
       "name": "Legends In Concert",
@@ -143,9 +157,11 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64151,
+      "lng": -93.24753
     },
     {
       "name": "Reza: Edge of Illusion",
@@ -153,24 +169,26 @@
       "venue": "Reza Live Theatre",
       "venueAddress": "645 State Hwy 165",
       "desc": "Jaw-dropping magic and illusion show with grand-scale tricks, interactive segments, and high-production values",
-      "price": "$40–$60",
-      "ticketNote": "Tickets from ~$40–$60",
+      "price": "$40\u2013$60",
+      "ticketNote": "Tickets from ~$40\u2013$60",
       "sources": "getbransontickets.com, bransonshows.com, bransonshowticketsdirect.com (verified Sunday, December 27, 2026)",
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "magic",
-      "icon": "🪄",
+      "icon": "\ud83e\ude84",
       "for": "magic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.63218,
+      "lng": -93.28011
     }
   ],
   "freeEvents": [],
   "magazineBuilt": "2026-12-27",
-  "last_verified": "2026-12-27T05:12:47-06:00",
+  "last_verified": "2026-12-27T11:03:54-06:00",
   "status": "fresh",
   "scoutDate": "2026-12-27",
   "scoutFile": "2026-12-27.md",
   "source": "scout",
   "listHash": "31d6929ab014",
-  "generated_at": "2026-12-27T05:12:47-06:00"
+  "generated_at": "2026-12-27T11:03:54-06:00"
 }

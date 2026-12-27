@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-26",
-  "generated_at": "2026-12-26T23:28:45+00:00",
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T17:03:55+00:00",
   "headline": {
-    "check_ins": 5,
-    "check_outs": 1,
+    "check_ins": 3,
+    "check_outs": 3,
     "turnovers": 0,
     "same_day_turnovers": 0,
     "in_house_units": 7,
@@ -11,31 +11,19 @@
   },
   "check_ins": [
     {
-      "property": "Klein's condo",
-      "guests": 14,
+      "property": "Indian Point",
+      "guests": 9,
       "platform": "airbnb2",
       "time": "4:00 PM"
     },
     {
-      "property": "Penthouse",
-      "guests": 3,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Silver Dollar Hideaway",
-      "guests": 6,
+      "property": "Rustic Ozark",
+      "guests": 5,
       "platform": "airbnb2",
       "time": "4:00 PM"
     },
     {
       "property": "WhistleStop",
-      "guests": 2,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Woodland Retreat",
       "guests": 5,
       "platform": "airbnb2",
       "time": "4:00 PM"
@@ -43,30 +31,26 @@
   ],
   "check_outs": [
     {
-      "property": "Klein's condo",
-      "guests": 14,
+      "property": "Rustic Ozark",
+      "guests": 3,
+      "platform": "airbnb2",
+      "time": "10:00 AM"
+    },
+    {
+      "property": "Indian Point",
+      "guests": 7,
+      "platform": "airbnb2",
+      "time": "10:00 AM"
+    },
+    {
+      "property": "WhistleStop",
+      "guests": 2,
       "platform": "airbnb2",
       "time": "10:00 AM"
     }
   ],
   "turnovers": [],
   "in_house": [
-    {
-      "property": "Rustic Ozark",
-      "guests": 3,
-      "platform": "airbnb2",
-      "check_in": "2026-12-23",
-      "check_out": "2026-12-27",
-      "nights": 4
-    },
-    {
-      "property": "Indian Point",
-      "guests": 7,
-      "platform": "airbnb2",
-      "check_in": "2026-12-24",
-      "check_out": "2026-12-27",
-      "nights": 3
-    },
     {
       "property": "Klein's condo",
       "guests": 14,
@@ -92,20 +76,36 @@
       "nights": 3
     },
     {
-      "property": "WhistleStop",
-      "guests": 2,
-      "platform": "airbnb2",
-      "check_in": "2026-12-26",
-      "check_out": "2026-12-27",
-      "nights": 1
-    },
-    {
       "property": "Woodland Retreat",
       "guests": 5,
       "platform": "airbnb2",
       "check_in": "2026-12-26",
       "check_out": "2026-12-29",
       "nights": 3
+    },
+    {
+      "property": "Indian Point",
+      "guests": 9,
+      "platform": "airbnb2",
+      "check_in": "2026-12-27",
+      "check_out": "2026-12-31",
+      "nights": 4
+    },
+    {
+      "property": "Rustic Ozark",
+      "guests": 5,
+      "platform": "airbnb2",
+      "check_in": "2026-12-27",
+      "check_out": "2026-12-28",
+      "nights": 1
+    },
+    {
+      "property": "WhistleStop",
+      "guests": 5,
+      "platform": "airbnb2",
+      "check_in": "2026-12-27",
+      "check_out": "2026-12-29",
+      "nights": 2
     }
   ],
   "sync_notes": {
