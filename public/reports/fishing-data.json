@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "conditions": {
     "tableRock": {
-      "level": "908.70 ft (USACE 10:00 CT)"
+      "level": "908.69 ft (USACE)"
     },
     "taneycomo": {
-      "generation": "~23 cfs at 10:00 CT (USACE live). Overnight ~20; afternoon peak ~23. Call SWPA 866-494-1993 before you wad.",
+      "generation": "~100 MW / ~6500 cfs (USACE) \u2014 verify via SWPA 866-494-1993",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
   },
-  "biteOfDay": "Quality rainbows and improving brown trout numbers respond well to subtle presentations in the cold water. Fish stack in seams and behind structure when generation kicks in. On Table Rock, bass and walleye hold to deeper winter lies around points and brush in the upper 40s surface temperatures. Recent local reports show consistent catches when timing matches the water movement.",
+  "biteOfDay": "Quality rainbows and healthy numbers of brown trout respond to subtle natural presentations in the cold, clear tailwater. Fish hold in seams and behind structure during low water and move with the current when generation begins. On Table Rock, bass and walleye continue their winter patterns around deeper points and brush in the upper-40s surface temperatures. Local reports from early December cont",
   "species": [
     {
       "name": "Bass",
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: Hit the long low-flow window early this morning on Taneycomo. Drift or wade seams and current breaks with a 1/16- to 1/8-oz micro jig in brown, olive, black or sculpin colors, or hang a small zebra midge or scud under an indicator. Switch to heavier rigs once the 7 AM generation starts.",
-  "source": "usace-always-on",
-  "last_verified": "2026-12-26T10:36:07-06:00"
+  "tip": "Insider tip: Take advantage of the early low-flow window this morning on Taneycomo before the 7 AM generation push. Drift or wade seams and current breaks with a 1/16- to 1/8-oz micro jig in brown, olive, black or sculpin colors, or hang a small zebra midge or scud under an indicator. Switch to heav",
+  "source": "scout",
+  "last_verified": "2026-12-27T05:12:47-06:00"
 }
