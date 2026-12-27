@@ -1,19 +1,19 @@
 {
   "ok": true,
-  "generated_at": "2026-12-26T23:28:46+00:00",
-  "checkedAt": "2026-12-26T17:28:46-06:00",
-  "todayCT": "2026-12-26",
-  "lastSyncAt": "2026-12-26T23:28:45+00:00",
-  "syncDataDate": "2026-12-26",
-  "liveDataDate": "2026-12-26",
+  "generated_at": "2026-12-27T17:03:59+00:00",
+  "checkedAt": "2026-12-27T11:03:59-06:00",
+  "todayCT": "2026-12-27",
+  "lastSyncAt": "2026-12-27T17:03:55+00:00",
+  "syncDataDate": "2026-12-27",
+  "liveDataDate": "2026-12-27",
   "liveSource": "github",
   "expectedInHouse": [
-    "Indian Point 2026-12-24 \u2192 2026-12-27",
+    "Indian Point 2026-12-27 \u2192 2026-12-31",
     "Klein's condo 2026-12-26 \u2192 2026-12-29",
     "Penthouse 2026-12-26 \u2192 2026-12-28",
-    "Rustic Ozark 2026-12-23 \u2192 2026-12-27",
+    "Rustic Ozark 2026-12-27 \u2192 2026-12-28",
     "Silver Dollar Hideaway 2026-12-26 \u2192 2026-12-29",
-    "WhistleStop 2026-12-26 \u2192 2026-12-27",
+    "WhistleStop 2026-12-27 \u2192 2026-12-29",
     "Woodland Retreat 2026-12-26 \u2192 2026-12-29"
   ],
   "kioskUnits": {
@@ -29,5 +29,5 @@
   },
   "errors": [],
   "notes": [],
-  "context": "guest-sync-monitor run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/52024945477 late=0 rebuild=success"
+  "context": "guest-daily-sync run https://github.com/summersvacationsllc-art/summers-vacations-site/actions/runs/52142031256"
 }
