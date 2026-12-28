@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
-  "hed": "Sunday show day",
-  "deck": "Today's lineup features a strong mix of holiday productions, country music, magic, tribute shows, and a special Christian concert, with multiple performances across the afternoon and evening.",
+  "hed": "Monday matinees, then the Strip lights up",
+  "deck": "Today's lineup features a strong mix of holiday-themed productions and variety entertainment, with multiple performances of the acclaimed *Miracle of Christmas* and several evening options ranging from circus acrobatics to magic, Elvis tribute, Celtic music, and comedy dinner shows. Many theaters are running special Christmas programming this week.",
   "pick": {
-    "title": "Clay Cooper's Country Express Show",
+    "title": "Dean Z: The Ultimate Elvis",
     "when": "7:30 PM",
-    "where": "Clay Cooper Theatre",
+    "where": "Clay Cooper Theatre (Branson, MO)",
     "why": "Core Branson mainstage energy.",
     "url": "",
     "source": "desk"
@@ -17,43 +17,51 @@
       "id": "matinee",
       "label": "Matinee",
       "blurb": "Before 4 PM",
-      "count": 3,
+      "count": 2,
       "shows": [
         {
-          "name": "Branson's Christmas Wonderland",
-          "time": "2:00 PM",
-          "venue": "King's Castle Theatre",
-          "type": null,
-          "url": "",
-          "chip": "music",
-          "icon": "🎭",
-          "ticketOk": false,
-          "desc": "Festive musical holiday stage production with singers, dancers, classic seasonal tunes, elaborate costumes and high-kicking chorus line",
-          "price": ""
-        },
-        {
-          "name": "Hamners' Unbelievable Variety",
-          "time": "2:00 PM",
-          "venue": "Hamner's Variety Theater",
-          "type": null,
-          "url": "",
-          "chip": "magic",
-          "icon": "🪄",
-          "ticketOk": false,
-          "desc": "High-energy variety show featuring a mix of comedy, music, and incredible acts",
-          "price": "$89"
-        },
-        {
-          "name": "Legends In Concert",
+          "name": "Legends in Concert",
           "time": "3:00 PM",
-          "venue": "Pepsi Legends Theater",
+          "venue": "Pepsi Legends Theater (Branson, MO)",
           "type": null,
           "url": "",
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "Live tribute show featuring impersonations of legendary artists with a holiday twist",
+          "desc": "Tribute show featuring live performances by impersonators of music legends",
           "price": ""
+        },
+        {
+          "name": "Miracle of Christmas",
+          "time": "3:30 PM",
+          "venue": "Sight & Sound Theatre",
+          "type": null,
+          "url": "",
+          "chip": "music",
+          "icon": "🎭",
+          "ticketOk": false,
+          "desc": "Spectacular live retelling of the Christmas story with massive sets, live animals, and immersive sensory elements",
+          "price": "$59–$79"
+        }
+      ]
+    },
+    {
+      "id": "late_afternoon",
+      "label": "Late afternoon",
+      "blurb": "4–7 PM",
+      "count": 1,
+      "shows": [
+        {
+          "name": "Branson Comedy Bash",
+          "time": "5:00 PM",
+          "venue": "Playhouse Theatre at Shepherd of the Hills",
+          "type": null,
+          "url": "",
+          "chip": "comedy",
+          "icon": "😂",
+          "ticketOk": false,
+          "desc": "Family-friendly dinner show blending stand-up, sketch comedy, magic, and musical moments",
+          "price": "$50–$135"
         }
       ]
     },
@@ -64,28 +72,28 @@
       "count": 7,
       "shows": [
         {
-          "name": "Anne Wilson",
+          "name": "Dean Z: The Ultimate Elvis",
           "time": "7:30 PM",
-          "venue": "The Mansion Theatre",
-          "type": null,
-          "url": "",
-          "chip": "music",
-          "icon": "🎭",
-          "ticketOk": false,
-          "desc": "Contemporary Christian music concert by the rising star known for powerful vocals and heartfelt storytelling",
-          "price": ""
-        },
-        {
-          "name": "Clay Cooper's Country Express Show",
-          "time": "7:30 PM",
-          "venue": "Clay Cooper Theatre",
+          "venue": "Clay Cooper Theatre (Branson, MO)",
           "type": null,
           "url": "",
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "High-energy country music performance with talented cast delivering hits and classics",
-          "price": "$45–$65"
+          "desc": "High-energy tribute performance capturing the music and style of Elvis Presley, with holiday flair",
+          "price": "$65"
+        },
+        {
+          "name": "Miracle of Christmas",
+          "time": "7:30 PM",
+          "venue": "Sight & Sound Theatre",
+          "type": null,
+          "url": "",
+          "chip": "music",
+          "icon": "🎭",
+          "ticketOk": false,
+          "desc": "Spectacular live retelling of the Christmas story with massive sets, live animals, and immersive sensory elements",
+          "price": "$59–$79"
         },
         {
           "name": "Shanghai Circus / Amazing Acrobats of Shanghai",
@@ -96,80 +104,85 @@
           "chip": "thrill",
           "icon": "🤸",
           "ticketOk": false,
-          "desc": "Spectacular circus and acrobatic performance with thrilling acts and artistry",
-          "price": "$45–$65"
+          "desc": "Thrilling acrobatic and circus acts with spectacular feats and holiday elements",
+          "price": "$32–$84"
         },
         {
-          "name": "Awesome 80s Show",
-          "time": "8:00 PM",
-          "venue": "Americana Theatre",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Nostalgic celebration of 1980s pop hits with high-energy performances and big hair energy",
-          "price": "$90"
-        },
-        {
-          "name": "Branson's Christmas Wonderland",
+          "name": "A Celtic Christmas",
           "time": "8:00 PM",
           "venue": "King's Castle Theatre",
           "type": null,
           "url": "",
           "chip": "music",
-          "icon": "🎭",
+          "icon": "🎶",
           "ticketOk": false,
-          "desc": "Festive musical holiday stage production with singers, dancers, classic seasonal tunes, elaborate costumes and high-kicking chorus line",
-          "price": ""
+          "desc": "Festive celebration of Irish and Celtic music, dance, and holiday favorites",
+          "price": "$37–$77"
         },
         {
-          "name": "Legends In Concert",
+          "name": "Hamners' Unbelievable Variety",
           "time": "8:00 PM",
-          "venue": "Pepsi Legends Theater",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Live tribute show featuring impersonations of legendary artists with a holiday twist",
-          "price": ""
-        },
-        {
-          "name": "Reza: Edge of Illusion",
-          "time": "8:00 PM",
-          "venue": "Reza Live Theatre",
+          "venue": "Hamner's Variety Theater",
           "type": null,
           "url": "",
           "chip": "magic",
           "icon": "🪄",
           "ticketOk": false,
-          "desc": "Jaw-dropping magic and illusion show with grand-scale tricks, interactive segments, and high-production values",
-          "price": "$40–$60"
+          "desc": "High-energy variety show with comedy, illusions, and family-friendly entertainment",
+          "price": "$89"
+        },
+        {
+          "name": "Rick Thomas",
+          "time": "8:00 PM",
+          "venue": "Americana Theatre",
+          "type": null,
+          "url": "",
+          "chip": "magic",
+          "icon": "🪄",
+          "ticketOk": false,
+          "desc": "World-class illusionist presenting large-scale magic with animals and theatrical flair",
+          "price": "$93–$108"
+        },
+        {
+          "name": "The Baldknobbers",
+          "time": "8:00 PM",
+          "venue": "Hughes Brothers Theatre (Branson, MO)",
+          "type": null,
+          "url": "",
+          "chip": "comedy",
+          "icon": "😂",
+          "ticketOk": false,
+          "desc": "Classic Branson variety with comedy, music, and Ozark mountain entertainment",
+          "price": ""
         }
       ]
     }
   ],
   "chips": [
     {
+      "id": "classic",
+      "label": "Classic",
+      "count": 2
+    },
+    {
       "id": "music",
       "label": "Music",
       "count": 3
     },
     {
-      "id": "magic",
-      "label": "Magic",
+      "id": "comedy",
+      "label": "Comedy",
       "count": 2
-    },
-    {
-      "id": "classic",
-      "label": "Classic",
-      "count": 4
     },
     {
       "id": "thrill",
       "label": "Thrill",
       "count": 1
+    },
+    {
+      "id": "magic",
+      "label": "Magic",
+      "count": 2
     }
   ],
   "indoor": [],
@@ -177,12 +190,12 @@
   "tomorrow": "Boards reshuffle overnight — open this tab tomorrow for a fresh pick and times.",
   "editor": {
     "stamp": "Tonight in Branson desk",
-    "checked": "2026-12-27",
-    "note": "Times and seats change — confirm at the box office before you drive. Sources: scout 2026-12-27.md, shows-data board. Scout prose on file."
+    "checked": "2026-12-28",
+    "note": "Times and seats change — confirm at the box office before you drive. Sources: scout 2026-12-28.md, shows-data board. Scout prose on file."
   },
   "counts": {
     "shows": 10,
     "withTickets": 0
   },
-  "generated_at": "2026-12-27T11:03:54-06:00"
+  "generated_at": "2026-12-28T05:12:31-06:00"
 }
