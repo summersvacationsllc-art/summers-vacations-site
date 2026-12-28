@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-27",
-  "generated_at": "2026-12-27T23:36:23+00:00",
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T21:01:32+00:00",
   "headline": {
-    "check_ins": 3,
-    "check_outs": 3,
+    "check_ins": 2,
+    "check_outs": 2,
     "turnovers": 0,
     "same_day_turnovers": 0,
     "in_house_units": 7,
@@ -11,40 +11,28 @@
   },
   "check_ins": [
     {
-      "property": "Indian Point",
-      "guests": 9,
-      "platform": "airbnb2",
+      "property": "Penthouse",
+      "guests": 5,
+      "platform": "website",
       "time": "4:00 PM"
     },
     {
       "property": "Rustic Ozark",
-      "guests": 5,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "WhistleStop",
-      "guests": 5,
-      "platform": "airbnb2",
+      "guests": 6,
+      "platform": "website",
       "time": "4:00 PM"
     }
   ],
   "check_outs": [
     {
-      "property": "Rustic Ozark",
+      "property": "Penthouse",
       "guests": 3,
       "platform": "airbnb2",
       "time": "10:00 AM"
     },
     {
-      "property": "Indian Point",
-      "guests": 7,
-      "platform": "airbnb2",
-      "time": "10:00 AM"
-    },
-    {
-      "property": "WhistleStop",
-      "guests": 2,
+      "property": "Rustic Ozark",
+      "guests": 5,
       "platform": "airbnb2",
       "time": "10:00 AM"
     }
@@ -58,14 +46,6 @@
       "check_in": "2026-12-26",
       "check_out": "2026-12-29",
       "nights": 3
-    },
-    {
-      "property": "Penthouse",
-      "guests": 3,
-      "platform": "airbnb2",
-      "check_in": "2026-12-26",
-      "check_out": "2026-12-28",
-      "nights": 2
     },
     {
       "property": "Silver Dollar Hideaway",
@@ -92,20 +72,28 @@
       "nights": 4
     },
     {
-      "property": "Rustic Ozark",
-      "guests": 5,
-      "platform": "airbnb2",
-      "check_in": "2026-12-27",
-      "check_out": "2026-12-28",
-      "nights": 1
-    },
-    {
       "property": "WhistleStop",
       "guests": 5,
       "platform": "airbnb2",
       "check_in": "2026-12-27",
       "check_out": "2026-12-29",
       "nights": 2
+    },
+    {
+      "property": "Penthouse",
+      "guests": 5,
+      "platform": "website",
+      "check_in": "2026-12-28",
+      "check_out": "2027-01-01",
+      "nights": 4
+    },
+    {
+      "property": "Rustic Ozark",
+      "guests": 6,
+      "platform": "website",
+      "check_in": "2026-12-28",
+      "check_out": "2027-01-01",
+      "nights": 4
     }
   ],
   "sync_notes": {
