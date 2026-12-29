@@ -15,7 +15,7 @@
       "sortMinutes": 600,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
       "ticketOk": false
     },
@@ -33,7 +33,7 @@
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
       "ticketOk": false
     },
@@ -43,30 +43,35 @@
       "venue": "Clay Cooper Theatre",
       "venueAddress": "3216 W. Highway 76, Branson, MO 65616",
       "desc": "High-energy musical production celebrating classic cars, rock 'n' roll, and glamorous performances",
-      "price": "$81–$94",
-      "ticketNote": "Tickets from ~$81–$94",
+      "price": "$81\u2013$94",
+      "ticketNote": "Tickets from ~$81\u2013$94",
       "sources": "americanarenas.com, concertfix.com, nightout.com, ticketron.com (verified Tuesday, December 29, 2026)",
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.63733,
+      "lng": -93.27964
     },
     {
       "name": "The Petersens",
       "time": "2:00 PM",
       "venue": "Little Opry Theatre (Branson, MO)",
       "desc": "Bluegrass and family band delivering heartfelt holiday and traditional music in an intimate setting",
-      "price": "$37–$91",
-      "ticketNote": "Tickets from ~$37–$91",
+      "price": "$37\u2013$91",
+      "ticketNote": "Tickets from ~$37\u2013$91",
       "sources": "getbransontickets.com, itickets.com, concertfix.com (verified Tuesday, December 29, 2026)",
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "family",
-      "icon": "👨‍👩‍👧",
+      "icon": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
       "for": "family",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6501061,
+      "lng": -93.2917365,
+      "venueAddress": "W 76 Country Blvd Branson"
     },
     {
       "name": "Miracle of Christmas - Live On Stage",
@@ -80,9 +85,11 @@
       "sortMinutes": 930,
       "bucket": "matinee",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6654,
+      "lng": -93.26219
     },
     {
       "name": "Miracle of Christmas - Live On Stage",
@@ -96,9 +103,11 @@
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "music",
-      "icon": "🎭",
+      "icon": "\ud83c\udfad",
       "for": "music",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.6654,
+      "lng": -93.26219
     },
     {
       "name": "The Haygoods",
@@ -106,15 +115,17 @@
       "venue": "Clay Cooper Theatre",
       "venueAddress": "3216 W. Highway 76, Branson, MO 65616",
       "desc": "Multi-talented sibling group known for high-energy singing, dancing, comedy, and instrumentation in a family-friendly show",
-      "price": "$63–$129",
-      "ticketNote": "Tickets from ~$63–$129",
+      "price": "$63\u2013$129",
+      "ticketNote": "Tickets from ~$63\u2013$129",
       "sources": "nightout.com, getbransontickets.com, concertfix.com (verified Tuesday, December 29, 2026)",
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "comedy",
-      "icon": "😂",
+      "icon": "\ud83d\ude02",
       "for": "comedy",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.63733,
+      "lng": -93.27964
     },
     {
       "name": "Hamners' Unbelievable Variety",
@@ -130,7 +141,7 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "magic",
-      "icon": "🪄",
+      "icon": "\ud83e\ude84",
       "for": "magic",
       "ticketOk": false
     },
@@ -145,9 +156,12 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "🎸",
+      "icon": "\ud83c\udfb8",
       "for": "classic",
-      "ticketOk": false
+      "ticketOk": false,
+      "lat": 36.64151,
+      "lng": -93.24753,
+      "venueAddress": "1600 W 76 Country Blvd"
     },
     {
       "name": "Rick Thomas",
@@ -163,18 +177,18 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "magic",
-      "icon": "🪄",
+      "icon": "\ud83e\ude84",
       "for": "magic",
       "ticketOk": false
     }
   ],
   "freeEvents": [],
   "magazineBuilt": "2026-12-29",
-  "last_verified": "2026-12-29T06:20:53-06:00",
+  "last_verified": "2026-12-29T12:14:33-06:00",
   "status": "fresh",
   "scoutDate": "2026-12-29",
   "scoutFile": "2026-12-29.md",
   "source": "scout",
   "listHash": "af0891b9abf2",
-  "generated_at": "2026-12-29T06:20:53-06:00"
+  "generated_at": "2026-12-29T12:14:33-06:00"
 }
