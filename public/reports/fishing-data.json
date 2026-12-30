@@ -2,15 +2,15 @@
   "date": "2026-12-30",
   "conditions": {
     "tableRock": {
-      "level": "908.55 ft (USACE)"
+      "level": "908.42 ft (USACE)"
     },
     "taneycomo": {
-      "generation": "~4202 cfs (scout) \u2014 verify via SWPA 866-494-1993",
+      "generation": "~312 cfs (scout) \u2014 verify via SWPA 866-494-1993",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
   },
-  "biteOfDay": "Quality rainbows and solid numbers of brown trout respond well to natural presentations in the cold water on Taneycomo. Fish hold tight in seams and behind structure during low flows and move predictably when the current builds. On Table Rock, bass and walleye continue winter patterns around deeper points, brush piles and offshore structure in the low-40s surface water. Local reports from late Dec",
+  "biteOfDay": "Quality rainbows and solid numbers of brown trout are responding well to natural presentations in the 53\u00b0F water on Taneycomo. Fish hold tight to seams and structure during minimum flows and move predictably into feeding lanes when the current builds. On Table Rock, bass and walleye stay on deeper winter patterns around points, brush piles and offshore structure in the low-40s surface temperatures",
   "species": [
     {
       "name": "Bass",
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: Target the early low-flow window this morning on Taneycomo before the scheduled 6 AM generation push. Drift or wade seams and current breaks with a 1/16- to 1/8-oz micro jig in brown, olive, black or sculpin colors, or hang a small zebra midge or scud under an indicator. Switch to heavi Deadline-guard carry from 2026-12-29.",
+  "tip": "Insider tip: Use the low-flow window before the scheduled 7 AM generation push on Taneycomo. Drift or wade seams and current breaks with a 1/16- to 1/8-oz micro jig in brown, olive, black or sculpin colors, or hang a small zebra midge or scud under an indicator. Switch to heavier rigs and longer dri",
   "source": "scout",
-  "last_verified": "2026-12-29T06:20:52-06:00"
+  "last_verified": "2026-12-30T07:28:41-06:00"
 }
