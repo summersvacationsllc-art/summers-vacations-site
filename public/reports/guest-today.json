@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-29",
-  "generated_at": "2026-12-30T01:15:32+00:00",
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T19:33:02+00:00",
   "headline": {
-    "check_ins": 4,
-    "check_outs": 4,
+    "check_ins": 2,
+    "check_outs": 2,
     "turnovers": 0,
     "same_day_turnovers": 0,
     "in_house_units": 7,
@@ -12,25 +12,13 @@
   "check_ins": [
     {
       "property": "Klein's condo",
-      "guests": 7,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "Silver Dollar Hideaway",
-      "guests": 5,
-      "platform": "airbnb2",
-      "time": "4:00 PM"
-    },
-    {
-      "property": "WhistleStop",
-      "guests": 6,
+      "guests": 14,
       "platform": "airbnb2",
       "time": "4:00 PM"
     },
     {
       "property": "Woodland Retreat",
-      "guests": 5,
+      "guests": 4,
       "platform": "airbnb2",
       "time": "4:00 PM"
     }
@@ -38,24 +26,12 @@
   "check_outs": [
     {
       "property": "Klein's condo",
-      "guests": 14,
-      "platform": "airbnb2",
-      "time": "10:00 AM"
-    },
-    {
-      "property": "Silver Dollar Hideaway",
-      "guests": 6,
+      "guests": 7,
       "platform": "airbnb2",
       "time": "10:00 AM"
     },
     {
       "property": "Woodland Retreat",
-      "guests": 5,
-      "platform": "airbnb2",
-      "time": "10:00 AM"
-    },
-    {
-      "property": "WhistleStop",
       "guests": 5,
       "platform": "airbnb2",
       "time": "10:00 AM"
@@ -88,14 +64,6 @@
       "nights": 4
     },
     {
-      "property": "Klein's condo",
-      "guests": 7,
-      "platform": "airbnb2",
-      "check_in": "2026-12-29",
-      "check_out": "2026-12-30",
-      "nights": 1
-    },
-    {
       "property": "Silver Dollar Hideaway",
       "guests": 5,
       "platform": "airbnb2",
@@ -112,12 +80,20 @@
       "nights": 2
     },
     {
-      "property": "Woodland Retreat",
-      "guests": 5,
+      "property": "Klein's condo",
+      "guests": 14,
       "platform": "airbnb2",
-      "check_in": "2026-12-29",
-      "check_out": "2026-12-30",
-      "nights": 1
+      "check_in": "2026-12-30",
+      "check_out": "2027-01-02",
+      "nights": 3
+    },
+    {
+      "property": "Woodland Retreat",
+      "guests": 4,
+      "platform": "airbnb2",
+      "check_in": "2026-12-30",
+      "check_out": "2027-01-01",
+      "nights": 2
     }
   ],
   "sync_notes": {
