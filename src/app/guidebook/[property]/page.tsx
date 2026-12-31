@@ -689,7 +689,7 @@ export default function GuidebookPage({ params, searchParams: spPromise }: {
                 <div className="px-3.5 pt-3">
                   {isWhistle && guideItem('#fef3c7','🏡','Welcome','The Whistle Stop at Notch',
                     'While you\'re staying with us at The Whistle Stop at Notch — 321 Notch Lane, Building 18, Unit 3, Branson West.<br><br>'+
-                    'You\'re in a two-bedroom, two-bath condo that sleeps six. Beds: a king, and a queen plus two twins. No fireplace and no garage.<br><br>'+
+                    'You\'re in a two-bedroom, two-bath condo that sleeps six. Beds: a king, and a queen plus two twins. This condo has an electric fireplace.<br><br>'+
                     'We\'re glad you\'re here. If you need anything during your stay, message us right here in your booking conversation.<br><br>'+
                     '<div style="text-align:center;margin-top:10px;font-size:12px;color:#0369a1;">— Brian &amp; Chantel</div>',
                     true)}

@@ -1395,7 +1395,7 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
     guestyId: "6b03056bac3f0e0013080487",
     emoji: "🚂",
     hasGuidebook: true,
-    desc: "A Notch Estates condo in Branson West that sleeps 6. The master bedroom has a king bed. The train bedroom has a queen bed plus twin-over-twin bunks. Two bathrooms. No fireplace and no garage.",
+    desc: "A Notch Estates condo in Branson West that sleeps 6. The master bedroom has a king bed. The train bedroom has a queen bed plus twin-over-twin bunks. Two bathrooms. Electric fireplace.",
     // Current Guesty cover. No featurePhoto: the wide feature box would crop these 4:3 photos.
     heroPhoto: ws("live-01.jpg", "\"Welcome to the Train Station\" sign over the bunk beds."),
     highlights: [
@@ -1418,6 +1418,7 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
       "Dining table",
       "Living room TV",
       "Leather sofa and recliner",
+      "Electric fireplace",
       "Master bedroom TV",
       "Train bedroom TV",
       "Hair dryer",
@@ -1426,6 +1427,7 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
       "Stacked washer and dryer",
       "Covered deck",
       "Covered front porch with a bench",
+      "Walk-in, no steps",
       "Side patio with a table and chairs",
       "Kids' playground",
       "Two seasonal outdoor community pools",
@@ -1437,7 +1439,7 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
     about: {
       intro: [
         "The Whistle Stop at Notch is a Notch Estates condo at 321 Notch Lane, Building 18, Unit 3, Branson West, MO 65737. It sleeps 6 in two bedrooms and two bathrooms.",
-        "The master bedroom has a king bed, a private bath, and a sliding door to the covered deck. The train bedroom has a queen bed and twin-over-twin bunks. There is no fireplace and no garage.",
+        "The master bedroom has a king bed, a private bath, and a sliding door to the covered deck. The train bedroom has a queen bed and twin-over-twin bunks. There is an electric fireplace.",
         "The kitchen has an island sink, four bar stools, a range, a refrigerator, a coffee station, and a dishwasher. A stacked washer and dryer is in the laundry closet off the entry hall. Outside there is a covered deck, a covered front porch with a bench, and a side patio with a table and chairs.",
       ],
       groups: [
@@ -1457,7 +1459,7 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
             "Dining table",
             "Stacked washer and dryer",
             "Hair dryer, guest toiletries, and a first-aid kit",
-            "No fireplace",
+            "Electric fireplace",
           ],
         },
         {
@@ -1466,7 +1468,6 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
             "Covered deck",
             "Covered front porch with a bench",
             "Side patio with a table and chairs",
-            "No garage",
           ],
         },
         {
@@ -1491,8 +1492,7 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
       { label: "Home", value: "Notch Estates condo, 321 Notch Lane, Building 18, Unit 3, Branson West, MO" },
       { label: "Sleeps", value: "6 · 2 bedrooms · 2 bathrooms" },
       { label: "Beds", value: "King in the master; queen plus twin-over-twin bunks in the train bedroom" },
-      { label: "Fireplace", value: "None" },
-      { label: "Garage", value: "None" },
+      { label: "Fireplace", value: "Electric" },
       { label: "Cleaning fee", value: "$110" },
       HOSTS,
     ],
