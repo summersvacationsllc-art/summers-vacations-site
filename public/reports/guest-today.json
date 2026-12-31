@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-30",
-  "generated_at": "2026-12-31T00:56:28+00:00",
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T15:50:13-06:00",
   "headline": {
     "check_ins": 2,
     "check_outs": 2,
@@ -11,42 +11,34 @@
   },
   "check_ins": [
     {
-      "property": "Klein's condo",
-      "guests": 14,
+      "property": "Indian Point",
+      "guests": 8,
       "platform": "airbnb2",
       "time": "4:00 PM"
     },
     {
-      "property": "Woodland Retreat",
-      "guests": 4,
+      "property": "WhistleStop",
+      "guests": 6,
       "platform": "airbnb2",
       "time": "4:00 PM"
     }
   ],
   "check_outs": [
     {
-      "property": "Klein's condo",
-      "guests": 7,
+      "property": "Indian Point",
+      "guests": 9,
       "platform": "airbnb2",
       "time": "10:00 AM"
     },
     {
-      "property": "Woodland Retreat",
-      "guests": 5,
+      "property": "WhistleStop",
+      "guests": 6,
       "platform": "airbnb2",
       "time": "10:00 AM"
     }
   ],
   "turnovers": [],
   "in_house": [
-    {
-      "property": "Indian Point",
-      "guests": 9,
-      "platform": "airbnb2",
-      "check_in": "2026-12-27",
-      "check_out": "2026-12-31",
-      "nights": 4
-    },
     {
       "property": "Penthouse",
       "guests": 5,
@@ -72,14 +64,6 @@
       "nights": 3
     },
     {
-      "property": "WhistleStop",
-      "guests": 6,
-      "platform": "airbnb2",
-      "check_in": "2026-12-29",
-      "check_out": "2026-12-31",
-      "nights": 2
-    },
-    {
       "property": "Klein's condo",
       "guests": 14,
       "platform": "airbnb2",
@@ -93,6 +77,22 @@
       "platform": "airbnb2",
       "check_in": "2026-12-30",
       "check_out": "2027-01-01",
+      "nights": 2
+    },
+    {
+      "property": "Indian Point",
+      "guests": 8,
+      "platform": "airbnb2",
+      "check_in": "2026-12-31",
+      "check_out": "2027-01-03",
+      "nights": 3
+    },
+    {
+      "property": "WhistleStop",
+      "guests": 6,
+      "platform": "airbnb2",
+      "check_in": "2026-12-31",
+      "check_out": "2027-01-02",
       "nights": 2
     }
   ],
