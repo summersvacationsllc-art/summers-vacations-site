@@ -2,10 +2,10 @@
   "date": "2026-12-31",
   "conditions": {
     "tableRock": {
-      "level": "908.42 ft (USACE)"
+      "level": "908.28 ft (USACE)"
     },
     "taneycomo": {
-      "generation": "~312 cfs (scout) \u2014 verify via SWPA 866-494-1993",
+      "generation": "~6466 cfs (scout) \u2014 verify via SWPA 866-494-1993",
       "clarity": "Very clear",
       "temp": "Tailwater cold (typically ~50\u201354\u00b0F). Verify at the bank."
     }
@@ -55,7 +55,7 @@
     "low": "verify locally",
     "wind": "verify locally"
   },
-  "tip": "Insider tip: Use the low-flow window before the scheduled 7 AM generation push on Taneycomo. Drift or wade seams and current breaks with a 1/16- to 1/8-oz micro jig in brown, olive, black or sculpin colors, or hang a small zebra midge or scud under an indicator. Switch to heavier rigs and longer dri Deadline-guard carry from 2026-12-30.",
+  "tip": "Insider tip: Use the low-flow window before the scheduled 7 AM generation push on Taneycomo. Drift or wade seams and current breaks with a 1/16- to 1/8-oz micro jig in brown, olive, black or sculpin colors, or hang a small zebra midge or scud under an indicator. Switch to heavier rigs and longer dri",
   "source": "scout",
-  "last_verified": "2026-12-30T07:28:41-06:00"
+  "last_verified": "2026-12-31T06:15:57-06:00"
 }
