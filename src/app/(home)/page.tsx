@@ -235,7 +235,7 @@ export default function Home() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/seasonal/christmas/home-hero-porch-christmas.jpg"
-            alt="Penthouse porch decorated for Christmas — real Summers Vacations property"
+            alt="Penthouse front porch — real Summers Vacations property"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0c4a6e] via-[#0c4a6e]/70 to-[#0c4a6e]/30" />
@@ -954,7 +954,7 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/property-photos/penthouse/aaa-xmas-deck.jpg"
-              alt="Penthouse deck decorated for Christmas"
+              alt="Penthouse covered deck"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0c4a6e]/70 via-[#0c4a6e]/45 to-teal-700/30" />

@@ -463,7 +463,7 @@ const KLEIN_GALLERY: Photo[] = [
     kp("36-deck-seating-view.jpg", "Deck seating with a treetop view"),
     kp("37-deck-dining-wide.jpg", "Spacious deck with outdoor dining for the crew"),
     kp("38-deck-adirondacks.jpg", "Adirondack chairs on the deck"),
-    kp("39-covered-front-patio.jpg", "Large covered front patio"),
+    kp("39-covered-front-patio.jpg", "Shared Notch Estates covered patio with outdoor dining and a community grill"),
     kp("41-covered-walkway-parking.jpg", "Covered walkway with Adirondack chairs"),
     kp("13-front-exterior.jpg", "Your Branson West townhouse with its big covered patio"),
   ]),
@@ -1231,14 +1231,14 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
     ],
     gallery: [
       ...group("Living Room", [
-        ss("living-room-tree.jpg", "Living room with a leather couch, fireplace, and Christmas tree"),
+        ss("living-room-tree.jpg", "Silver Dollar Suite living room sectional"),
         ss("living-room-sectional.jpg", "Plenty of seating in the living room"),
-        ss("living-room-fireplace.jpg", "Fireplace dressed for Christmas"),
-        ss("living-room-tv.jpg", "TV stand with holiday decor"),
+        ss("living-room-fireplace.jpg", "Living room fireplace"),
+        ss("living-room-tv.jpg", "Living room with television looking toward the dining area"),
       ]),
       ...group("Kitchen & Dining", [
-        ss("kitchen.jpg", "Full kitchen, decorated for Christmas"),
-        ss("dining-table.jpg", "Dining table with a Christmas wreath"),
+        ss("kitchen.jpg", "Kitchen with stainless steel appliances"),
+        ss("dining-table.jpg", "Dining table and chairs"),
       ]),
       ...group("King Bedroom", [
         ss("king-bedroom-deck-doors.jpg", "King bedroom with doors to the deck"),
@@ -1260,7 +1260,7 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetail> = {
       ]),
       ...group("Shared Grill & Pavilion", [
         ss("shared-covered-patio.jpg", "Shared Notch Estates covered patio with outdoor dining and a community grill"),
-        ss("shared-charcoal-grill.jpg", "Shared charcoal grill on the covered patio (community amenity)"),
+        ss("shared-charcoal-grill.jpg", "Shared Notch Estates covered patio with outdoor dining and a community grill"),
         ss("shared-community-pavilion.jpg", "Notch Estates community pavilion with grill and picnic tables"),
       ]),
     ],
