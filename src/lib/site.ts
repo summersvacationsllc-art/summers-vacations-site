@@ -248,7 +248,7 @@ export const GALLERY_PHOTOS: { src: string; alt: string; pos?: string; fit?: "co
   // Woodland — kitchen has a 2026 Christmas photo; deck and living room do not
   { src: "/property-photos/woodland-retreat/aaa-fall-deck.jpg", alt: "Woodland deck in the trees" },
   { src: "/property-photos/woodland-retreat/aaa-fall-living.jpg", alt: "Living room dressed for fall" },
-  { src: "/property-photos/woodland-retreat/aaa-xmas-kitchen.jpg", alt: "Woodland kitchen with Christmas accents", fit: "contain" },
+  { src: "/property-photos/woodland-retreat/aaa-xmas-kitchen.jpg", alt: "Woodland Retreat kitchen and living room", fit: "contain" },
   // Extra deck views (Penthouse Christmas deck; Rustic deck stays fall)
   { src: "/property-photos/penthouse/aaa-xmas-deck.jpg", alt: "Penthouse covered deck with forest views", fit: "contain" },
   { src: "/property-photos/penthouse/aaa-xmas-deck.jpg", alt: "Penthouse covered deck", fit: "contain" },
