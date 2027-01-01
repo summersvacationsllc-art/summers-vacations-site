@@ -3,38 +3,65 @@
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
   "hed": "Friday night Branson",
-  "deck": "Curtains stack after dinner. Arrive early for parking; popular houses sell the best seats first.",
-  "pick": null,
+  "deck": "New Year's Day offers a solid selection of live entertainment in Branson as the holiday season winds down, with tribute shows, magic, dinner attractions, and family-friendly options confirmed across multiple calendars.",
+  "pick": {
+    "title": "Legends in Concert",
+    "when": "8:00 PM",
+    "where": "Pepsi Legends Theater",
+    "why": "Core Branson mainstage energy.",
+    "url": "",
+    "source": "desk"
+  },
   "buckets": [
     {
       "id": "matinee",
       "label": "Matinee",
       "blurb": "Before 4 PM",
+      "count": 1,
+      "shows": [
+        {
+          "name": "Amazing Acrobats of Shanghai / Grand Shanghai Circus",
+          "time": "2:00 PM",
+          "venue": "Mickey Gilley Grand Shanghai Theatre",
+          "type": null,
+          "url": "",
+          "chip": "thrill",
+          "icon": "🤸",
+          "ticketOk": false,
+          "desc": "Spectacular acrobatic and circus performance with high-flying acts and impressive feats",
+          "price": "$88–$109"
+        }
+      ]
+    },
+    {
+      "id": "late_afternoon",
+      "label": "Late afternoon",
+      "blurb": "4–7 PM",
       "count": 2,
       "shows": [
         {
-          "name": "Branson's Christmas Wonderland",
-          "time": "2:00 PM",
-          "venue": "King's Castle Theatre",
+          "name": "Aaron Wayne",
+          "time": "5:00 PM",
+          "venue": "Americana Theatre",
           "type": null,
           "url": "",
-          "chip": "magic",
-          "icon": "🪄",
+          "chip": "comedy",
+          "icon": "😂",
           "ticketOk": false,
-          "desc": "Sparkling cast of singers and dancers in a magical sleigh-ride style holiday production",
-          "price": "$50–$55"
+          "desc": "Comedy hypnosis and entertainment show featuring audience interaction and laughs",
+          "price": "$84–$86"
         },
         {
-          "name": "The Petersens",
-          "time": "2:00 PM",
-          "venue": "Little Opry Theatre",
+          "name": "Dolly Parton's Stampede",
+          "time": "5:30 PM",
+          "venue": "Dolly Parton's Stampede",
           "type": null,
           "url": "",
-          "chip": "family",
-          "icon": "👨‍👩‍👧",
+          "chip": "dinner",
+          "icon": "🍽️",
           "ticketOk": false,
-          "desc": "Family bluegrass harmonies and Christmas favorites in an uplifting afternoon performance",
-          "price": "$51–$54"
+          "desc": "Christmas-themed dinner show featuring magnificent horses, trick riders, a living Nativity, ice skating, and a four-course holiday feast",
+          "price": ""
         }
       ]
     },
@@ -42,79 +69,43 @@
       "id": "evening",
       "label": "Evening",
       "blurb": "7 PM and after",
-      "count": 6,
+      "count": 3,
       "shows": [
         {
-          "name": "All-Star New Year's Eve Show",
+          "name": "Amazing Acrobats of Shanghai / Grand Shanghai Circus",
+          "time": "7:30 PM",
+          "venue": "Mickey Gilley Grand Shanghai Theatre",
+          "type": null,
+          "url": "",
+          "chip": "thrill",
+          "icon": "🤸",
+          "ticketOk": false,
+          "desc": "Evening spectacular acrobatic and circus performance with high-flying acts and impressive feats",
+          "price": "$88–$109"
+        },
+        {
+          "name": "Legends in Concert",
           "time": "8:00 PM",
-          "venue": "Americana Theatre",
-          "type": null,
-          "url": "",
-          "chip": "dinner",
-          "icon": "🍽️",
-          "ticketOk": false,
-          "desc": "BBQ dinner, all-star cast show, midnight toast and laser light show",
-          "price": "$55"
-        },
-        {
-          "name": "Anthems of Rock",
-          "time": "8:00 PM",
-          "venue": "King's Castle Theatre",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "High-energy rock tribute show featuring classic anthems",
-          "price": ""
-        },
-        {
-          "name": "Hamners' New Years Eve Celebration",
-          "time": "8:00 PM",
-          "venue": "Hamners' Variety Theater",
-          "type": null,
-          "url": "",
-          "chip": "magic",
-          "icon": "🪄",
-          "ticketOk": false,
-          "desc": "Variety and Christmas show with Chick-fil-A dinner box, popcorn, drinks, and NYE countdown",
-          "price": "$67–$82"
-        },
-        {
-          "name": "Clay-Goods Jambor-Eve",
-          "time": "8:30 PM",
-          "venue": "Clay Cooper Theatre",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Country Express and The Haygoods with buffet, cash bar, party favors and midnight balloon drop",
-          "price": ""
-        },
-        {
-          "name": "Grand Jubilee New Years Eve Show",
-          "time": "9:00 PM",
-          "venue": "Grand Country Music Hall",
-          "type": null,
-          "url": "",
-          "chip": "comedy",
-          "icon": "😂",
-          "ticketOk": false,
-          "desc": "Music, party favors, buffet samples and midnight balloon drop",
-          "price": "$77–$79"
-        },
-        {
-          "name": "Legends in Concert New Year’s Eve",
-          "time": "9:30 PM",
           "venue": "Pepsi Legends Theater",
           "type": null,
           "url": "",
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "Tribute show with party favors, dinner option and VIP midnight champagne toast",
-          "price": ""
+          "desc": "World-class tribute artists deliver high-energy performances honoring music legends with spot-on vocals, costumes, and live band",
+          "price": "$48–$53"
+        },
+        {
+          "name": "REZA | Edge of Illusion",
+          "time": "8:00 PM",
+          "venue": "Reza Live Theatre",
+          "type": null,
+          "url": "",
+          "chip": "magic",
+          "icon": "🪄",
+          "ticketOk": false,
+          "desc": "High-energy illusionist delivers jaw-dropping magic, motorcycles, and grand-scale effects in a rock-concert atmosphere suitable for all ages",
+          "price": "$52"
         }
       ]
     },
@@ -125,73 +116,68 @@
       "count": 3,
       "shows": [
         {
-          "name": "Hughes Brothers New Year’s Eve Party",
+          "name": "Branson Comedy Bash",
           "time": "Check times",
-          "venue": "Hughes Brothers Theatre",
+          "venue": "Playhouse Theatre at Shepherd of the Hills",
           "type": null,
           "url": "",
-          "chip": "dinner",
-          "icon": "🍽️",
+          "chip": "comedy",
+          "icon": "😂",
           "ticketOk": false,
-          "desc": "Multiple shows combined with barbecue dinner, games, prizes, favors and balloon drop",
+          "desc": "Stand-up comedy showcase with multiple comedians delivering laughs in a dinner-show format",
           "price": ""
         },
         {
-          "name": "Miracle of Christmas",
+          "name": "Grand Jubilee",
           "time": "Check times",
-          "venue": "Sight & Sound Theatres",
+          "venue": "Grand Country Music Hall",
           "type": null,
           "url": "",
-          "chip": "music",
-          "icon": "🎭",
+          "chip": "comedy",
+          "icon": "😂",
           "ticketOk": false,
-          "desc": "Epic live staging of the Christmas story with massive sets, live animals, and powerful music on its final day",
-          "price": "$64–$66"
+          "desc": "High-energy country music revue with tight harmonies, live band, comedy, and engaging vocals",
+          "price": ""
         },
         {
-          "name": "Reza & Pierce Arrow New Year’s Eve Spectacular",
+          "name": "SIX",
           "time": "Check times",
-          "venue": "Reza Live Theatre",
+          "venue": "Pepsi Legends Theater",
           "type": null,
           "url": "",
-          "chip": "magic",
-          "icon": "🪄",
+          "chip": "classic",
+          "icon": "🎸",
           "ticketOk": false,
-          "desc": "Combined magic, music, comedy, food, karaoke, prizes and midnight celebration with Reza, The Revollusionists and Pierce Arrow",
-          "price": "$79–$99"
+          "desc": "Versatile vocal group performs a mix of pop, rock, R&B, gospel, and holiday favorites",
+          "price": ""
         }
       ]
     }
   ],
   "chips": [
     {
-      "id": "magic",
-      "label": "Magic",
-      "count": 3
-    },
-    {
-      "id": "family",
-      "label": "Family",
-      "count": 1
-    },
-    {
-      "id": "dinner",
-      "label": "Dinner",
+      "id": "thrill",
+      "label": "Thrill",
       "count": 2
-    },
-    {
-      "id": "classic",
-      "label": "Classic",
-      "count": 3
     },
     {
       "id": "comedy",
       "label": "Comedy",
+      "count": 3
+    },
+    {
+      "id": "dinner",
+      "label": "Dinner",
       "count": 1
     },
     {
-      "id": "music",
-      "label": "Music",
+      "id": "classic",
+      "label": "Classic",
+      "count": 2
+    },
+    {
+      "id": "magic",
+      "label": "Magic",
       "count": 1
     }
   ],
@@ -201,11 +187,11 @@
   "editor": {
     "stamp": "Tonight in Branson desk",
     "checked": "2027-01-01",
-    "note": "Show list from the 2026-12-31 scout (today's not in yet). Confirm times at the box office."
+    "note": "Times and seats change — confirm at the box office before you drive. Sources: scout 2027-01-01.md, shows-data board. Scout prose on file."
   },
   "counts": {
-    "shows": 11,
+    "shows": 9,
     "withTickets": 0
   },
-  "generated_at": "2027-01-01T05:00:51-06:00"
+  "generated_at": "2027-01-01T12:26:26-06:00"
 }

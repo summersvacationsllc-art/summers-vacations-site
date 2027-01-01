@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T12:01:41-06:00",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T12:26:29-06:00",
   "title": "Summers Vacations Business Report",
   "phone_url": "/reports/fleet",
   "actions": [
@@ -60,8 +60,8 @@
     "top3": [],
     "one_liner": null
   },
-  "fleet_date": "2026-12-31",
-  "guest_date": "2026-12-31",
+  "fleet_date": "2027-01-01",
+  "guest_date": "2027-01-01",
   "notes": [
     "This is the single daily business report. Guest Branson Daily stays separate.",
     "Monday section is the weekly rollup \u2014 not a second file.",
