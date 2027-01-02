@@ -97,6 +97,11 @@ export function ContractLog() {
     address: string;
     emailed: boolean;
   } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<OwnerInquiry | null>(null);
+  const [deleteStep, setDeleteStep] = useState<1 | 2>(1);
+  const [deleteTyped, setDeleteTyped] = useState("");
+  const [deleteBusy, setDeleteBusy] = useState(false);
+  const [deleteNote, setDeleteNote] = useState("");
 
   async function load() {
     setError("");
@@ -157,7 +162,56 @@ export function ContractLog() {
     setOpen(null);
     setOpenInq(null);
     setLastInvite(null);
+    setDeleteTarget(null);
+    setDeleteStep(1);
+    setDeleteTyped("");
+    setDeleteNote("");
     setNeedPin(true);
+  }
+
+  function cancelDelete() {
+    setDeleteTarget(null);
+    setDeleteStep(1);
+    setDeleteTyped("");
+    setDeleteBusy(false);
+  }
+
+  function startDelete(card: OwnerInquiry) {
+    setError("");
+    setMailNote("");
+    setDeleteNote("");
+    setDeleteTarget(card);
+    setDeleteStep(1);
+    setDeleteTyped("");
+  }
+
+  async function permanentlyDelete() {
+    if (!deleteTarget) return;
+    const typed = deleteTyped;
+    if (typed !== "DELETE" && typed !== deleteTarget.name) return;
+    setError("");
+    setDeleteBusy(true);
+    try {
+      const res = await fetch(`/api/owner-inquiries/${encodeURIComponent(deleteTarget.id)}/delete`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setError(data.error || "Could not delete.");
+        return;
+      }
+      const goneId = deleteTarget.id;
+      const goneName = deleteTarget.name;
+      setInquiries((cur) => (cur ? cur.filter((i) => i.id !== goneId) : cur));
+      setOpenInq((cur) => (cur && cur.id === goneId ? null : cur));
+      cancelDelete();
+      setDeleteNote(`Deleted ${goneName}.`);
+    } catch {
+      setError("Network error while deleting. Try again.");
+    } finally {
+      setDeleteBusy(false);
+    }
   }
 
   async function finishInvite(opts: {
@@ -488,7 +542,14 @@ export function ContractLog() {
     return (
       <main className="min-h-dvh bg-[#f0f9ff] px-4 py-8 text-[#0c4a6e]">
         <div className="mx-auto max-w-3xl">
-          <button type="button" className="text-sm font-semibold text-[#0369a1]" onClick={() => setOpenInq(null)}>
+          <button
+            type="button"
+            className="text-sm font-semibold text-[#0369a1]"
+            onClick={() => {
+              cancelDelete();
+              setOpenInq(null);
+            }}
+          >
             ← Back
           </button>
           <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -625,7 +686,76 @@ export function ContractLog() {
                 </a>
               </>
             ) : null}
+            <button
+              type="button"
+              onClick={() => startDelete(card)}
+              className="rounded-full border border-[#bae6fd] bg-white px-5 py-2.5 text-sm font-semibold"
+            >
+              Delete
+            </button>
           </div>
+          {deleteTarget && deleteTarget.id === card.id ? (
+            <div className="mt-4 rounded-2xl border border-[#bae6fd] bg-white p-4 text-sm">
+              {deleteStep === 1 ? (
+                <>
+                  <p className="font-bold">Delete this review card?</p>
+                  <p className="mt-2">{deleteTarget.name}</p>
+                  <p className="mt-1 text-[#0369a1]">
+                    {deleteTarget.area || "No area"} · submitted {deleteTarget.submittedAt.slice(0, 10)}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={cancelDelete}
+                      className="rounded-full border border-[#bae6fd] bg-white px-5 py-2.5 text-sm font-semibold"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDeleteStep(2)}
+                      className="rounded-full border border-[#bae6fd] bg-white px-5 py-2.5 text-sm font-semibold"
+                    >
+                      Continue
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="font-bold">Permanently delete {deleteTarget.name}?</p>
+                  <p className="mt-2 text-[#0369a1]">
+                    Type DELETE or the owner&apos;s exact name to enable deletion.
+                  </p>
+                  <label className="mt-3 block text-xs font-semibold uppercase tracking-wide text-[#0369a1]">
+                    Confirm
+                    <input
+                      value={deleteTyped}
+                      onChange={(e) => setDeleteTyped(e.target.value)}
+                      autoComplete="off"
+                      className="mt-1 w-full rounded-lg border border-[#bae6fd] bg-white px-3 py-2 text-sm font-normal normal-case tracking-normal text-[#0c4a6e]"
+                    />
+                  </label>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={cancelDelete}
+                      className="rounded-full border border-[#bae6fd] bg-white px-5 py-2.5 text-sm font-semibold"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      disabled={deleteBusy || (deleteTyped !== "DELETE" && deleteTyped !== deleteTarget.name)}
+                      onClick={() => permanentlyDelete()}
+                      className="rounded-full bg-red-700 px-5 py-2.5 text-sm font-semibold text-white disabled:bg-stone-300 disabled:text-stone-600"
+                    >
+                      {deleteBusy ? "Deleting…" : "Permanently delete"}
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          ) : null}
           {mailNote ? <p className="mt-3 text-sm text-[#0369a1]">{mailNote}</p> : null}
           {card.notifyError ? (
             <p className="mt-2 text-sm text-red-700">Brian notify: {card.notifyError}</p>
@@ -701,6 +831,7 @@ export function ContractLog() {
               </button>
             </div>
             {mailNote ? <p className="mt-3 text-sm text-[#0369a1]">{mailNote}</p> : null}
+            {deleteNote ? <p className="mt-3 text-sm text-[#0369a1]">{deleteNote}</p> : null}
             {lastInvite ? (
               <div className="mt-4 rounded-2xl border border-[#bae6fd] bg-white p-4 text-sm">
                 <p className="font-semibold">Last contract link — {lastInvite.name}</p>

@@ -5,7 +5,7 @@
  * and private blobs are read/written as plain files under that folder.
  */
 import * as vb from "@vercel/blob";
-import { mkdir, readFile, readdir, stat, writeFile } from "fs/promises";
+import { mkdir, readFile, readdir, stat, unlink, writeFile } from "fs/promises";
 import path from "path";
 
 type PutOpts = {
@@ -85,6 +85,28 @@ async function walk(dir: string): Promise<string[]> {
     else if (!n.endsWith(".ctype")) out.push(full);
   }
   return out;
+}
+
+export async function del(pathname: string | string[]) {
+  const root = localDir();
+  const paths = Array.isArray(pathname) ? pathname : [pathname];
+  if (!root) {
+    await vb.del(pathname);
+    return;
+  }
+  for (const p of paths) {
+    const full = safeLocalPath(root, p);
+    try {
+      await unlink(full);
+    } catch {
+      /* already gone */
+    }
+    try {
+      await unlink(`${full}.ctype`);
+    } catch {
+      /* no sidecar */
+    }
+  }
 }
 
 export async function list(opts: { prefix?: string; cursor?: string; limit?: number }) {
