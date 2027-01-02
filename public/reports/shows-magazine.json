@@ -3,17 +3,24 @@
   "kicker": "Tonight in Branson",
   "brand": "The daily board",
   "hed": "Saturday full board",
-  "deck": "Biggest day of the week for live entertainment — matinees for kids, evening for date night.",
-  "pick": null,
+  "deck": "New Year's weekend offers one of the strongest lineups of the month in Branson, with roughly 14–17 shows and attractions running. A mix of holiday-themed dinner shows, magic/illusion productions, tribute acts, comedy, and family-friendly performances are confirmed across multiple venues.",
+  "pick": {
+    "title": "Motown Downtown",
+    "when": "7:30 PM",
+    "where": "Hot Hits Theatre / Branson Hot Hits Theatre (South Commercial Street area, Branson, MO)",
+    "why": "Core Branson mainstage energy.",
+    "url": "",
+    "source": "desk"
+  },
   "buckets": [
     {
       "id": "matinee",
       "label": "Matinee",
       "blurb": "Before 4 PM",
-      "count": 1,
+      "count": 4,
       "shows": [
         {
-          "name": "Amazing Acrobats of Shanghai / Grand Shanghai Circus",
+          "name": "Amazing Acrobats of Shanghai Circus",
           "time": "2:00 PM",
           "venue": "Mickey Gilley Grand Shanghai Theatre",
           "type": null,
@@ -21,8 +28,44 @@
           "chip": "thrill",
           "icon": "🤸",
           "ticketOk": false,
-          "desc": "Spectacular acrobatic and circus performance with high-flying acts and impressive feats",
-          "price": "$88–$109"
+          "desc": "High-energy acrobatic performance featuring dazzling feats from the Shanghai Circus",
+          "price": "$45–$55"
+        },
+        {
+          "name": "Reza - Edge of Illusion",
+          "time": "2:00 PM",
+          "venue": "Reza Live Theatre",
+          "type": null,
+          "url": "",
+          "chip": "magic",
+          "icon": "🪄",
+          "ticketOk": false,
+          "desc": "Jaw-dropping grand-scale illusions combined with interactive magic and comedy in a high-tech production",
+          "price": "$52–$59"
+        },
+        {
+          "name": "Comedy Jamboree",
+          "time": "3:00 PM",
+          "venue": "Grand Country Music Hall",
+          "type": null,
+          "url": "",
+          "chip": "comedy",
+          "icon": "😂",
+          "ticketOk": false,
+          "desc": "Award-winning mix of stand-up comedy and musical numbers in a fast-paced variety show",
+          "price": "$26–$51"
+        },
+        {
+          "name": "Dolly Parton's Stampede Christmas",
+          "time": "3:00 PM",
+          "venue": "Dolly Parton's Stampede",
+          "type": null,
+          "url": "",
+          "chip": "dinner",
+          "icon": "🍽️",
+          "ticketOk": false,
+          "desc": "Dinner theater spectacular with horse riding, music, comedy, and a festive holiday finale",
+          "price": "$80–$85"
         }
       ]
     },
@@ -30,22 +73,10 @@
       "id": "late_afternoon",
       "label": "Late afternoon",
       "blurb": "4–7 PM",
-      "count": 2,
+      "count": 1,
       "shows": [
         {
-          "name": "Aaron Wayne",
-          "time": "5:00 PM",
-          "venue": "Americana Theatre",
-          "type": null,
-          "url": "",
-          "chip": "comedy",
-          "icon": "😂",
-          "ticketOk": false,
-          "desc": "Comedy hypnosis and entertainment show featuring audience interaction and laughs",
-          "price": "$84–$86"
-        },
-        {
-          "name": "Dolly Parton's Stampede",
+          "name": "Dolly Parton's Stampede Christmas",
           "time": "5:30 PM",
           "venue": "Dolly Parton's Stampede",
           "type": null,
@@ -53,8 +84,8 @@
           "chip": "dinner",
           "icon": "🍽️",
           "ticketOk": false,
-          "desc": "Christmas-themed dinner show featuring magnificent horses, trick riders, a living Nativity, ice skating, and a four-course holiday feast",
-          "price": ""
+          "desc": "Dinner theater spectacular with horse riding, music, comedy, and a festive holiday finale",
+          "price": "$80–$85"
         }
       ]
     },
@@ -62,10 +93,10 @@
       "id": "evening",
       "label": "Evening",
       "blurb": "7 PM and after",
-      "count": 3,
+      "count": 5,
       "shows": [
         {
-          "name": "Amazing Acrobats of Shanghai / Grand Shanghai Circus",
+          "name": "Amazing Acrobats of Shanghai Circus",
           "time": "7:30 PM",
           "venue": "Mickey Gilley Grand Shanghai Theatre",
           "type": null,
@@ -73,8 +104,32 @@
           "chip": "thrill",
           "icon": "🤸",
           "ticketOk": false,
-          "desc": "Evening spectacular acrobatic and circus performance with high-flying acts and impressive feats",
-          "price": "$88–$109"
+          "desc": "High-energy acrobatic performance featuring dazzling feats from the Shanghai Circus",
+          "price": "$45–$55"
+        },
+        {
+          "name": "Grand Jubilee",
+          "time": "7:30 PM",
+          "venue": "Grand Country Music Hall",
+          "type": null,
+          "url": "",
+          "chip": "comedy",
+          "icon": "😂",
+          "ticketOk": false,
+          "desc": "Classic Branson-style variety show featuring country, gospel, comedy, and patriotic favorites",
+          "price": "$26–$52"
+        },
+        {
+          "name": "Motown Downtown",
+          "time": "7:30 PM",
+          "venue": "Hot Hits Theatre / Branson Hot Hits Theatre (South Commercial Street area, Branson, MO)",
+          "type": null,
+          "url": "",
+          "chip": "classic",
+          "icon": "🎸",
+          "ticketOk": false,
+          "desc": "High-energy tribute to Motown classics with live vocals, choreography, and soulful hits",
+          "price": "$39–$48"
         },
         {
           "name": "Legends in Concert",
@@ -85,11 +140,11 @@
           "chip": "classic",
           "icon": "🎸",
           "ticketOk": false,
-          "desc": "World-class tribute artists deliver high-energy performances honoring music legends with spot-on vocals, costumes, and live band",
-          "price": "$48–$53"
+          "desc": "World-class tribute artists performing as icons like Elvis, Johnny Cash, and others with live band",
+          "price": "$42–$55"
         },
         {
-          "name": "REZA | Edge of Illusion",
+          "name": "The Revollusionists",
           "time": "8:00 PM",
           "venue": "Reza Live Theatre",
           "type": null,
@@ -97,51 +152,7 @@
           "chip": "magic",
           "icon": "🪄",
           "ticketOk": false,
-          "desc": "High-energy illusionist delivers jaw-dropping magic, motorcycles, and grand-scale effects in a rock-concert atmosphere suitable for all ages",
-          "price": "$52"
-        }
-      ]
-    },
-    {
-      "id": "anytime",
-      "label": "Time TBA",
-      "blurb": "Confirm box office",
-      "count": 3,
-      "shows": [
-        {
-          "name": "Branson Comedy Bash",
-          "time": "Check times",
-          "venue": "Playhouse Theatre at Shepherd of the Hills",
-          "type": null,
-          "url": "",
-          "chip": "comedy",
-          "icon": "😂",
-          "ticketOk": false,
-          "desc": "Stand-up comedy showcase with multiple comedians delivering laughs in a dinner-show format",
-          "price": ""
-        },
-        {
-          "name": "Grand Jubilee",
-          "time": "Check times",
-          "venue": "Grand Country Music Hall",
-          "type": null,
-          "url": "",
-          "chip": "comedy",
-          "icon": "😂",
-          "ticketOk": false,
-          "desc": "High-energy country music revue with tight harmonies, live band, comedy, and engaging vocals",
-          "price": ""
-        },
-        {
-          "name": "SIX",
-          "time": "Check times",
-          "venue": "Pepsi Legends Theater",
-          "type": null,
-          "url": "",
-          "chip": "classic",
-          "icon": "🎸",
-          "ticketOk": false,
-          "desc": "Versatile vocal group performs a mix of pop, rock, R&B, gospel, and holiday favorites",
+          "desc": "Five world-class magicians deliver original illusions, death-defying escapes, sleight of hand, and audience interaction",
           "price": ""
         }
       ]
@@ -154,24 +165,24 @@
       "count": 2
     },
     {
+      "id": "magic",
+      "label": "Magic",
+      "count": 2
+    },
+    {
       "id": "comedy",
       "label": "Comedy",
-      "count": 3
+      "count": 2
     },
     {
       "id": "dinner",
       "label": "Dinner",
-      "count": 1
+      "count": 2
     },
     {
       "id": "classic",
       "label": "Classic",
       "count": 2
-    },
-    {
-      "id": "magic",
-      "label": "Magic",
-      "count": 1
     }
   ],
   "indoor": [],
@@ -180,11 +191,11 @@
   "editor": {
     "stamp": "Tonight in Branson desk",
     "checked": "2027-01-02",
-    "note": "Show list from the 2027-01-01 scout (today's not in yet). Confirm times at the box office."
+    "note": "Times and seats change — confirm at the box office before you drive. Sources: scout 2027-01-02.md, shows-data board. Scout prose on file."
   },
   "counts": {
-    "shows": 9,
+    "shows": 10,
     "withTickets": 0
   },
-  "generated_at": "2027-01-02T05:00:58-06:00"
+  "generated_at": "2027-01-02T05:35:34-06:00"
 }
