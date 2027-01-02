@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -10,13 +10,15 @@ process.env.CONTRACTS_LOG_PIN = "desk-test-pin";
 delete process.env.VERCEL;
 
 const { cookieToken } = await import("./contracts-auth.ts");
-const { SIGNED_DELETE_BLOCKED, deleteOwnerInquiry } = await import("./inquiry-delete.ts");
+const { SIGNED_DELETE_BLOCKED, deleteOwnerInquiry, inquiryBlockedForSigning } = await import("./inquiry-delete.ts");
 const { DELETE } = await import("../app/api/owner-inquiries/[id]/delete/route.ts");
+const { POST: LOGIN } = await import("../app/api/contracts/log/login/route.ts");
 
 const ID = "2026-12-01T12-00-00-000Z-jane-owner-abcd1234";
 const OTHER_ID = "2026-12-02T12-00-00-000Z-other-owner-ffff9999";
 const TOKEN = "a".repeat(32);
 const OTHER_TOKEN = "b".repeat(32);
+const PIN = "desk-test-pin";
 
 function inquiry(partial: Partial<OwnerInquiry> & Pick<OwnerInquiry, "id" | "name">): OwnerInquiry {
   return {
@@ -36,6 +38,21 @@ function inquiry(partial: Partial<OwnerInquiry> & Pick<OwnerInquiry, "id" | "nam
     declinedNote: "",
     ip: "",
     ...partial,
+  };
+}
+
+function inviteFor(rec: OwnerInquiry, token: string, extra?: Partial<ContractInvite>): ContractInvite {
+  return {
+    token,
+    inquiryId: rec.id,
+    name: rec.name,
+    email: rec.email,
+    phone: rec.phone,
+    address: rec.address,
+    createdAt: rec.submittedAt,
+    usedAt: null,
+    contractId: null,
+    ...extra,
   };
 }
 
@@ -77,23 +94,66 @@ async function seedCard(
   }
 }
 
-function authedReq(id: string): Request {
+function originHeaders(extra?: Record<string, string>): Record<string, string> {
+  return {
+    origin: "http://local",
+    "sec-fetch-site": "same-origin",
+    cookie: `sv_contracts_log=${cookieToken()}`,
+    "content-type": "application/json",
+    ...extra,
+  };
+}
+
+function authedReq(id: string, body: unknown = { pin: PIN, confirmation: "DELETE" }): Request {
   return new Request(`http://local/api/owner-inquiries/${id}/delete`, {
     method: "DELETE",
-    headers: { cookie: `sv_contracts_log=${cookieToken()}` },
+    headers: originHeaders(),
+    body: JSON.stringify(body),
   });
+}
+
+async function findManifest(dir: string, id: string): Promise<string | null> {
+  const root = path.join(dir, "archives/deleted-inquiries", id);
+  if (!existsSync(root)) return null;
+  const ops = await readdir(root);
+  for (const op of ops) {
+    const manifest = path.join(root, op, "manifest.json");
+    if (existsSync(manifest)) return manifest;
+  }
+  return null;
 }
 
 test("PIN required", async () => {
   await withStore(async (dir) => {
     const rec = inquiry({ id: ID, name: "Jane Owner" });
     await seedCard(dir, rec);
-    const res = await DELETE(new Request(`http://local/api/owner-inquiries/${ID}/delete`, { method: "DELETE" }), {
-      params: Promise.resolve({ id: ID }),
-    });
+    const res = await DELETE(
+      new Request(`http://local/api/owner-inquiries/${ID}/delete`, {
+        method: "DELETE",
+        headers: { origin: "http://local", "sec-fetch-site": "same-origin", "content-type": "application/json" },
+        body: JSON.stringify({ pin: PIN, confirmation: "DELETE" }),
+      }),
+      { params: Promise.resolve({ id: ID }) },
+    );
     assert.equal(res.status, 401);
     const data = await res.json();
     assert.equal(data.error, "PIN required.");
+    assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
+  });
+});
+
+test("bare authenticated DELETE is rejected", async () => {
+  await withStore(async (dir) => {
+    const rec = inquiry({ id: ID, name: "Jane Owner" });
+    await seedCard(dir, rec);
+    const res = await DELETE(
+      new Request(`http://local/api/owner-inquiries/${ID}/delete`, {
+        method: "DELETE",
+        headers: originHeaders(),
+      }),
+      { params: Promise.resolve({ id: ID }) },
+    );
+    assert.equal(res.status, 400);
     assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
   });
 });
@@ -107,20 +167,8 @@ test("signed record is blocked and nothing is deleted", async () => {
       contractId: "contract-1",
       inviteToken: TOKEN,
     });
-    await seedCard(dir, rec, {
-      invite: {
-        token: TOKEN,
-        inquiryId: ID,
-        name: rec.name,
-        email: rec.email,
-        phone: rec.phone,
-        address: rec.address,
-        createdAt: rec.submittedAt,
-        usedAt: rec.submittedAt,
-        contractId: "contract-1",
-      },
-    });
-    await putFile(dir, "contracts/contract-1.json", JSON.stringify({ id: "contract-1" }));
+    await seedCard(dir, rec, { invite: inviteFor(rec, TOKEN, { usedAt: rec.submittedAt, contractId: "contract-1" }) });
+    await putFile(dir, "contracts/contract-1.json", JSON.stringify({ id: "contract-1", inquiryId: ID }));
     await putFile(dir, "contracts/executed/contract-1.pdf", Buffer.from("%PDF"), "application/pdf");
 
     const result = await deleteOwnerInquiry(ID);
@@ -133,7 +181,6 @@ test("signed record is blocked and nothing is deleted", async () => {
     assert.equal(existsSync(path.join(dir, `invites/${TOKEN}.json`)), true);
     assert.equal(existsSync(path.join(dir, "contracts/contract-1.json")), true);
     assert.equal(existsSync(path.join(dir, "contracts/executed/contract-1.pdf")), true);
-    assert.equal(existsSync(path.join(dir, `archives/deleted-inquiries/${ID}/backup.json`)), false);
 
     const routeRes = await DELETE(authedReq(ID), { params: Promise.resolve({ id: ID }) });
     assert.equal(routeRes.status, 409);
@@ -142,24 +189,62 @@ test("signed record is blocked and nothing is deleted", async () => {
   });
 });
 
+test("invite-only signed inquiry is blocked", async () => {
+  await withStore(async (dir) => {
+    const rec = inquiry({ id: ID, name: "Jane Owner", status: "approved", inviteToken: TOKEN });
+    await seedCard(dir, rec, { invite: inviteFor(rec, TOKEN, { usedAt: "2026-12-02T00:00:00.000Z", contractId: "contract-1" }) });
+    const result = await deleteOwnerInquiry(ID);
+    assert.equal(result.ok, false);
+    if (!result.ok) assert.equal(result.status, 409);
+    assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
+    const routeRes = await DELETE(authedReq(ID), { params: Promise.resolve({ id: ID }) });
+    assert.equal(routeRes.status, 409);
+  });
+});
+
+test("contract-only reference is blocked", async () => {
+  await withStore(async (dir) => {
+    const rec = inquiry({ id: ID, name: "Jane Owner", status: "approved" });
+    await seedCard(dir, rec);
+    await putFile(dir, "contracts/executed/orphan.json", JSON.stringify({ id: "orphan", inquiryId: ID }));
+    const result = await deleteOwnerInquiry(ID);
+    assert.equal(result.ok, false);
+    if (!result.ok) assert.equal(result.status, 409);
+    assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
+    assert.equal(existsSync(path.join(dir, "contracts/executed/orphan.json")), true);
+  });
+});
+
+test("corrupt invite fails closed", async () => {
+  await withStore(async (dir) => {
+    const rec = inquiry({ id: ID, name: "Jane Owner", inviteToken: TOKEN });
+    await seedCard(dir, rec);
+    await putFile(dir, `invites/${TOKEN}.json`, "{not-json");
+    const result = await deleteOwnerInquiry(ID);
+    assert.equal(result.ok, false);
+    if (!result.ok) assert.equal(result.status, 500);
+    assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
+    const routeRes = await DELETE(authedReq(ID), { params: Promise.resolve({ id: ID }) });
+    assert.notEqual(routeRes.status, 200);
+    assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
+  });
+});
+
+test("signedAt alone is blocked", async () => {
+  await withStore(async (dir) => {
+    const rec = inquiry({ id: ID, name: "Jane Owner", signedAt: "2026-12-02T00:00:00.000Z" });
+    await seedCard(dir, rec);
+    const result = await deleteOwnerInquiry(ID);
+    assert.equal(result.ok, false);
+    if (!result.ok) assert.equal(result.status, 409);
+  });
+});
+
 test("backup is written before delete, and a backup failure leaves the card", async () => {
   await withStore(async (dir) => {
     const photo = `inquiries/photos/${ID}/0-abcd1234.jpg`;
     const rec = inquiry({ id: ID, name: "Jane Owner", photoPathnames: [photo], inviteToken: TOKEN });
-    await seedCard(dir, rec, {
-      photoBytes: "jpeg-bytes",
-      invite: {
-        token: TOKEN,
-        inquiryId: ID,
-        name: rec.name,
-        email: rec.email,
-        phone: rec.phone,
-        address: rec.address,
-        createdAt: rec.submittedAt,
-        usedAt: null,
-        contractId: null,
-      },
-    });
+    await seedCard(dir, rec, { photoBytes: "jpeg-bytes", invite: inviteFor(rec, TOKEN) });
 
     await mkdir(path.join(dir, "archives"), { recursive: true });
     await writeFile(path.join(dir, "archives/deleted-inquiries"), "not-a-directory");
@@ -174,28 +259,61 @@ test("backup is written before delete, and a backup failure leaves the card", as
   await withStore(async (dir) => {
     const photo = `inquiries/photos/${ID}/0-abcd1234.jpg`;
     const rec = inquiry({ id: ID, name: "Jane Owner", photoPathnames: [photo], inviteToken: TOKEN });
-    await seedCard(dir, rec, {
-      photoBytes: "jpeg-bytes",
-      invite: {
-        token: TOKEN,
-        inquiryId: ID,
-        name: rec.name,
-        email: rec.email,
-        phone: rec.phone,
-        address: rec.address,
-        createdAt: rec.submittedAt,
-        usedAt: null,
-        contractId: null,
-      },
-    });
+    await seedCard(dir, rec, { photoBytes: "jpeg-bytes", invite: inviteFor(rec, TOKEN) });
     const result = await deleteOwnerInquiry(ID);
     assert.equal(result.ok, true);
-    const backup = JSON.parse(await readFile(path.join(dir, `archives/deleted-inquiries/${ID}/backup.json`), "utf8"));
+    if (!result.ok) return;
+    const manifestPath = await findManifest(dir, ID);
+    assert.ok(manifestPath);
+    const backup = JSON.parse(await readFile(manifestPath, "utf8"));
     assert.equal(typeof backup.deletedAt, "string");
-    assert.equal(backup.inquiry.id, ID);
-    assert.equal(backup.invite.token, TOKEN);
-    assert.equal(backup.archives.md.includes("Jane Owner"), true);
-    assert.equal(await readFile(path.join(dir, `archives/deleted-inquiries/${ID}/photos/0-abcd1234.jpg`), "utf8"), "jpeg-bytes");
+    assert.equal(backup.inquiryId, ID);
+    assert.equal(await readFile(path.join(dir, result.backupPath, "photos/0-abcd1234.jpg"), "utf8"), "jpeg-bytes");
+    assert.equal(existsSync(path.join(dir, result.backupPath, "inquiry.json")), true);
+    assert.equal(existsSync(path.join(dir, result.backupPath, "invite.json")), true);
+  });
+});
+
+test("missing listed photo is not deleted", async () => {
+  await withStore(async (dir) => {
+    const photo = `inquiries/photos/${ID}/0-abcd1234.jpg`;
+    const rec = inquiry({ id: ID, name: "Jane Owner", photoPathnames: [photo] });
+    await seedCard(dir, rec, { archives: true });
+    await unlink(path.join(dir, photo));
+    const result = await deleteOwnerInquiry(ID);
+    assert.equal(result.ok, false);
+    assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
+  });
+});
+
+test("retry keeps the first manifest and resumes", async () => {
+  await withStore(async (dir) => {
+    const rec = inquiry({ id: ID, name: "Jane Owner" });
+    await seedCard(dir, rec);
+    const first = await deleteOwnerInquiry(ID);
+    assert.equal(first.ok, true);
+    if (!first.ok) return;
+    const manifestPath = path.join(dir, first.backupPath, "manifest.json");
+    const before = await readFile(manifestPath, "utf8");
+    await putFile(dir, `inquiries/${ID}.json`, JSON.stringify(rec));
+    const second = await deleteOwnerInquiry(ID);
+    assert.equal(second.ok, true);
+    const after = await readFile(manifestPath, "utf8");
+    assert.equal(after, before);
+    assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), false);
+  });
+});
+
+test("delete claim blocks signing", async () => {
+  await withStore(async (dir) => {
+    const rec = inquiry({ id: ID, name: "Jane Owner", inviteToken: TOKEN });
+    await seedCard(dir, rec, { invite: inviteFor(rec, TOKEN) });
+    await putFile(
+      dir,
+      `deleting/${ID}.json`,
+      JSON.stringify({ inquiryId: ID, operationId: "op-1", startedAt: rec.submittedAt }),
+    );
+    assert.equal(await inquiryBlockedForSigning(ID), "This agreement link is no longer valid.");
   });
 });
 
@@ -210,32 +328,8 @@ test("delete removes exactly the expected pathnames", async () => {
       photoPathnames: [otherPhoto],
       inviteToken: OTHER_TOKEN,
     });
-    await seedCard(dir, rec, {
-      invite: {
-        token: TOKEN,
-        inquiryId: ID,
-        name: rec.name,
-        email: rec.email,
-        phone: rec.phone,
-        address: rec.address,
-        createdAt: rec.submittedAt,
-        usedAt: null,
-        contractId: null,
-      },
-    });
-    await seedCard(dir, other, {
-      invite: {
-        token: OTHER_TOKEN,
-        inquiryId: OTHER_ID,
-        name: other.name,
-        email: other.email,
-        phone: other.phone,
-        address: other.address,
-        createdAt: other.submittedAt,
-        usedAt: null,
-        contractId: null,
-      },
-    });
+    await seedCard(dir, rec, { invite: inviteFor(rec, TOKEN) });
+    await seedCard(dir, other, { invite: inviteFor(other, OTHER_TOKEN) });
     await putFile(dir, "contracts/keep-me.json", JSON.stringify({ id: "keep-me" }));
     await putFile(dir, "contracts/executed/keep-me.pdf", Buffer.from("%PDF"), "application/pdf");
 
@@ -255,7 +349,7 @@ test("delete removes exactly the expected pathnames", async () => {
     assert.equal(existsSync(path.join(dir, `archives/owner-reviews/${OTHER_ID}.json`)), true);
     assert.equal(existsSync(path.join(dir, "contracts/keep-me.json")), true);
     assert.equal(existsSync(path.join(dir, "contracts/executed/keep-me.pdf")), true);
-    assert.equal(existsSync(path.join(dir, `archives/deleted-inquiries/${ID}/backup.json`)), true);
+    assert.ok(await findManifest(dir, ID));
   });
 });
 
@@ -284,5 +378,42 @@ test("already-deleted id returns not found", async () => {
     const data = await second.json();
     assert.equal(data.ok, false);
     assert.equal(data.error, "Not found.");
+  });
+});
+
+test("wrong delete PIN stays on the desk and does not delete", async () => {
+  await withStore(async (dir) => {
+    const rec = inquiry({ id: ID, name: "Jane Owner" });
+    await seedCard(dir, rec);
+    const res = await DELETE(authedReq(ID, { pin: "wrong-pin", confirmation: "DELETE" }), {
+      params: Promise.resolve({ id: ID }),
+    });
+    assert.equal(res.status, 403);
+    const data = await res.json();
+    assert.equal(data.error, "Wrong PIN.");
+    assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
+  });
+});
+
+test("login PIN is rate-limited after 5 failures", async () => {
+  await withStore(async () => {
+    for (let i = 0; i < 5; i++) {
+      const res = await LOGIN(
+        new Request("http://local/api/contracts/log/login", {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.9" },
+          body: JSON.stringify({ pin: "wrong" }),
+        }),
+      );
+      assert.equal(res.status, 401);
+    }
+    const blocked = await LOGIN(
+      new Request("http://local/api/contracts/log/login", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.9" },
+        body: JSON.stringify({ pin: "wrong" }),
+      }),
+    );
+    assert.equal(blocked.status, 429);
   });
 });
