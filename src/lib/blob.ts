@@ -5,7 +5,7 @@
  * and private blobs are read/written as plain files under that folder.
  */
 import * as vb from "@vercel/blob";
-import { mkdir, readFile, readdir, stat, writeFile } from "fs/promises";
+import { copyFile, mkdir, readFile, readdir, stat, unlink, writeFile } from "fs/promises";
 import path from "path";
 
 type PutOpts = {
@@ -47,7 +47,7 @@ export async function put(pathname: string, body: string | Buffer | Uint8Array, 
   return { pathname, url: `file://${full}` };
 }
 
-export async function get(pathname: string, opts: { access: "private" | "public" }) {
+export async function get(pathname: string, opts: { access: "private" | "public"; useCache?: boolean }) {
   const root = localDir();
   if (!root) return vb.get(pathname, opts as Parameters<typeof vb.get>[1]);
   const full = safeLocalPath(root, pathname);
@@ -85,6 +85,90 @@ async function walk(dir: string): Promise<string[]> {
     else if (!n.endsWith(".ctype")) out.push(full);
   }
   return out;
+}
+
+function isNotFoundError(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  const e = err as { name?: string; code?: string; status?: number; statusCode?: number };
+  if (e instanceof vb.BlobNotFoundError) return true;
+  if (e.name === "BlobNotFoundError") return true;
+  if (e.code === "ENOENT") return true;
+  return e.status === 404 || e.statusCode === 404;
+}
+
+export async function head(pathname: string): Promise<{ size: number; contentType: string } | null> {
+  const root = localDir();
+  if (!root) {
+    try {
+      const meta = await vb.head(pathname);
+      return { size: meta.size, contentType: meta.contentType };
+    } catch (err) {
+      if (isNotFoundError(err)) return null;
+      throw err;
+    }
+  }
+  const full = safeLocalPath(root, pathname);
+  try {
+    const st = await stat(full);
+    if (!st.isFile()) return null;
+    let contentType = "application/octet-stream";
+    try {
+      contentType = (await readFile(`${full}.ctype`, "utf8")).trim() || contentType;
+    } catch {
+      /* default */
+    }
+    return { size: st.size, contentType };
+  } catch (err) {
+    if (isNotFoundError(err)) return null;
+    throw err;
+  }
+}
+
+export async function copy(
+  fromPathname: string,
+  toPathname: string,
+  opts: { access: "private" | "public"; contentType?: string; addRandomSuffix?: boolean; allowOverwrite?: boolean },
+) {
+  const root = localDir();
+  if (!root) {
+    return vb.copy(fromPathname, toPathname, opts as Parameters<typeof vb.copy>[2]);
+  }
+  const from = safeLocalPath(root, fromPathname);
+  const to = safeLocalPath(root, toPathname);
+  await mkdir(path.dirname(to), { recursive: true });
+  try {
+    await copyFile(from, to, opts.allowOverwrite ? 0 : 1);
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "EEXIST") {
+      throw new Error("This blob already exists (allowOverwrite is false).");
+    }
+    throw e;
+  }
+  const ctype = opts.contentType || (await head(fromPathname))?.contentType;
+  if (ctype) await writeFile(`${to}.ctype`, ctype);
+  return { pathname: toPathname, url: `file://${to}` };
+}
+
+export async function del(pathname: string | string[]) {
+  const root = localDir();
+  const paths = Array.isArray(pathname) ? pathname : [pathname];
+  if (!root) {
+    await vb.del(pathname);
+    return;
+  }
+  for (const p of paths) {
+    const full = safeLocalPath(root, p);
+    try {
+      await unlink(full);
+    } catch (err) {
+      if (!isNotFoundError(err)) throw err;
+    }
+    try {
+      await unlink(`${full}.ctype`);
+    } catch (err) {
+      if (!isNotFoundError(err)) throw err;
+    }
+  }
 }
 
 export async function list(opts: { prefix?: string; cursor?: string; limit?: number }) {
