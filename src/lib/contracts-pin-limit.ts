@@ -57,13 +57,31 @@ export async function clearPinFailures(req: Request, kind: "login" | "delete"): 
   await writeAttempts(pathname, { n: 0, windowStart: Date.now() });
 }
 
+function hostnameOf(host: string): string {
+  return host.split(",")[0].trim().replace(/:\d+$/, "").toLowerCase();
+}
+
+export function isAllowedSiteHost(host: string): boolean {
+  const h = hostnameOf(host);
+  if (!h) return false;
+  if (h === "localhost" || h === "127.0.0.1") return true;
+  if (h === "mybransonvacation.com" || h === "www.mybransonvacation.com") return true;
+  if (h === "summers-vacations-site.vercel.app") return true;
+  if (h.endsWith(".vercel.app") && h.startsWith("summers-vacations-site")) return true;
+  return false;
+}
+
 export function isSameOriginRequest(req: Request): boolean {
   const site = (req.headers.get("sec-fetch-site") || "").toLowerCase();
   if (site && site !== "same-origin") return false;
+  const hostHeader = req.headers.get("x-forwarded-host") || req.headers.get("host") || "";
+  const requestHost = hostHeader.split(",")[0].trim().toLowerCase();
+  if (!requestHost || !isAllowedSiteHost(requestHost)) return false;
   const origin = req.headers.get("origin");
   if (origin) {
     try {
-      return origin === new URL(req.url).origin;
+      const originHost = new URL(origin).host.toLowerCase();
+      return originHost === requestHost && isAllowedSiteHost(originHost);
     } catch {
       return false;
     }

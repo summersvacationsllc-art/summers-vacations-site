@@ -87,14 +87,24 @@ async function walk(dir: string): Promise<string[]> {
   return out;
 }
 
+function isNotFoundError(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  const e = err as { name?: string; code?: string; status?: number; statusCode?: number };
+  if (e instanceof vb.BlobNotFoundError) return true;
+  if (e.name === "BlobNotFoundError") return true;
+  if (e.code === "ENOENT") return true;
+  return e.status === 404 || e.statusCode === 404;
+}
+
 export async function head(pathname: string): Promise<{ size: number; contentType: string } | null> {
   const root = localDir();
   if (!root) {
     try {
       const meta = await vb.head(pathname);
       return { size: meta.size, contentType: meta.contentType };
-    } catch {
-      return null;
+    } catch (err) {
+      if (isNotFoundError(err)) return null;
+      throw err;
     }
   }
   const full = safeLocalPath(root, pathname);
@@ -108,8 +118,9 @@ export async function head(pathname: string): Promise<{ size: number; contentTyp
       /* default */
     }
     return { size: st.size, contentType };
-  } catch {
-    return null;
+  } catch (err) {
+    if (isNotFoundError(err)) return null;
+    throw err;
   }
 }
 
@@ -149,13 +160,13 @@ export async function del(pathname: string | string[]) {
     const full = safeLocalPath(root, p);
     try {
       await unlink(full);
-    } catch {
-      /* already gone */
+    } catch (err) {
+      if (!isNotFoundError(err)) throw err;
     }
     try {
       await unlink(`${full}.ctype`);
-    } catch {
-      /* no sidecar */
+    } catch (err) {
+      if (!isNotFoundError(err)) throw err;
     }
   }
 }

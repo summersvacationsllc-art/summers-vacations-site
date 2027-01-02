@@ -81,11 +81,11 @@ export function ContractLog() {
   const [needPin, setNeedPin] = useState(false);
   const [tab, setTab] = useState<"inquiries" | "signed">("inquiries");
   const [reviewFilter, setReviewFilter] = useState<"all" | "pending" | "approved" | "signed" | "declined">("all");
-  const [inquiries, setInquiries] = useState<OwnerInquiry[] | null>(null);
+  const [inquiries, setInquiries] = useState<(OwnerInquiry & { deletePending?: boolean })[] | null>(null);
   const [contracts, setContracts] = useState<ContractSummary[] | null>(null);
   const [error, setError] = useState("");
   const [open, setOpen] = useState<StoredContract | null>(null);
-  const [openInq, setOpenInq] = useState<OwnerInquiry | null>(null);
+  const [openInq, setOpenInq] = useState<(OwnerInquiry & { deletePending?: boolean }) | null>(null);
   const [copied, setCopied] = useState("");
   const [mailNote, setMailNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -97,13 +97,14 @@ export function ContractLog() {
     address: string;
     emailed: boolean;
   } | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<OwnerInquiry | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<(OwnerInquiry & { deletePending?: boolean }) | null>(null);
   const [deleteStep, setDeleteStep] = useState<1 | 2>(1);
   const [deleteTyped, setDeleteTyped] = useState("");
   const [deletePin, setDeletePin] = useState("");
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteNote, setDeleteNote] = useState("");
   const [deleteError, setDeleteError] = useState("");
+  const [cancelDeleteMode, setCancelDeleteMode] = useState(false);
 
   async function load() {
     setError("");
@@ -170,6 +171,7 @@ export function ContractLog() {
     setDeletePin("");
     setDeleteNote("");
     setDeleteError("");
+    setCancelDeleteMode(false);
     setNeedPin(true);
   }
 
@@ -192,9 +194,10 @@ export function ContractLog() {
     setDeletePin("");
     setDeleteBusy(false);
     setDeleteError("");
+    setCancelDeleteMode(false);
   }
 
-  function startDelete(card: OwnerInquiry) {
+  function startDelete(card: OwnerInquiry & { deletePending?: boolean }) {
     setError("");
     setMailNote("");
     setDeleteNote("");
@@ -203,6 +206,7 @@ export function ContractLog() {
     setDeleteStep(1);
     setDeleteTyped("");
     setDeletePin("");
+    setCancelDeleteMode(false);
   }
 
   async function permanentlyDelete() {
@@ -254,6 +258,42 @@ export function ContractLog() {
       setDeleteNote(`Deleted ${goneName}.`);
     } catch {
       setDeleteError("Network error while deleting. Try again.");
+    } finally {
+      setDeleteBusy(false);
+    }
+  }
+
+  async function cancelStuckDelete() {
+    if (!openInq || !deletePin.trim()) return;
+    setDeleteError("");
+    setDeleteBusy(true);
+    try {
+      const res = await fetch(`/api/owner-inquiries/${encodeURIComponent(openInq.id)}/delete/cancel`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin: deletePin }),
+      });
+      if (res.status === 401) {
+        setNeedPin(true);
+        setInquiries(null);
+        setContracts(null);
+        setOpenInq(null);
+        return;
+      }
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setDeleteError(data.error || "Could not cancel the delete.");
+        return;
+      }
+      setDeletePin("");
+      setCancelDeleteMode(false);
+      setDeleteTarget(null);
+      setDeleteNote("Delete cancelled.");
+      await load();
+      setOpenInq((cur) => (cur ? { ...cur, deletePending: false } : cur));
+    } catch {
+      setDeleteError("Network error while cancelling. Try again.");
     } finally {
       setDeleteBusy(false);
     }
@@ -733,7 +773,32 @@ export function ContractLog() {
                 </a>
               </>
             ) : null}
-            {card.status !== "signed" && !card.contractId && !card.signedAt ? (
+            {card.deletePending ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => startDelete(card)}
+                  className="rounded-full border border-[#bae6fd] bg-white px-5 py-2.5 text-sm font-semibold"
+                >
+                  Finish delete
+                </button>
+                <button
+                  type="button"
+                  disabled={deleteBusy}
+                  onClick={() => {
+                    setDeleteError("");
+                    setDeletePin("");
+                    setDeleteTyped("");
+                    setDeleteTarget(card);
+                    setDeleteStep(2);
+                    setCancelDeleteMode(true);
+                  }}
+                  className="rounded-full border border-[#bae6fd] bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
+                >
+                  Cancel delete
+                </button>
+              </>
+            ) : card.status !== "signed" && !card.contractId && !card.signedAt ? (
               <button
                 type="button"
                 onClick={() => startDelete(card)}
@@ -743,7 +808,47 @@ export function ContractLog() {
               </button>
             ) : null}
           </div>
-          {deleteTarget && deleteTarget.id === card.id ? (
+          {card.deletePending && cancelDeleteMode && deleteTarget && deleteTarget.id === card.id ? (
+            <div className="mt-4 rounded-2xl border border-[#bae6fd] bg-white p-4 text-sm">
+              <p className="font-bold">Cancel this stuck delete?</p>
+              <p className="mt-2 text-[#0369a1]">This only works if nothing has been deleted yet. Re-enter the PIN to cancel.</p>
+              <label className="mt-3 block text-xs font-semibold uppercase tracking-wide text-[#0369a1]">
+                PIN
+                <input
+                  type="password"
+                  inputMode="numeric"
+                  autoComplete="current-password"
+                  value={deletePin}
+                  onChange={(e) => setDeletePin(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-[#bae6fd] bg-white px-3 py-2 text-[16px] font-normal normal-case tracking-normal text-[#0c4a6e]"
+                />
+              </label>
+              {deleteError ? (
+                <p className="mt-2 text-sm text-red-700" role="alert">
+                  {deleteError}
+                </p>
+              ) : null}
+              <div className="mt-4 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  disabled={deleteBusy}
+                  onClick={cancelDelete}
+                  className="rounded-full border border-[#bae6fd] bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
+                >
+                  Back
+                </button>
+                <button
+                  type="button"
+                  disabled={deleteBusy || !deletePin.trim()}
+                  onClick={() => cancelStuckDelete()}
+                  className="rounded-full bg-[#0c4a6e] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+                >
+                  {deleteBusy ? "Working…" : "Cancel delete"}
+                </button>
+              </div>
+            </div>
+          ) : null}
+          {deleteTarget && deleteTarget.id === card.id && !cancelDeleteMode ? (
             <div className="mt-4 rounded-2xl border border-[#bae6fd] bg-white p-4 text-sm">
               {deleteStep === 1 ? (
                 <>

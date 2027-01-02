@@ -29,11 +29,11 @@ export async function DELETE(req: Request, ctx: { params: Promise<{ id: string }
   };
 
   if (!isSameOriginRequest(req)) {
-    await audit("rejected-origin");
+    console.log("contracts-delete rejected-origin", id);
     return NextResponse.json({ ok: false, error: "Same-origin request required." }, { status: 403 });
   }
   if (!isContractsAuthed(req)) {
-    await audit("rejected-unauthenticated");
+    console.log("contracts-delete rejected-unauthenticated", id);
     return NextResponse.json({ ok: false, error: "PIN required." }, { status: 401 });
   }
   if (await pinAttemptBlocked(req, "delete")) {
@@ -74,6 +74,7 @@ export async function DELETE(req: Request, ctx: { params: Promise<{ id: string }
     return NextResponse.json({ ok: false, error: "Type DELETE or the owner's name to confirm." }, { status: 400 });
   }
 
+  await audit("intent");
   try {
     const result = await deleteOwnerInquiry(id);
     if (!result.ok) {

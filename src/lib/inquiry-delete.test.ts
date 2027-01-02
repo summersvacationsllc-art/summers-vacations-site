@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { chmod, mkdtemp, mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -10,9 +10,13 @@ process.env.CONTRACTS_LOG_PIN = "desk-test-pin";
 delete process.env.VERCEL;
 
 const { cookieToken } = await import("./contracts-auth.ts");
-const { SIGNED_DELETE_BLOCKED, deleteOwnerInquiry, inquiryBlockedForSigning } = await import("./inquiry-delete.ts");
+const { SIGNED_DELETE_BLOCKED, deleteOwnerInquiry, inquiryBlockedForSigning, inquiryHasDeleteClaim } = await import(
+  "./inquiry-delete.ts"
+);
 const { DELETE } = await import("../app/api/owner-inquiries/[id]/delete/route.ts");
+const { POST: CANCEL } = await import("../app/api/owner-inquiries/[id]/delete/cancel/route.ts");
 const { POST: LOGIN } = await import("../app/api/contracts/log/login/route.ts");
+const { isSameOriginRequest } = await import("./contracts-pin-limit.ts");
 
 const ID = "2026-12-01T12-00-00-000Z-jane-owner-abcd1234";
 const OTHER_ID = "2026-12-02T12-00-00-000Z-other-owner-ffff9999";
@@ -96,7 +100,8 @@ async function seedCard(
 
 function originHeaders(extra?: Record<string, string>): Record<string, string> {
   return {
-    origin: "http://local",
+    host: "localhost",
+    origin: "http://localhost",
     "sec-fetch-site": "same-origin",
     cookie: `sv_contracts_log=${cookieToken()}`,
     "content-type": "application/json",
@@ -105,7 +110,7 @@ function originHeaders(extra?: Record<string, string>): Record<string, string> {
 }
 
 function authedReq(id: string, body: unknown = { pin: PIN, confirmation: "DELETE" }): Request {
-  return new Request(`http://local/api/owner-inquiries/${id}/delete`, {
+  return new Request(`http://localhost/api/owner-inquiries/${id}/delete`, {
     method: "DELETE",
     headers: originHeaders(),
     body: JSON.stringify(body),
@@ -128,9 +133,9 @@ test("PIN required", async () => {
     const rec = inquiry({ id: ID, name: "Jane Owner" });
     await seedCard(dir, rec);
     const res = await DELETE(
-      new Request(`http://local/api/owner-inquiries/${ID}/delete`, {
+      new Request(`http://localhost/api/owner-inquiries/${ID}/delete`, {
         method: "DELETE",
-        headers: { origin: "http://local", "sec-fetch-site": "same-origin", "content-type": "application/json" },
+        headers: { host: "localhost", origin: "http://localhost", "sec-fetch-site": "same-origin", "content-type": "application/json" },
         body: JSON.stringify({ pin: PIN, confirmation: "DELETE" }),
       }),
       { params: Promise.resolve({ id: ID }) },
@@ -147,7 +152,7 @@ test("bare authenticated DELETE is rejected", async () => {
     const rec = inquiry({ id: ID, name: "Jane Owner" });
     await seedCard(dir, rec);
     const res = await DELETE(
-      new Request(`http://local/api/owner-inquiries/${ID}/delete`, {
+      new Request(`http://localhost/api/owner-inquiries/${ID}/delete`, {
         method: "DELETE",
         headers: originHeaders(),
       }),
@@ -283,24 +288,108 @@ test("missing listed photo is not deleted", async () => {
     const result = await deleteOwnerInquiry(ID);
     assert.equal(result.ok, false);
     assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
+    assert.equal(await inquiryHasDeleteClaim(ID), false);
+    assert.equal(await inquiryBlockedForSigning(ID), null);
   });
 });
 
-test("retry keeps the first manifest and resumes", async () => {
+async function plantCompletedBackup(
+  dir: string,
+  rec: OwnerInquiry,
+  invite: ContractInvite | null,
+  operationId: string,
+) {
+  const root = `archives/deleted-inquiries/${rec.id}/${operationId}`;
+  const objects: { source: string; backup: string; size: number }[] = [];
+  const deletePathnames: string[] = [];
+  const add = async (source: string, backup: string) => {
+    const body = await readFile(path.join(dir, source));
+    await putFile(dir, backup, body);
+    objects.push({ source, backup, size: body.length });
+    deletePathnames.push(source);
+  };
+  if (invite) await add(`invites/${invite.token}.json`, `${root}/invite.json`);
+  await add(`archives/owner-reviews/${rec.id}.json`, `${root}/archive.json`);
+  await add(`archives/owner-reviews/${rec.id}.md`, `${root}/archive.md`);
+  await add(`archives/owner-reviews/${rec.id}.txt`, `${root}/archive.txt`);
+  for (const photo of rec.photoPathnames) {
+    await add(photo, `${root}/photos/${photo.split("/").pop()}`);
+  }
+  await add(`inquiries/${rec.id}.json`, `${root}/inquiry.json`);
+  await putFile(
+    dir,
+    `${root}/manifest.json`,
+    JSON.stringify({
+      operationId,
+      inquiryId: rec.id,
+      deletedAt: rec.submittedAt,
+      completedAt: rec.submittedAt,
+      inquiryName: rec.name,
+      inviteToken: rec.inviteToken,
+      objects,
+      deletePathnames,
+    }),
+  );
+  await putFile(
+    dir,
+    `deleting/${rec.id}.json`,
+    JSON.stringify({ inquiryId: rec.id, operationId, startedAt: "2020-01-01T00:00:00.000Z" }),
+  );
+  return root;
+}
+
+test("retry finishes when only the inquiry JSON is already gone", async () => {
   await withStore(async (dir) => {
-    const rec = inquiry({ id: ID, name: "Jane Owner" });
-    await seedCard(dir, rec);
+    const photo = `inquiries/photos/${ID}/0-abcd1234.jpg`;
+    const rec = inquiry({ id: ID, name: "Jane Owner", photoPathnames: [photo], inviteToken: TOKEN });
+    const invite = inviteFor(rec, TOKEN);
+    await seedCard(dir, rec, { invite, photoBytes: "jpeg-bytes" });
+    await plantCompletedBackup(dir, rec, invite, "op-legacy");
+    await unlink(path.join(dir, `inquiries/${ID}.json`));
+    const result = await deleteOwnerInquiry(ID);
+    assert.equal(result.ok, true);
+    assert.equal(existsSync(path.join(dir, photo)), false);
+    assert.equal(existsSync(path.join(dir, `invites/${TOKEN}.json`)), false);
+    assert.equal(existsSync(path.join(dir, `archives/owner-reviews/${ID}.json`)), false);
+    assert.equal(await inquiryHasDeleteClaim(ID), false);
+  });
+});
+
+test("retry finishes when everything but the inquiry JSON is already gone", async () => {
+  await withStore(async (dir) => {
+    const photo = `inquiries/photos/${ID}/0-abcd1234.jpg`;
+    const rec = inquiry({ id: ID, name: "Jane Owner", photoPathnames: [photo], inviteToken: TOKEN });
+    const invite = inviteFor(rec, TOKEN);
+    await seedCard(dir, rec, { invite, photoBytes: "jpeg-bytes" });
+    await plantCompletedBackup(dir, rec, invite, "op-rest");
+    await unlink(path.join(dir, photo));
+    await unlink(path.join(dir, `invites/${TOKEN}.json`));
+    await unlink(path.join(dir, `archives/owner-reviews/${ID}.json`));
+    await unlink(path.join(dir, `archives/owner-reviews/${ID}.md`));
+    await unlink(path.join(dir, `archives/owner-reviews/${ID}.txt`));
+    const result = await deleteOwnerInquiry(ID);
+    assert.equal(result.ok, true);
+    assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), false);
+  });
+});
+
+test("retry finishes after a photo delete fails midway", async () => {
+  await withStore(async (dir) => {
+    const photoA = `inquiries/photos/${ID}/0-abcd1234.jpg`;
+    const photoB = `inquiries/photos/${ID}/1-abcd1234.jpg`;
+    const rec = inquiry({ id: ID, name: "Jane Owner", photoPathnames: [photoA, photoB] });
+    await seedCard(dir, rec, { photoBytes: "jpeg-bytes" });
+    await plantCompletedBackup(dir, rec, null, "op-mid");
+    const photoDir = path.join(dir, `inquiries/photos/${ID}`);
+    await chmod(photoDir, 0o555);
     const first = await deleteOwnerInquiry(ID);
-    assert.equal(first.ok, true);
-    if (!first.ok) return;
-    const manifestPath = path.join(dir, first.backupPath, "manifest.json");
-    const before = await readFile(manifestPath, "utf8");
-    await putFile(dir, `inquiries/${ID}.json`, JSON.stringify(rec));
+    await chmod(photoDir, 0o755);
+    assert.equal(first.ok, false);
+    assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
     const second = await deleteOwnerInquiry(ID);
     assert.equal(second.ok, true);
-    const after = await readFile(manifestPath, "utf8");
-    assert.equal(after, before);
     assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), false);
+    assert.equal(existsSync(path.join(dir, photoB)), false);
   });
 });
 
@@ -391,6 +480,74 @@ test("wrong delete PIN stays on the desk and does not delete", async () => {
     assert.equal(res.status, 403);
     const data = await res.json();
     assert.equal(data.error, "Wrong PIN.");
+    assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
+  });
+});
+
+test("unauthenticated delete does not write a blob audit", async () => {
+  await withStore(async (dir) => {
+    const rec = inquiry({ id: ID, name: "Jane Owner" });
+    await seedCard(dir, rec);
+    const res = await DELETE(
+      new Request(`http://localhost/api/owner-inquiries/${ID}/delete`, {
+        method: "DELETE",
+        headers: { host: "localhost", origin: "http://localhost", "sec-fetch-site": "same-origin", "content-type": "application/json" },
+        body: JSON.stringify({ pin: PIN, confirmation: "DELETE" }),
+      }),
+      { params: Promise.resolve({ id: ID }) },
+    );
+    assert.equal(res.status, 401);
+    assert.equal(existsSync(path.join(dir, "archives/delete-audit")), false);
+  });
+});
+
+test("origin allowlist accepts the live host and rejects a foreign origin", async () => {
+  const ok = new Request("https://mybransonvacation.com/api/owner-inquiries/x/delete", {
+    headers: {
+      host: "mybransonvacation.com",
+      origin: "https://mybransonvacation.com",
+      "sec-fetch-site": "same-origin",
+    },
+  });
+  const preview = new Request("https://summers-vacations-site-git-delete.vercel.app/api/owner-inquiries/x/delete", {
+    headers: {
+      host: "summers-vacations-site-git-delete.vercel.app",
+      origin: "https://summers-vacations-site-git-delete.vercel.app",
+      "sec-fetch-site": "same-origin",
+    },
+  });
+  const bad = new Request("https://mybransonvacation.com/api/owner-inquiries/x/delete", {
+    headers: {
+      host: "mybransonvacation.com",
+      origin: "https://evil.example",
+      "sec-fetch-site": "same-origin",
+    },
+  });
+  assert.equal(isSameOriginRequest(ok), true);
+  assert.equal(isSameOriginRequest(preview), true);
+  assert.equal(isSameOriginRequest(bad), false);
+});
+
+test("cancel releases a stuck claim when nothing was deleted", async () => {
+  await withStore(async (dir) => {
+    const rec = inquiry({ id: ID, name: "Jane Owner" });
+    await seedCard(dir, rec);
+    await putFile(
+      dir,
+      `deleting/${ID}.json`,
+      JSON.stringify({ inquiryId: ID, operationId: "op-stuck", startedAt: "2020-01-01T00:00:00.000Z" }),
+    );
+    assert.equal(await inquiryBlockedForSigning(ID), "This agreement link is no longer valid.");
+    const res = await CANCEL(
+      new Request(`http://localhost/api/owner-inquiries/${ID}/delete/cancel`, {
+        method: "POST",
+        headers: originHeaders(),
+        body: JSON.stringify({ pin: PIN }),
+      }),
+      { params: Promise.resolve({ id: ID }) },
+    );
+    assert.equal(res.status, 200);
+    assert.equal(await inquiryHasDeleteClaim(ID), false);
     assert.equal(existsSync(path.join(dir, `inquiries/${ID}.json`)), true);
   });
 });

@@ -26,6 +26,7 @@ type DeleteManifest = {
   deletedAt: string;
   completedAt: string;
   inquiryName: string;
+  inviteToken: string | null;
   objects: BackupObject[];
   deletePathnames: string[];
 };
@@ -127,6 +128,10 @@ export async function inquiryHasDeleteClaim(id: string): Promise<boolean> {
   return Boolean(claim);
 }
 
+async function releaseClaim(id: string): Promise<void> {
+  await del(deleteClaimPath(id));
+}
+
 /** Signing must stop if the review card is gone or a delete is in progress. */
 export async function inquiryBlockedForSigning(inquiryId: string): Promise<string | null> {
   if (!isSafeInquiryId(inquiryId)) return "This agreement link is no longer valid.";
@@ -167,12 +172,33 @@ async function contractReferencesInquiry(inquiryId: string): Promise<boolean> {
   return false;
 }
 
-async function loadInviteForDelete(rec: OwnerInquiry): Promise<ContractInvite | null> {
+async function objectRemovedByThisOp(manifest: DeleteManifest, pathname: string): Promise<boolean> {
+  if (!manifest.deletePathnames.includes(pathname)) return false;
+  const source = await head(pathname);
+  if (source) return false;
+  const backup = manifest.objects.find((o) => o.source === pathname);
+  if (!backup) return false;
+  const dst = await head(backup.backup);
+  return Boolean(dst && dst.size === backup.size);
+}
+
+async function loadInviteForDelete(
+  rec: OwnerInquiry,
+  manifest?: DeleteManifest | null,
+): Promise<ContractInvite | null> {
   if (!rec.inviteToken) return null;
   if (!isSafeInviteToken(rec.inviteToken)) {
     throw new Error("Invite token is invalid.");
   }
-  const invite = await readJson<ContractInvite>(invitePath(rec.inviteToken));
+  const pathname = invitePath(rec.inviteToken);
+  if (manifest && (await objectRemovedByThisOp(manifest, pathname))) {
+    const backup = manifest.objects.find((o) => o.source === pathname);
+    if (!backup) throw new Error("Invite record could not be read.");
+    const invite = await readJson<ContractInvite>(backup.backup);
+    if (!invite) throw new Error("Invite record could not be read.");
+    return invite;
+  }
+  const invite = await readJson<ContractInvite>(pathname);
   if (!invite) {
     throw new Error("Invite record could not be read.");
   }
@@ -182,9 +208,9 @@ async function loadInviteForDelete(rec: OwnerInquiry): Promise<ContractInvite | 
   return invite;
 }
 
-async function signedBlockReason(rec: OwnerInquiry): Promise<string | null> {
+async function signedBlockReason(rec: OwnerInquiry, manifest?: DeleteManifest | null): Promise<string | null> {
   if (inquiryLooksSigned(rec)) return SIGNED_DELETE_BLOCKED;
-  const invite = await loadInviteForDelete(rec);
+  const invite = await loadInviteForDelete(rec, manifest);
   if (invite && inviteLooksUsed(invite)) return SIGNED_DELETE_BLOCKED;
   if (await contractReferencesInquiry(rec.id)) return SIGNED_DELETE_BLOCKED;
   return null;
@@ -193,9 +219,9 @@ async function signedBlockReason(rec: OwnerInquiry): Promise<string | null> {
 async function verifyCopy(source: string, backup: string): Promise<BackupObject> {
   const src = await head(source);
   const dst = await head(backup);
-  if (!src || !dst || src.size !== dst.size) {
-    throw new Error("Backup verification failed.");
-  }
+  if (!dst) throw new Error("Backup verification failed.");
+  if (src && src.size !== dst.size) throw new Error("Backup verification failed.");
+  if (!src && dst.size < 0) throw new Error("Backup verification failed.");
   return { source, backup, size: dst.size };
 }
 
@@ -212,6 +238,19 @@ async function copyAndVerify(source: string, backup: string, contentType: string
   return verifyCopy(source, backup);
 }
 
+async function reverifyManifest(manifest: DeleteManifest): Promise<void> {
+  for (const obj of manifest.objects) {
+    const dst = await head(obj.backup);
+    if (!dst || dst.size !== obj.size) {
+      throw new Error("Backup verification failed.");
+    }
+    const src = await head(obj.source);
+    if (src && src.size !== obj.size) {
+      throw new Error("Backup verification failed.");
+    }
+  }
+}
+
 async function findExistingManifest(id: string, operationId: string): Promise<DeleteManifest | null> {
   const pathname = `${backupRoot(id, operationId)}/manifest.json`;
   try {
@@ -219,6 +258,12 @@ async function findExistingManifest(id: string, operationId: string): Promise<De
   } catch {
     throw new Error("Existing backup manifest could not be read.");
   }
+}
+
+function orderedDeletes(manifest: DeleteManifest): string[] {
+  const inquiry = inquiryPath(manifest.inquiryId);
+  const rest = manifest.deletePathnames.filter((p) => p !== inquiry);
+  return manifest.deletePathnames.includes(inquiry) ? [...rest, inquiry] : rest;
 }
 
 async function writeBackup(
@@ -229,10 +274,6 @@ async function writeBackup(
   const root = backupRoot(rec.id, operationId);
   const objects: BackupObject[] = [];
   const deletePathnames: string[] = [];
-
-  const inquirySrc = inquiryPath(rec.id);
-  objects.push(await copyAndVerify(inquirySrc, `${root}/inquiry.json`, "application/json"));
-  deletePathnames.push(inquirySrc);
 
   if (invite && rec.inviteToken) {
     const inviteSrc = invitePath(rec.inviteToken);
@@ -266,12 +307,17 @@ async function writeBackup(
     deletePathnames.push(photo);
   }
 
+  const inquirySrc = inquiryPath(rec.id);
+  objects.push(await copyAndVerify(inquirySrc, `${root}/inquiry.json`, "application/json"));
+  deletePathnames.push(inquirySrc);
+
   const manifest: DeleteManifest = {
     operationId,
     inquiryId: rec.id,
     deletedAt: new Date().toISOString(),
     completedAt: new Date().toISOString(),
     inquiryName: rec.name,
+    inviteToken: rec.inviteToken,
     objects,
     deletePathnames,
   };
@@ -285,11 +331,121 @@ async function writeBackup(
 
 async function remainingDeletes(manifest: DeleteManifest): Promise<string[]> {
   const left: string[] = [];
-  for (const pathname of manifest.deletePathnames) {
+  for (const pathname of orderedDeletes(manifest)) {
     if (pathname.startsWith("contracts/")) continue;
     if (await head(pathname)) left.push(pathname);
   }
   return left;
+}
+
+async function anySourceRemoved(manifest: DeleteManifest): Promise<boolean> {
+  for (const pathname of manifest.deletePathnames) {
+    if (!(await head(pathname))) return true;
+  }
+  return false;
+}
+
+async function abortBeforeDelete(id: string, result: DeleteInquiryResult): Promise<DeleteInquiryResult> {
+  try {
+    await releaseClaim(id);
+  } catch {
+    /* claim release is best-effort after an abort with nothing deleted */
+  }
+  return result;
+}
+
+async function resumeFromManifest(
+  id: string,
+  claim: DeleteClaim,
+  manifest: DeleteManifest,
+): Promise<DeleteInquiryResult> {
+  const backupPath = backupRoot(id, claim.operationId);
+  try {
+    await reverifyManifest(manifest);
+  } catch {
+    return { ok: false, status: 500, error: "Could not back up this review card.", backupPath };
+  }
+
+  if (await contractReferencesInquiry(id)) {
+    return { ok: false, status: 409, error: SIGNED_DELETE_BLOCKED, backupPath };
+  }
+
+  const inquiryGone = !(await head(inquiryPath(id)));
+  if (!inquiryGone) {
+    let latest: OwnerInquiry | null = null;
+    try {
+      latest = await readJson<OwnerInquiry>(inquiryPath(id));
+    } catch {
+      return { ok: false, status: 500, error: "Could not read this review card.", backupPath };
+    }
+    if (!latest || latest.id !== id) {
+      return { ok: false, status: 409, error: "This review card changed before it could be deleted.", backupPath };
+    }
+    try {
+      const blocked = await signedBlockReason(latest, manifest);
+      if (blocked) return { ok: false, status: 409, error: blocked, backupPath };
+    } catch {
+      return {
+        ok: false,
+        status: 500,
+        error: "Could not confirm whether this owner has a signed contract.",
+        backupPath,
+      };
+    }
+  } else if (manifest.inviteToken) {
+    const inviteSrc = invitePath(manifest.inviteToken);
+    const inviteStillThere = await head(inviteSrc);
+    if (inviteStillThere) {
+      try {
+        const invite = await readJson<ContractInvite>(inviteSrc);
+        if (!invite) throw new Error("unreadable");
+        if (inviteLooksUsed(invite)) {
+          return { ok: false, status: 409, error: SIGNED_DELETE_BLOCKED, backupPath };
+        }
+      } catch {
+        return {
+          ok: false,
+          status: 500,
+          error: "Could not confirm whether this owner has a signed contract.",
+          backupPath,
+        };
+      }
+    } else if (!(await objectRemovedByThisOp(manifest, inviteSrc))) {
+      return {
+        ok: false,
+        status: 500,
+        error: "Could not confirm whether this owner has a signed contract.",
+        backupPath,
+      };
+    }
+  }
+
+  const toDelete = await remainingDeletes(manifest);
+  for (const pathname of toDelete) {
+    if (pathname.startsWith("contracts/")) {
+      return { ok: false, status: 500, error: "Could not delete this review card.", backupPath };
+    }
+  }
+
+  try {
+    for (const pathname of toDelete) {
+      await del(pathname);
+    }
+  } catch {
+    return { ok: false, status: 500, error: "Could not delete this review card.", backupPath };
+  }
+
+  const stillThere = await remainingDeletes(manifest);
+  if (stillThere.length) {
+    return { ok: false, status: 500, error: "Could not delete this review card.", backupPath };
+  }
+
+  try {
+    await releaseClaim(id);
+  } catch {
+    /* inquiry is gone; leftover claim is cleaned on the next finish */
+  }
+  return { ok: true, id, backupPath };
 }
 
 /**
@@ -299,6 +455,14 @@ async function remainingDeletes(manifest: DeleteManifest): Promise<string[]> {
 export async function deleteOwnerInquiry(id: string): Promise<DeleteInquiryResult> {
   if (!isSafeInquiryId(id)) {
     return { ok: false, status: 400, error: "Invalid id." };
+  }
+
+  const existingClaim = await readDeleteClaim(id);
+  if (existingClaim) {
+    const manifest = await findExistingManifest(id, existingClaim.operationId).catch(() => null);
+    if (manifest) {
+      return resumeFromManifest(id, existingClaim, manifest);
+    }
   }
 
   let rec: OwnerInquiry | null = null;
@@ -319,7 +483,7 @@ export async function deleteOwnerInquiry(id: string): Promise<DeleteInquiryResul
   }
   if (blocked) return { ok: false, status: 409, error: blocked };
 
-  let claim = await readDeleteClaim(id);
+  let claim = existingClaim;
   if (!claim) {
     claim = {
       inquiryId: id,
@@ -341,64 +505,77 @@ export async function deleteOwnerInquiry(id: string): Promise<DeleteInquiryResul
     if (!manifest) {
       const invite = await loadInviteForDelete(rec);
       manifest = await writeBackup(rec, invite, claim.operationId);
+    } else {
+      await reverifyManifest(manifest);
     }
   } catch {
-    return {
+    return abortBeforeDelete(id, {
       ok: false,
       status: 500,
       error: "Could not back up this review card.",
       backupPath,
-    };
+    });
   }
 
   let latest: OwnerInquiry | null = null;
   try {
     latest = await readJson<OwnerInquiry>(inquiryPath(id));
     if (!latest || latest.id !== id) {
-      return { ok: false, status: 409, error: "This review card changed before it could be deleted.", backupPath };
+      return abortBeforeDelete(id, {
+        ok: false,
+        status: 409,
+        error: "This review card changed before it could be deleted.",
+        backupPath,
+      });
     }
-    const again = await signedBlockReason(latest);
-    if (again) return { ok: false, status: 409, error: again, backupPath };
+    const again = await signedBlockReason(latest, manifest);
+    if (again) {
+      return abortBeforeDelete(id, { ok: false, status: 409, error: again, backupPath });
+    }
     if (JSON.stringify(latest) !== JSON.stringify(rec)) {
-      return { ok: false, status: 409, error: "This review card changed before it could be deleted.", backupPath };
+      return abortBeforeDelete(id, {
+        ok: false,
+        status: 409,
+        error: "This review card changed before it could be deleted.",
+        backupPath,
+      });
     }
   } catch {
-    return {
+    return abortBeforeDelete(id, {
       ok: false,
       status: 500,
       error: "Could not confirm whether this owner has a signed contract.",
       backupPath,
-    };
+    });
   }
 
-  const toDelete = await remainingDeletes(manifest);
-  for (const pathname of toDelete) {
-    if (pathname.startsWith("contracts/")) {
-      return { ok: false, status: 500, error: "Could not delete this review card.", backupPath };
-    }
-  }
+  return resumeFromManifest(id, claim, manifest);
+}
 
+export async function cancelStuckDelete(id: string): Promise<DeleteInquiryResult> {
+  if (!isSafeInquiryId(id)) {
+    return { ok: false, status: 400, error: "Invalid id." };
+  }
+  const claim = await readDeleteClaim(id);
+  if (!claim) {
+    return { ok: false, status: 404, error: "Not found." };
+  }
+  const backupPath = backupRoot(id, claim.operationId);
+  let manifest: DeleteManifest | null = null;
   try {
-    if (toDelete.length) await del(toDelete);
+    manifest = await findExistingManifest(id, claim.operationId);
   } catch {
+    return { ok: false, status: 500, error: "Could not read the delete backup.", backupPath };
+  }
+  if (manifest && (await anySourceRemoved(manifest))) {
     return {
       ok: false,
-      status: 500,
-      error: "Could not delete this review card.",
+      status: 409,
+      error: "This delete already removed files. Finish the delete instead.",
       backupPath,
     };
   }
-
-  const stillThere = await remainingDeletes(manifest);
-  if (stillThere.length) {
-    return {
-      ok: false,
-      status: 500,
-      error: "Could not delete this review card.",
-      backupPath,
-    };
-  }
-
+  await releaseClaim(id);
   return { ok: true, id, backupPath };
 }
 

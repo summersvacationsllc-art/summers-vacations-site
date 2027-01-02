@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getInvite } from "@/lib/owner-inquiries";
+import { inquiryBlockedForSigning } from "@/lib/inquiry-delete";
 import { templateFor } from "@/lib/contract-templates";
 import { ContractForm, type InitialInvite } from "./ContractForm";
 
@@ -34,6 +35,11 @@ export default async function ContractsPage({
         initialInvite = { state: "bad", error: "This link is not valid." };
       } else if (inv.usedAt) {
         initialInvite = { state: "bad", error: "This agreement link was already used." };
+      } else if (inv.inquiryId && (await inquiryBlockedForSigning(inv.inquiryId))) {
+        initialInvite = {
+          state: "bad",
+          error: "This agreement link is no longer available. Contact Brian if you still need to sign.",
+        };
       } else {
         initialInvite = {
           state: "ok",
