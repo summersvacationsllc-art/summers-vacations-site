@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "shows": [
     {
       "name": "Amazing Acrobats of Shanghai / Grand Shanghai Circus",
@@ -7,17 +7,17 @@
       "venue": "Mickey Gilley Grand Shanghai Theatre",
       "venueAddress": "3455 W 76 Country Blvd",
       "desc": "Spectacular acrobatic and circus performance with high-flying acts and impressive feats",
-      "price": "$88\u2013$109",
-      "ticketNote": "Tickets from ~$88\u2013$109",
+      "price": "$88–$109",
+      "ticketNote": "Tickets from ~$88–$109",
       "sources": "americanarenas.com, bransonshows.com (verified Friday, January 1, 2027)",
+      "lat": 36.64161,
+      "lng": -93.28505,
       "sortMinutes": 840,
       "bucket": "matinee",
       "chip": "thrill",
-      "icon": "\ud83e\udd38",
+      "icon": "🤸",
       "for": "thrill",
-      "ticketOk": false,
-      "lat": 36.64161,
-      "lng": -93.28505
+      "ticketOk": false
     },
     {
       "name": "Aaron Wayne",
@@ -25,15 +25,15 @@
       "venue": "Americana Theatre",
       "venueAddress": "2905 W 76 Country Blvd",
       "desc": "Comedy hypnosis and entertainment show featuring audience interaction and laughs",
-      "price": "$84\u2013$86",
-      "ticketNote": "Tickets from ~$84\u2013$86",
+      "price": "$84–$86",
+      "ticketNote": "Tickets from ~$84–$86",
       "sources": "americanarenas.com, concertfix.com (verified Friday, January 1, 2027)",
       "lat": 36.6386381,
       "lng": -93.2735125,
       "sortMinutes": 1020,
       "bucket": "late_afternoon",
       "chip": "comedy",
-      "icon": "\ud83d\ude02",
+      "icon": "😂",
       "for": "comedy",
       "ticketOk": false
     },
@@ -46,14 +46,14 @@
       "price": "",
       "ticketNote": "Tickets available",
       "sources": "bransonshowtickets.com, thebransonfam.com, dollyparton.com (verified Friday, January 1, 2027)",
+      "lat": 36.6428134,
+      "lng": -93.2465619,
       "sortMinutes": 1050,
       "bucket": "late_afternoon",
       "chip": "dinner",
-      "icon": "\ud83c\udf7d\ufe0f",
+      "icon": "🍽️",
       "for": "dinner",
-      "ticketOk": false,
-      "lat": 36.6428134,
-      "lng": -93.2465619
+      "ticketOk": false
     },
     {
       "name": "Amazing Acrobats of Shanghai / Grand Shanghai Circus",
@@ -61,17 +61,17 @@
       "venue": "Mickey Gilley Grand Shanghai Theatre",
       "venueAddress": "3455 W 76 Country Blvd",
       "desc": "Evening spectacular acrobatic and circus performance with high-flying acts and impressive feats",
-      "price": "$88\u2013$109",
-      "ticketNote": "Tickets from ~$88\u2013$109",
+      "price": "$88–$109",
+      "ticketNote": "Tickets from ~$88–$109",
       "sources": "americanarenas.com, bransonshows.com (verified Friday, January 1, 2027)",
+      "lat": 36.64161,
+      "lng": -93.28505,
       "sortMinutes": 1170,
       "bucket": "evening",
       "chip": "thrill",
-      "icon": "\ud83e\udd38",
+      "icon": "🤸",
       "for": "thrill",
-      "ticketOk": false,
-      "lat": 36.64161,
-      "lng": -93.28505
+      "ticketOk": false
     },
     {
       "name": "Legends in Concert",
@@ -79,15 +79,15 @@
       "venue": "Pepsi Legends Theater",
       "venueAddress": "1600 W 76 Country Blvd",
       "desc": "World-class tribute artists deliver high-energy performances honoring music legends with spot-on vocals, costumes, and live band",
-      "price": "$48\u2013$53",
-      "ticketNote": "Tickets from ~$48\u2013$53",
+      "price": "$48–$53",
+      "ticketNote": "Tickets from ~$48–$53",
       "sources": "pepsilegendstheatre.branson.direct, bransonshowtickets.com (verified Friday, January 1, 2027)",
       "lat": 36.64151,
       "lng": -93.24753,
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "classic",
-      "icon": "\ud83c\udfb8",
+      "icon": "🎸",
       "for": "classic",
       "ticketOk": false
     },
@@ -105,7 +105,7 @@
       "sortMinutes": 1200,
       "bucket": "evening",
       "chip": "magic",
-      "icon": "\ud83e\ude84",
+      "icon": "🪄",
       "for": "magic",
       "ticketOk": false
     },
@@ -118,15 +118,14 @@
       "price": "",
       "ticketNote": "Tickets available",
       "sources": "legends1063.fm, bransonshowtickets.com (verified Friday, January 1, 2027)",
+      "lat": 36.667,
+      "lng": -93.30589,
       "sortMinutes": null,
       "bucket": "anytime",
       "chip": "comedy",
-      "icon": "\ud83d\ude02",
+      "icon": "😂",
       "for": "comedy",
-      "ticketOk": false,
-      "lat": 36.667,
-      "lng": -93.30589,
-      "venueAddress": "5586 W 76 Country Blvd"
+      "ticketOk": false
     },
     {
       "name": "Grand Jubilee",
@@ -142,10 +141,9 @@
       "sortMinutes": null,
       "bucket": "anytime",
       "chip": "comedy",
-      "icon": "\ud83d\ude02",
+      "icon": "😂",
       "for": "comedy",
-      "ticketOk": false,
-      "venueAddress": "W 76 Country Blvd Branson"
+      "ticketOk": false
     },
     {
       "name": "SIX",
@@ -162,18 +160,19 @@
       "sortMinutes": null,
       "bucket": "anytime",
       "chip": "classic",
-      "icon": "\ud83c\udfb8",
+      "icon": "🎸",
       "for": "classic",
       "ticketOk": false
     }
   ],
   "freeEvents": [],
-  "magazineBuilt": "2027-01-01",
-  "last_verified": "2027-01-01T12:26:26-06:00",
-  "status": "fresh",
+  "magazineBuilt": "2027-01-02",
+  "last_verified": "2027-01-02T05:00:58-06:00",
+  "status": "fallback",
   "scoutDate": "2027-01-01",
   "scoutFile": "2027-01-01.md",
   "source": "scout",
   "listHash": "be0d9842fa96",
-  "generated_at": "2027-01-01T12:26:26-06:00"
+  "note": "Show list from the 2027-01-01 scout (today's scout missing). Confirm times at the box office.",
+  "generated_at": "2027-01-02T05:00:58-06:00"
 }
