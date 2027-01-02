@@ -12,6 +12,7 @@ import { clientIp, newContractId, saveContract, type StoredContract } from "@/li
 import { executeSignedContract } from "@/lib/contract-execute";
 import { templateFor } from "@/lib/contract-templates";
 import { getInquiry, getInvite, saveInquiry, saveInvite } from "@/lib/owner-inquiries";
+import { inquiryBlockedForSigning } from "@/lib/inquiry-delete";
 
 const FIELD_KEYS = Object.keys(EMPTY_FIELDS) as (keyof ContractFields)[];
 
@@ -37,6 +38,12 @@ export async function POST(req: Request) {
     }
     if (inv.usedAt) {
       return NextResponse.json({ ok: false, error: "This agreement link was already used." }, { status: 410 });
+    }
+    if (inv.inquiryId) {
+      const blocked = await inquiryBlockedForSigning(inv.inquiryId);
+      if (blocked) {
+        return NextResponse.json({ ok: false, error: blocked }, { status: 410 });
+      }
     }
 
     const fields: ContractFields = { ...EMPTY_FIELDS };
@@ -69,26 +76,31 @@ export async function POST(req: Request) {
     let inquirySnapshot: StoredContract["inquirySnapshot"] = null;
     if (inv.inquiryId) {
       try {
-        const inq = await getInquiry(inv.inquiryId);
-        if (inq) {
-          inquiryId = inq.id;
-          inquirySnapshot = {
-            name: inq.name,
-            email: inq.email,
-            phone: inq.phone,
-            address: inq.address,
-            area: inq.area,
-            listingUrl: inq.listingUrl,
-            sleeps: inq.sleeps,
-            beds: inq.beds,
-            notes: inq.notes,
-            source: inq.source,
-            photoCount: inq.photoPathnames?.length || 0,
-            submittedAt: inq.submittedAt,
-          };
+        const blocked = await inquiryBlockedForSigning(inv.inquiryId);
+        if (blocked) {
+          return NextResponse.json({ ok: false, error: blocked }, { status: 410 });
         }
+        const inq = await getInquiry(inv.inquiryId);
+        if (!inq) {
+          return NextResponse.json({ ok: false, error: "This agreement link is no longer valid." }, { status: 410 });
+        }
+        inquiryId = inq.id;
+        inquirySnapshot = {
+          name: inq.name,
+          email: inq.email,
+          phone: inq.phone,
+          address: inq.address,
+          area: inq.area,
+          listingUrl: inq.listingUrl,
+          sleeps: inq.sleeps,
+          beds: inq.beds,
+          notes: inq.notes,
+          source: inq.source,
+          photoCount: inq.photoPathnames?.length || 0,
+          submittedAt: inq.submittedAt,
+        };
       } catch {
-        /* optional */
+        return NextResponse.json({ ok: false, error: "This agreement link is no longer valid." }, { status: 410 });
       }
     }
 
@@ -103,6 +115,13 @@ export async function POST(req: Request) {
       inquiryId,
       inquirySnapshot,
     };
+
+    if (inv.inquiryId) {
+      const blocked = await inquiryBlockedForSigning(inv.inquiryId);
+      if (blocked) {
+        return NextResponse.json({ ok: false, error: blocked }, { status: 410 });
+      }
+    }
 
     try {
       await saveContract({ ...recordBase, emailVia: null, emailError: null });
